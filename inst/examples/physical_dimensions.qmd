@@ -1,3 +1,4 @@
+
 ---
 title: "Physical dimensions"
 hide-description: false
@@ -22,9 +23,11 @@ Render physical dimensions field: [physical_dimensions.qmd](https://github.com/f
 
 ## Complete Dataset Overview
 
--   [Accepted dimension info](dataTable/data_table.html?path=https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/physical_dimensions_accepted.csv)
+[Accepted dimension info](dataTable/data_table.html?path=https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/physical_dimensions_accepted.csv)
 
--   [Discarded dimension info](dataTable/data_table.html?path=https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables//physical_dimensions_discarded.csv)
+[Discarded dimension info](dataTable/data_table.html?path=https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables//physical_dimensions_discarded.csv)
+
+[Download harmonized dataset](https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/physical_dimensions.csv)
 
 
 ```{r}
@@ -269,4 +272,3 @@ plot_gatherings <- function(df, top_n = 10) {
 plot_gatherings(df.tmp)
 
 ```
-

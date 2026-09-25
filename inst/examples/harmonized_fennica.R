@@ -138,42 +138,34 @@ saveRDS(df.processed, file = data.file)
 df.processed <- readRDS(data.file)
 # Convert to CSV and store in the output.tables folder
 write.table(df.processed, 
-            file = paste0(output.folder, "harmonized_fennica.csv"),
+            file = paste0(output.folder, "harmonized_fennica.feather"),
             sep = "\t",
             row.names=FALSE, 
             quote = FALSE,
             fileEncoding = "UTF-8")    
 
+# Store the harmonized dataset as Feather
+arrow::write_feather(
+  df.processed,
+  paste0(output.folder, "harmonized_fennica.feather")
+)
 
+
+df.processed19 <- df.processed[df.processed$id %in% ids_19,] 
+
+arrow::write_feather(
+  df.processed19,
+  paste0(output.folder, "harmonized_fennica19.feather")
+)
 ###############################################################################
 
 
-df.processed19 <- df.processed[df.processed$id %in% ids_19,] 
-
-# Store the data
-data.file <- paste0(field, ".Rds")
-saveRDS(df.processed19, file = data.file)
-#Load the RDS file
-df.processed19 <- readRDS(data.file)
-# Convert to CSV and store in the output.tables folder
-write.table(df.processed19, 
-            file = paste0(output.folder, "harmonized_fennica19.csv"),
-            row.names=FALSE, 
-            quote = FALSE,
-            sep = "\t",
-            fileEncoding = "UTF-8")
 
 ###############################################################################
 
-url <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/harmonized_fennica.csv"
-# 
-# Read the CSV file, explicitly setting the first column to character
-# Count the number of columns in the file
-column_count <- ncol(read.csv(url, nrows = 1, sep = "\t"))
-#Create colClasses with 'character' for the first column and 'default' for the rest
-col_classes <- c("character", rep(NA, column_count - 1))
+url <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/harmonized_fennica.feather"
 
-df.processed <- read.csv(url, skip = 0, header = TRUE, sep = "\t", colClasses = col_classes)
+library(arrow)
 
-df.processed19 <- df.processed[df.processed$id %in% ids_19,] 
+df <- read_feather(url)
 

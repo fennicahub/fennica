@@ -22,9 +22,11 @@ Harmonize physical extent data function: [polish_physical_extent.R](https://gith
 
 Render physical extent field: [physical_extent.qmd](https://github.com/fennicahub/fennica/blob/master/inst/examples/physical_extent.qmd)
 
-* [Conversions from raw data to final page count estimates](https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/physical_extent_accepted.csv)
+[Conversions from raw data to final page count estimates](dataTable/data_table.html?path=https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/physical_extent_accepted.csv)
 
-* [Discarded entries](https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/physical_extent_discarded.csv)
+[Discarded entries](dataTable/data_table.html?path=https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/physical_extent_discarded.csv)
+
+[Download harmonized dataset](https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/physical_extent.csv)
 
 ```{r}
 #| include = FALSE, 
@@ -83,29 +85,6 @@ df_pagecount <- df.tmp %>%
 kable(df_pagecount)
 ```
 
-```{r}
-#| echo = FALSE,
-#| message = FALSE,
-#| warning = FALSE,
-#| error = FALSE,
-df_volume_summary <- df.tmp %>%
-  mutate(
-    volume_type = case_when(
-      is.na(volcount) ~ "Missing volume count",
-      volcount == 1 ~ "Single volume",
-      volcount > 1 ~ "Multi-volume"
-    )
-  ) %>%
-  group_by(volume_type) %>%
-  summarise(
-    documents = n(),
-    mean_pagecount = round(mean(pagecount, na.rm = TRUE), 1),
-    median_pagecount = median(pagecount, na.rm = TRUE),
-    .groups = "drop"
-  )
-
-kable(df_volume_summary)
-```
 
 ```{r}
 #| include = FALSE,
@@ -148,9 +127,9 @@ Of records containing original physical-extent information, `r pagecount_convers
 #| fig.height = 6
 
 df_pagecount_groups <- df.tmp %>%
+  filter(!is.na(pagecount)) %>%
   mutate(
     pagecount_group = case_when(
-      is.na(pagecount) ~ "Missing",
       pagecount <= 10 ~ "1–10",
       pagecount <= 50 ~ "11–50",
       pagecount <= 100 ~ "51–100",
@@ -165,7 +144,7 @@ df_pagecount_groups <- df.tmp %>%
       levels = c(
         "1–10", "11–50", "51–100", "101–200",
         "201–300", "301–500", "501–1,000",
-        ">1,000", "Missing"
+        ">1,000"
       )
     )
   ) %>%
@@ -173,7 +152,6 @@ df_pagecount_groups <- df.tmp %>%
   mutate(
     percent = round(100 * n / sum(n), 1)
   )
-
 
 f <- ggplot(
   df_pagecount_groups,
@@ -195,4 +173,5 @@ f <- ggplot(
 
 print(f)
 ```
+
 

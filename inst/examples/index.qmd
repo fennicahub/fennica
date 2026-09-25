@@ -1,6 +1,11 @@
+
 ---
 title: "Fennica metadata conversions: statistical monitoring and analysis"
-author: "Turku Data Science Group"
+author:
+  - "Julia Matveeva (julia.matveeva@utu.fi)"
+  - "Akewak Jeba (akewak.k.jeba@utu.fi)"
+  - "Leo Lahti (leo.lahti@utu.fi)"
+
 date: last-modified
 ---
 
@@ -81,11 +86,11 @@ In addition, the dataset includes physical description variables extracted from 
 | `pagecount_page_info`     | Original page count statement          |
 
 
-[Download harmonized_fennica.csv](https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/harmonized_fennica.csv).
+[Download harmonized_fennica.feather](https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/harmonized_fennica.feather).
 
 Harmonized data is also available for a subset of years 1809-1917:
 
-[Download harmonized_fennica19.csv](https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/harmonized_fennica19.csv).
+[Download harmonized_fennica19.feather](https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/harmonized_fennica19.feather).
 
 For more information contact Julia Matveeva (yulmat\@utu.fi).
 

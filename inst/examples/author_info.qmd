@@ -136,19 +136,20 @@ The statistics below show how many author records contain information for each v
 `r sum(!is.na(author_database$gender_primary))` authors (`r round(mean(!is.na(author_database$gender_primary)) * 100, 1)`%).
 
 **Profession:**  
-`r sum(!is.na(author_database$profession))` authors (`r round(mean(!is.na(author_database$profession)) * 100, 1)`%).
+`r sum(!is.na(author_database$profession))` authors (`r round(mean(!is.na(author_database$profession)) * 100, 1)`%);  
+`r dplyr::n_distinct(author_database$profession, na.rm = TRUE)` unique values.
 
 **Field of activity:**  
-`r sum(!is.na(author_database$fieldOfActivityOfPerson))` authors (`r round(mean(!is.na(author_database$fieldOfActivityOfPerson)) * 100, 1)`%).
+`r sum(!is.na(author_database$fieldOfActivityOfPerson))` authors (`r round(mean(!is.na(author_database$fieldOfActivityOfPerson)) * 100, 1)`%);  
+`r dplyr::n_distinct(author_database$fieldOfActivityOfPerson, na.rm = TRUE)` unique values.
 
 **Language:**  
-`r sum(!is.na(author_database$language))` authors (`r round(mean(!is.na(author_database$language)) * 100, 1)`%).
+`r sum(!is.na(author_database$language))` authors (`r round(mean(!is.na(author_database$language)) * 100, 1)`%);  
+`r dplyr::n_distinct(author_database$language, na.rm = TRUE)` unique values.
 
 **Country:**  
-`r sum(!is.na(author_database$country))` authors (`r round(mean(!is.na(author_database$country)) * 100, 1)`%).
-
-**Place:**  
-`r sum(!is.na(author_database$place))` authors (`r round(mean(!is.na(author_database$place)) * 100, 1)`%).
+`r sum(!is.na(author_database$country))` authors (`r round(mean(!is.na(author_database$country)) * 100, 1)`%);  
+`r dplyr::n_distinct(author_database$country, na.rm = TRUE)` unique values.
 
 ::: {.callout-note title="Reading the coverage statistics"}
 The percentages above describe **metadata availability**, not the proportion of authors possessing a particular characteristic.

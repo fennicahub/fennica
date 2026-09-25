@@ -9,10 +9,12 @@ df.tmp <- bind_cols(id = df.orig$id,
                     df.tmp)
 
 
-# Store the title field data
-# FIXME: convert to feather or plain CSV
 data.file <- paste0(field, ".Rds")
 saveRDS(df.tmp, file = data.file)
+#Load the RDS file
+df <- readRDS(data.file)
+# Convert to CSV and store in the data.files folder
+write.table(df, file = paste0(output.folder, paste0(field, ".csv")))
 
 # Define output files
 file_accepted  <- paste0(output.folder, field, "_accepted.csv")

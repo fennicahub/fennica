@@ -2,16 +2,20 @@
 
 
 <h3> Authors: </h3>
-- Julia Matveeva
-- Osma Suominen
-- Kati Launis
-- Leo Lahti
+- Julia Matveeva (University of Turku)
+- Leo Lahti (University of Turku)
+- Jeba Akewak (University of Turku)
 
 <h3> Contributors: </h3>
-- Jeba Akewak
-- Pyry Kantanen
-- Teo Dallier
-- Elliot Gaudron-Parry
+- Osma Suominen (National Library of Finland)
+- Satu Niininen (National Library of Finland)
+- Martin Engberg (National Library of Finland)
+- Pasi Koste (National Library of Finland)
+- Kati Launis (University of Eastern Finland)
+- Veli-Matti Pynttäri (University of Eastern Finland)
+- Pyry Kantanen (University of Turku)
+- Teo Dallier (University of Turku)
+- Elliot Gaudron-Parry (University of Turku)
 
 
 The authors wish to acknowledge CSC – IT Center for Science, Finland, for computational resources.

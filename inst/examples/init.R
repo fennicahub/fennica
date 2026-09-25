@@ -20,6 +20,11 @@ library(textutils)
 library(data.table)
 library(brms)
 library(rnaturalearth)
+library(sf)
+library(countrycode)
+library(scales)
+library(viridis)
+
 
 # Install latest version from Github
 # install_github("fennicahub/fennica") # or

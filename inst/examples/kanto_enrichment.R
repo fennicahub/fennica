@@ -37,7 +37,7 @@ df_700 <- df_700 %>% mutate(asteri_id = clean_id(author_7000))
 # collect all Asteri IDs from both df.orig and df_700
 fennica_asteri <- bind_rows(
   df.orig %>% transmute(asteri_raw = as.character(asteri_id)),
-  df_700 %>% transmute(asteri_row = as.character(author_7000))
+  df_700 %>% transmute(asteri_row = as.character(asteri_id))
 ) %>%
   filter(!is.na(asteri_raw), asteri_raw != "") %>%
   separate_rows(asteri_raw, sep = "\\|") %>%
@@ -53,7 +53,8 @@ fennica_asteri <- bind_rows(
 author_ids_clean <- fennica_asteri %>%
   select(author_ID) %>%
   distinct()
-test <- finto::get_kanto(head(author_ids_clean, 10))
+
+test <- finto::get_kanto(head(author_ids_clean, 50))
 
 # 3. get Kanto metadata
 authors_df <- finto::get_kanto(author_ids_clean)
