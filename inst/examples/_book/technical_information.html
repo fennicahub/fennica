@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-4581a692cc8f475eabec65e960f24f7b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5d16a0968d0e0e54c21132b161478b45.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-4581a692cc8f475eabec65e960f24f7b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e6dbacf4eb812fafcb593a1f49791f5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-42aeef1615e0f0ce1e4c568225dcee46.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-e6dbacf4eb812fafcb593a1f49791f5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -498,39 +498,43 @@ other attached packages:
  [1] httr_1.4.9          curl_8.0.0          lubridate_1.9.5    
  [4] forcats_1.0.1       readr_2.2.0         tibble_3.3.1       
  [7] tidyverse_2.0.0     aws.s3_0.3.22       fennica_0.2.9      
-[10] rnaturalearth_1.2.0 brms_2.23.0         Rcpp_1.1.2         
-[13] data.table_1.18.6.1 textutils_0.4-3     arrow_25.0.1       
-[16] readxl_1.5.0        qdapRegex_0.7.10    stringi_1.8.9      
-[19] purrr_1.2.2         Cairo_1.7-0         ggplot2_4.0.3      
-[22] R.utils_2.13.0      R.oo_1.27.1         R.methodsS3_1.8.2  
-[25] knitr_1.52          stringr_1.6.0       tm_0.7-19          
-[28] NLP_0.3-3           tidyr_1.3.2         dplyr_1.2.1        
-[31] devtools_2.5.2      usethis_3.2.2      
+[10] viridis_0.6.5       viridisLite_0.4.3   scales_1.4.0       
+[13] countrycode_1.9.0   sf_1.1-3            rnaturalearth_1.2.0
+[16] brms_2.23.0         Rcpp_1.1.2          data.table_1.18.6.1
+[19] textutils_0.4-3     arrow_25.0.1        readxl_1.5.0.1     
+[22] qdapRegex_0.7.10    stringi_1.8.9       purrr_1.2.2        
+[25] Cairo_1.7-0         ggplot2_4.0.3       R.utils_2.13.0     
+[28] R.oo_1.27.1         R.methodsS3_1.8.2   knitr_1.52         
+[31] stringr_1.6.0       tm_0.7-19           NLP_0.3-3          
+[34] tidyr_1.3.2         dplyr_1.2.1         devtools_2.5.2     
+[37] usethis_3.2.2      
 
 loaded via a namespace (and not attached):
- [1] tidyselect_1.2.1     farver_2.1.2         loo_2.10.1          
- [4] S7_0.2.2             fastmap_1.2.0        tensorA_0.36.2.1    
- [7] XML_3.99-0.24        digest_0.6.39        mime_0.13           
-[10] timechange_0.4.0     lifecycle_1.0.5      ellipsis_0.3.3      
-[13] magrittr_2.0.5       posterior_1.7.0      compiler_4.6.1      
-[16] rlang_1.3.0          tools_4.6.1          bridgesampling_1.2-1
-[19] htmlwidgets_1.6.4    bit_4.6.0            pkgbuild_1.4.8      
-[22] aws.signature_0.6.2  xml2_1.6.0           RColorBrewer_1.1-3  
-[25] pkgload_1.5.3        abind_1.4-8          withr_3.0.3         
-[28] grid_4.6.1           scales_1.4.0         cli_3.6.6           
-[31] mvtnorm_1.4-2        rmarkdown_2.32       generics_0.1.4      
-[34] stringdist_0.9.17    otel_0.2.0           RcppParallel_6.2.1  
-[37] tzdb_0.5.0           sessioninfo_1.2.4    cachem_1.1.0        
-[40] bayesplot_1.16.0     assertthat_0.2.1     cellranger_1.1.0    
-[43] base64enc_0.1-6      matrixStats_1.5.0    vctrs_0.7.3         
-[46] Matrix_1.7-5         jsonlite_2.0.0       slam_0.1-56         
-[49] hms_1.1.4            bit64_4.8.6          glue_1.8.1          
-[52] distributional_0.9.0 gtable_0.3.6         pillar_1.11.1       
-[55] htmltools_0.5.9      Brobdingnag_1.2-9    R6_2.6.1            
-[58] evaluate_1.0.5       lattice_0.22-9       backports_1.5.1     
-[61] memoise_2.0.1        rstantools_2.7.1     coda_0.19-4.1       
-[64] nlme_3.1-169         checkmate_2.3.4      xfun_0.60           
-[67] fs_2.1.0             pkgconfig_2.0.3     </code></pre>
+ [1] DBI_1.3.0            gridExtra_2.3.1      rlang_1.3.0         
+ [4] magrittr_2.0.5       otel_0.2.0           matrixStats_1.5.0   
+ [7] e1071_1.7-17         compiler_4.6.1       loo_2.10.1          
+[10] vctrs_0.7.3          pkgconfig_2.0.3      fastmap_1.2.0       
+[13] backports_1.5.1      ellipsis_0.3.3       rmarkdown_2.32      
+[16] tzdb_0.5.0           sessioninfo_1.2.4    bit_4.6.0           
+[19] xfun_0.61            cachem_1.1.0         jsonlite_2.0.0      
+[22] R6_2.6.1             RColorBrewer_1.1-3   pkgload_1.5.3       
+[25] cellranger_1.1.0     assertthat_0.2.1     base64enc_0.1-6     
+[28] bayesplot_1.16.0     timechange_0.4.0     Matrix_1.7-5        
+[31] tidyselect_1.2.1     stringdist_0.9.17    abind_1.4-8         
+[34] pkgbuild_1.4.8       lattice_0.22-9       withr_3.0.3         
+[37] bridgesampling_1.2-1 S7_0.2.2             posterior_1.7.0     
+[40] coda_0.19-4.1        evaluate_1.0.5       units_1.0-1         
+[43] proxy_0.4-29         RcppParallel_6.2.1   xml2_1.6.0          
+[46] pillar_1.11.1        tensorA_0.36.2.1     KernSmooth_2.23-26  
+[49] checkmate_2.3.4      distributional_0.9.0 generics_0.1.4      
+[52] hms_1.1.4            rstantools_2.7.1     class_7.3-23        
+[55] glue_1.8.1           slam_0.1-56          tools_4.6.1         
+[58] fs_2.1.0             mvtnorm_1.4-2        XML_3.99-0.24       
+[61] grid_4.6.1           nlme_3.1-169         cli_3.6.6           
+[64] Brobdingnag_1.3-1    gtable_0.3.6         digest_0.6.39       
+[67] classInt_0.4-11      htmlwidgets_1.6.4    farver_2.1.2        
+[70] memoise_2.0.1        htmltools_0.5.9      lifecycle_1.0.5     
+[73] mime_0.13            aws.signature_0.6.2  bit64_4.8.6         </code></pre>
 </div>
 </div>
 
