@@ -6,26 +6,7 @@
 \usage{
 polish_title(x)
 }
-\arguments{
-\item{x}{Vector of titles}
-}
-\value{
-Vector of titles polished
-}
 \description{
-Polish the title field.
+Moved from funcs.R. Documentation to be added.
 }
-\details{
-Remove ending commas, periods, spaces and parentheses, 
-	    starting prepositions etc.
-}
-\examples{
-\dontrun{x2 <- polish_title(x)}
-}
-\references{
-See citation("fennica")
-}
-\author{
-Leo Lahti \email{leo.lahti@iki.fi}
-}
-\keyword{utilities}
+\keyword{internal}

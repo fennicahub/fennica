@@ -1,45 +1,22 @@
+#' Estimate Pages
+#'
+#' Moved from funcs.R. Documentation to be added.
+#' @keywords internal
+#' @export
 estimate_pages <- function (x) {
   
   # Initialize	       
-  pagecount.info <- list(page.info = 0, multiplier = 1, squarebracket = 0, plate = 0, arabic = 0, roman = 0, sheet = 0, volcount = 0)
+  #pagecount.info <- c(multiplier = 1, squarebracket = 0, plate = 0, arabic = 0, roman = 0, sheet = 0)
+  pagecount.info <- list(
+    multiplier = 1,
+    squarebracket = 0,
+    plate = 0,
+    arabic = 0,
+    roman = 0,
+    sheet = 0
+  )
   
-  if (all(is.na(x))) {
-    return(pagecount.info)
-  } else if (!is.na(suppressWarnings(as.numeric(x)))) {
-    pagecount.info$sheet <- as.numeric(x)
-    return(pagecount.info)
-  } else if (str_detect(x, "^[IVXLCDM]+$")) {
-    pagecount.info$roman <- suppressWarnings(as.numeric(as.roman(x)))
-    return(pagecount.info)
-  } else if (str_detect(x, "^\\[[0-9]+ {0,1}[p|s]{0,1}\\]$")) {
-    pagecount.info$squarebracket <- suppressWarnings(as.numeric(str_trim(gsub("\\[", "", gsub("\\]", "", gsub(" [p|s]", "", x))))))
-    return(pagecount.info)
-  } else if (str_detect(x, "^[0-9]+ sheets$")) {
-    pagecount.info$sheet <- 2 * as.numeric(as.roman(str_trim(unlist(strsplit(x, "sheet"), use.names = FALSE)[[1]])))
-    return(pagecount.info)
-  } else if (str_detect(x, "\\[{0,1}[0-9]* \\]{0,1} leaves")) {
-    pagecount.info$squarebracket <- str_trim(gsub("\\[", "", gsub("\\]", "", x)))
-    return(pagecount.info)
-  } else if (str_detect(x, "[0-9]+ \\+ [0-9]+")) {
-    pagecount.info$sheet <- sum(as.numeric(str_trim(unlist(strsplit(x, "\\+"), use.names = FALSE))))
-    return(pagecount.info)
-  } else if (!is.na(sum(as.numeric(roman2arabic(str_trim(unlist(strsplit(x, "\\+"), use.names = FALSE))))))) {
-    x <- gsub("\\+", ",", x)
-  } else if (str_detect(x, "^p") && !str_detect(x, "-")) {
-    if (is.numeric(str_trim(gsub("^p", "", x)))) {
-      pagecount.info$sheet <- 1
-      return(pagecount.info)
-    } else if (str_detect(x, "^p") && str_detect(x, "-")) {
-      x <- gsub("^p", "", x)
-    }
-  } else if (str_detect(x, "^1 sheet \\[*[0-9+]\\]*")) {
-    x <- gsub("1 sheet", "", x)
-    x <- gsub("\\[1\\]", "2", x)
-  } else if (str_detect(x, "^[0-9]+ sheets* [0-9]+ pages*$")) {
-    x <- gsub("^s", "", unlist(strsplit(x, "sheet"), use.names = FALSE)[[2]])
-  }
-  
-  
+  # Handle the straightforward standard cases first
   if (all(is.na(x))) {
     # "NA"
     return(pagecount.info)
@@ -70,8 +47,8 @@ estimate_pages <- function (x) {
   } else if (!is.na(sum(as.numeric(roman2arabic(str_trim(unlist(strsplit(x, "\\+"), use.names = FALSE))))))) {
     # IX + 313
     x <- gsub("\\+", ",", x)
-    sum(as.numeric(roman2arabic(str_trim(unlist(strsplit(x, "\\+"), use.names = FALSE)))))
-    return(pagecount.info)                                    
+    #sum(as.numeric(roman2arabic(str_trim(unlist(strsplit(x, "\\+"), use.names = FALSE)))))
+    #return(pagecount.info)                                    
   } else if (length(grep("^p", x)) > 0 && length(grep("-", x)) == 0) {
     # p66 -> 1
     if (is.numeric(str_trim(gsub("^p", "", x)))) {
@@ -98,12 +75,22 @@ estimate_pages <- function (x) {
   
   # Remove plus now
   x <- gsub("\\+", "", x)
+  
+  # Remove page labels from individual numeric pagination elements
+  # e.g. "85 pages, 26 pages" -> "85, 26"
+  x <- gsub(
+    "([0-9]+)[[:space:]]+pages?",
+    "\\1",
+    x
+  )
+  
+  # Remaining trailing page label
   x <- gsub("pages*$", "", x)  
   
   # "[52] plates between [58] blank sheets"
   x <- gsub("plates between ", "plates, ", x)
   # 6 sheets + 2 sheets
-  x <- gsub("sheets", "sheets,", x)
+  x <- gsub("\\bsheets\\b(?!\\s*,)", "sheets,", x, perl = TRUE)
   
   # Handle comma-separated elements separately
   spl <- condense_spaces(unlist(strsplit(x, ","), use.names = FALSE))

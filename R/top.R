@@ -1,6 +1,6 @@
 #' @title Identify Top Entries
 #' @description Identify the top entries in a vector or for a given field in a data frame.
-#' @param x data.frame, matrix, or vector 
+#' @param x data.frame, matrix, or vector
 #' @param field Field or column to check for a data.frame or matrix
 #' @param n Number of top entries to show
 #' @param output Output format: vector or data.frame
@@ -24,7 +24,7 @@ top <- function (x, field = NULL, n = NULL, output = "vector", round = NULL, na.
       inds <- which(x == "NA")
       if (length(inds) > 0) {
         x[inds] <- NA
-	warning(paste("Interpreting NA string as missing value NA. Removing", length(inds), "entries"))
+        warning(paste("Interpreting NA string as missing value NA. Removing", length(inds), "entries"))
       }
       x <- x[!is.na(x)]
     }
@@ -41,7 +41,7 @@ top <- function (x, field = NULL, n = NULL, output = "vector", round = NULL, na.
       inds <- which(x == "NA")
       if (length(inds) > 0) {
         x[inds] <- NA
-	warning(paste("Interpreting NA string as missing value NA. Removing", length(inds), "entries"))
+        warning(paste("Interpreting NA string as missing value NA. Removing", length(inds), "entries"))
       }
       x <- x[!is.na(x)]
     }
@@ -62,10 +62,9 @@ top <- function (x, field = NULL, n = NULL, output = "vector", round = NULL, na.
     }
     if (include.rank) {
       s <- cbind(Rank = 1:nrow(s), s)
-    } 
+    }
   }
 
   s
 
 }
-

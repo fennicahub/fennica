@@ -12,3 +12,4 @@ language.Rds
 Dockerfile
 .dockerignore
 ^\.dockerignore$
+^old_duplicates$

@@ -1,5 +1,5 @@
 #' @title Pick First Name
-#' @description Pick first name from full name, assuming the format is known 
+#' @description Pick first name from full name, assuming the format is known
 #' @param x a vector of full names
 #' @param format name format
 #' @param keep.single If the name is without comma ('Shakespeare,
@@ -8,7 +8,6 @@
 #' @return a vector of first names
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("fennica")
 #' @examples pick_firstname("Hobbes, Thomas")
 #' @keywords utilities
 pick_firstname <- function (x, format = "last, first", keep.single = FALSE) {
@@ -32,5 +31,3 @@ pick_firstname <- function (x, format = "last, first", keep.single = FALSE) {
   first[match(xorig, xuniq)]
 
 }
-
-

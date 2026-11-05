@@ -3,21 +3,21 @@
 #' @param x Page number field. Vector or factor of strings.
 #' @return Page numbers without volume information
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
 #' @examples \dontrun{remove_volume_info("v.4, 293")}
 #' @keywords utilities
+#' @export
 remove_volume_info <- function (x) {
 
-  x <- gsub("^[0-9]+ {0,1}v\\.", "", x)		   
+  x <- gsub("^[0-9]+ {0,1}v\\.", "", x)
 
   # Remove parts
   # "27 pts" -> " "
-  s <- gsub("in [0-9]* {0,1}pts", " ", x)  
+  s <- gsub("in [0-9]* {0,1}pts", " ", x)
   s <- gsub("[0-9]* pts in", " ", s)
   s <- gsub("[0-9]* pts", " ", s)
-  s <- condense_spaces(s)    
+  s <- condense_spaces(s)
   s <- gsub("^\\(", "", s)
-  s <- gsub("\\)$", "", s)  
+  s <- gsub("\\)$", "", s)
   s <- gsub("^[0-9]+ {0,1}v\\.", "", s)
 
   # Cases 'v.1-3,7-8' etc
@@ -31,13 +31,13 @@ remove_volume_info <- function (x) {
     gsub(check_volumes(si)$text, "", si)
   })
 
-  # special cases 
+  # special cases
   s <- gsub("v\\.[0-9]-[0-9]\\, [0-9] ;", "", s)
   s <- gsub("v\\.[0-9]\\,[0-9]-[0-9] ;", "", s)
   s <- gsub("v\\.[0-9]-[0-9]\\,[0-9]-[0-9]*", "", s)
   s <- gsub("Vols\\.[0-9]-[0-9]\\,[0-9]-[0-9]*\\,plates :", "plates", s)
 
-  # Remove the volume information 
+  # Remove the volume information
   s <- gsub("^[0-9]{1,4}v\\.", "", s)
 
   # Cases 'v.1' etc.

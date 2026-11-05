@@ -1,3 +1,8 @@
+#' Read Sysfile
+#'
+#' Moved from funcs.R. Documentation to be added.
+#' @keywords internal
+#' @export
 read_sysfile <- function (f0, pkg) {
 
   f <- system.file(f0, package = pkg)

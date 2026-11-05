@@ -22,9 +22,6 @@ Handle ie statements.
 \examples{
 \dontrun{x2 <- handle_ie("i.e.")}
 }
-\references{
-See citation("fennica")
-}
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}
 }

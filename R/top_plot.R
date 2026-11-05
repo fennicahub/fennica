@@ -34,7 +34,7 @@ top_plot <- function (x, field = NULL, ntop = NULL, highlight = NULL, max.char =
 
   tab <- rev(sort(table(x)))
   tab <- tab[tab > 0]
-  
+
   dfs <- data.frame(names = names(tab), count = as.numeric(tab))
 
   # Show all cases if ntop not specified
@@ -42,7 +42,7 @@ top_plot <- function (x, field = NULL, ntop = NULL, highlight = NULL, max.char =
     ntop <- nrow(dfs)
   }
   ntop <- min(ntop, nrow(dfs))
-  
+
   dfs <- dfs[1:ntop,] # Pick top-n items
   topp <- sum(dfs$count)/sum(tab)
 
@@ -75,7 +75,7 @@ top_plot <- function (x, field = NULL, ntop = NULL, highlight = NULL, max.char =
   if (!is.null(highlight)) {
     dfs$color <- rep("darkgray", nrow(dfs))
     dfs$color[dfs$names %in% highlight] <- "red"
-    p <- ggplot(dfs, aes(x = names, y = count, fill = color))    
+    p <- ggplot(dfs, aes(x = names, y = count, fill = color))
   } else {
     p <- ggplot(dfs, aes(x = names, y = count))
   }
@@ -100,6 +100,4 @@ top_plot <- function (x, field = NULL, ntop = NULL, highlight = NULL, max.char =
 
   p
 
-} 
-
-
+}

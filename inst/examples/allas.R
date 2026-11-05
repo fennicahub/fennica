@@ -9,50 +9,64 @@ Sys.setenv("AWS_ACCESS_KEY_ID" = "287f06cd41b44ef58e135ea32849d3f4",
            "AWS_S3_ENDPOINT" = "a3s.fi")
 
 
-all_files_in_bucket <- get_bucket_df("fennica-container",region='', drop = FALSE, verbose = TRUE)
+# ------------------------------------------------------------
+# allas.R  —  upload output.tables/ to Allas (fennica-container)
+#
+# Credentials are NOT stored here. Put them in ~/.Renviron (not in git):
+#
+#   AWS_ACCESS_KEY_ID=...
+#   AWS_SECRET_ACCESS_KEY=...
+#   AWS_S3_ENDPOINT=a3s.fi
+#
+# and restart R. Make sure .Renviron is listed in .gitignore.
+# ------------------------------------------------------------
 
+library(aws.s3)
 
-file_path <- "output.tables/"
-csv_files <- list.files(path = file_path, pattern = "\\.csv$", full.names = TRUE)
+if (Sys.getenv("AWS_S3_ENDPOINT") == "") Sys.setenv(AWS_S3_ENDPOINT = "a3s.fi")
 
-bucket_name <- "fennica-container"
+if (Sys.getenv("AWS_ACCESS_KEY_ID") == "" || Sys.getenv("AWS_SECRET_ACCESS_KEY") == "") {
+  stop("Allas credentials missing: set AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY in ~/.Renviron",
+       call. = FALSE)
+}
+
+bucket_name    <- "fennica-container"
+local_folder   <- "output.tables/"
 s3_folder_path <- "output.tables/"
 
-# Retrieve all files in the specified folder within the bucket
-all_files_in_folder <- get_bucket_df(bucket_name, prefix = s3_folder_path, region = "", drop = FALSE, verbose = TRUE)
+# csv/tsv tables + the parquet/feather files the qmds read
+# (the old script uploaded .csv only, so parquet/feather never reached Allas)
+upload_pattern <- "\\.(csv|tsv|parquet|feather)$"
 
-# # Delete files if any are found in the folder
-# if(nrow(all_files_in_folder) > 0) {
-#     s3_paths <- all_files_in_folder$Key
-#
-#     # Delete each file found in the folder
-#     lapply(s3_paths, function(path) {
-#         delete_object(object = path, bucket = bucket_name, region = "", verbose = TRUE)
-#     })
-#     message("Deleted all files in ", s3_folder_path, " within ", bucket_name)
-# } else {
-#     message("No files found to delete in ", s3_folder_path, " within ", bucket_name)
-# }
+files <- list.files(local_folder, pattern = upload_pattern, full.names = TRUE)
+if (!length(files)) stop("Nothing to upload in ", local_folder, call. = FALSE)
 
-
-upload_file_to_s3 <- function(file_path, bucket, s3_folder) {
-    if (file.exists(file_path)) {
-        file_name <- basename(file_path)
-        object_key <- paste0(s3_folder, file_name)
-
-        # Use tryCatch to handle potential errors during upload
-        tryCatch({
-            put_object(file = file_path, object = object_key, bucket = bucket, region="",drop = FALSE,verbose = TRUE)
-            message("Uploaded: ", file_name)
-        }, error = function(e) {
-            message("Failed to upload: ", file_name, ". Error: ", e$message)
-        })
-    } else {
-        message("File does not exist: ", file_path)
+upload_file_to_s3 <- function(path, bucket, s3_folder) {
+  key  <- paste0(s3_folder, basename(path))
+  size <- file.size(path)
+  ok <- tryCatch(
+    isTRUE(put_object(
+      file      = path,
+      object    = key,
+      bucket    = bucket,
+      region    = "",
+      multipart = size > 100 * 1024^2   # large files in parts
+    )),
+    error = function(e) {
+      message("  FAILED ", basename(path), ": ", conditionMessage(e))
+      FALSE
     }
-}
-# Upload each file
-for (csv_file in csv_files) {
-    upload_file_to_s3(csv_file, bucket_name, s3_folder_path)
+  )
+  if (ok) message(sprintf("  uploaded %s (%.1f MB)", basename(path), size / 1024^2))
+  ok
 }
 
+message("Uploading ", length(files), " files to ", bucket_name, "/", s3_folder_path)
+ok <- vapply(files, upload_file_to_s3, logical(1),
+             bucket = bucket_name, s3_folder = s3_folder_path)
+
+if (!all(ok)) {
+  warning("Upload failed for: ", paste(basename(files[!ok]), collapse = ", "), call. = FALSE)
+}
+
+message(sprintf("allas.R: DONE (%d/%d uploaded)", sum(ok), length(ok)))

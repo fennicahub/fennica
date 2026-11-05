@@ -3,9 +3,9 @@
 #' @param x physical_extent field. Vector or factor of strings.
 #' @return Volume information
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
 #' @examples \dontrun{pick_parts("2 parts")}
 #' @keywords utilities
+#' @export
 pick_parts <- function (x) {
 
   parts <- NA
@@ -14,11 +14,9 @@ pick_parts <- function (x) {
     # 73 parts -> 73
     parts <- as.numeric(unlist(strsplit(x, " "))[[1]])
   }
-  
+
   if (length(parts) == 0) {parts <- NA}
 
   parts
-  
+
 }
-
-

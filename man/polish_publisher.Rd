@@ -2,23 +2,11 @@
 % Please edit documentation in R/polish_publisher.R
 \name{polish_publisher}
 \alias{polish_publisher}
-\title{Polish Publisher Generic}
+\title{Polish Publisher}
 \usage{
 polish_publisher(x)
 }
-\arguments{
-\item{x}{Character vector of publisher names}
-}
-\value{
-Data frame with orig, mod
-}
 \description{
-Generic cleanup of the publisher field.
+Moved from funcs.R. Documentation to be added.
 }
-\references{
-See citation("fennica")
-}
-\author{
-Leo Lahti \email{leo.lahti@iki.fi}
-}
-\keyword{utilities}
+\keyword{internal}

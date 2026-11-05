@@ -1,6 +1,8 @@
-#use this function for multiple authors entries such as marc21 field 700a. 
-#based polish_author
-#modified by Julia Matveeva
+#' Polish Author Multi
+#'
+#' Moved from funcs.R. Documentation to be added.
+#' @keywords internal
+#' @export
 polish_author_multi <- function(s, stopwords = NULL, verbose = FALSE) {
   sorig <- s
   
@@ -34,8 +36,10 @@ polish_author_multi <- function(s, stopwords = NULL, verbose = FALSE) {
   
   # Handle multiple authors separated by '|'
   s <- as.character(s)
+  s <- stringr::str_trim(s)
   
   # Split by '|' and trim whitespace
+  s <- gsub(";", "|", s)
   split_s <- lapply(s, function(x) {
     parts <- unlist(strsplit(x, "\\|"))
     tolower(trimws(parts))
@@ -51,13 +55,25 @@ polish_author_multi <- function(s, stopwords = NULL, verbose = FALSE) {
   s <- gsub("-+", "-", s)
   s <- stringr::str_trim(s)
   s <- gsub("[\\.|,]+$", "", s)
+  s <- gsub("\\*", "", s)
+  s <- gsub('\\"', "", s)
+  s <- s |>
+    str_replace_all("\\p{N}", " ") |>          # remove digits
+    str_replace_all("[\\[\\]()?]", " ") |>     # remove brackets and '?'
+    str_replace_all("\\.+", ".") |>            # collapse repeated periods
+    str_remove_all("\\.") |>                   # drop all periods
+    str_remove("[,\\s\\p{Pd}]+$") |>           # trim trailing comma/space/dash
+    str_squish()
   
-  suniq <- unique(s)
+  s <- apply_manual_curation(s)
+  s[!nzchar(s)] <- NA_character_
+  suniq <- unique(na.omit(s))
   if (verbose) message(paste("Polishing author field:", length(suniq), "unique entries"))
   
   # Initialize name components for suniq
-  first <- last <- character(length(suniq))
-  pseudo.inds <- which(suniq %in% pseudo)
+  first <- last <- rep(NA_character_, length(suniq))
+                    
+  pseudo.inds <- which(!is.na(suniq) & suniq %in% pseudo)
   
   inds1 <- setdiff(grep(",", suniq), pseudo.inds)
   if (length(inds1) > 0) {
@@ -112,11 +128,13 @@ polish_author_multi <- function(s, stopwords = NULL, verbose = FALSE) {
     stringsAsFactors = FALSE
   )
   
-  nametab$last[nchar(nametab$last) == 1] <- NA
+  nametab$last[nchar(nametab$last) < 3] <- NA
+  nametab$first[nchar(nametab$first) < 2] <- NA
   
   if (verbose) message("Capitalizing names")
   
   nametab$last  <- capitalize(nametab$last, "all.words")
+  nametab$last <- sub("å", "Å", nametab$last)
   nametab$first <- capitalize(nametab$first, "all.words")
   
   nametab$first <- condense_spaces(gsub("\\.", " ", nametab$first))
@@ -146,13 +164,16 @@ polish_author_multi <- function(s, stopwords = NULL, verbose = FALSE) {
     stringsAsFactors = FALSE
   )
   
+  
   matched_first <- name_map$first[match(s, name_map$orig)]
   matched_last  <- name_map$last[match(s, name_map$orig)]
   matched_full  <- name_map$full[match(s, name_map$orig)]
   
+  # replace your recombine_grouped() with this:
   recombine_grouped <- function(x) {
-    x <- unique(na.omit(x))
-    if (length(x) == 0) return(NA_character_) else paste(x, collapse = "; ")
+    x <- unique(na.omit(x))              # keep your current behavior
+    if (length(x) == 0) return(NA_character_)
+    paste(x, collapse = " | ")           # <-- pipe-separated
   }
   
   # Use `vapply` or `sapply` instead of `tapply` for safety
@@ -164,15 +185,15 @@ polish_author_multi <- function(s, stopwords = NULL, verbose = FALSE) {
   final_first <- final_first[as.character(seq_along(split_s))]
   final_last  <- final_last[as.character(seq_along(split_s))]
   final_full  <- final_full[as.character(seq_along(split_s))]
-  
+  final_full[nchar(final_full) <= 2] <- NA
   
   final_df <- data.frame(
-  first = unname(final_first),
-  last = unname(final_last),
-  full_name = unname(final_full),
-  stringsAsFactors = FALSE
-  )
+    first = unname(final_first),
+    last = unname(final_last),
+    full_name = unname(final_full),
+    stringsAsFactors = FALSE)
   
-  return(final_df)
+  df <- name_search(final_df)
+  
+  return(df)
 }
-

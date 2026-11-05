@@ -12,7 +12,6 @@ df.holdingsit <- read.csv(url, skip = 2, header = TRUE, sep = "\t", colClasses =
 
 names(df.holdingsit) <- c(
     "record_id_004",     # 004
-    
     "location_a",        # 852a (location)
     "institution_code",  # 852b (holding institution)
     "sublocation",       # 852c
@@ -21,14 +20,12 @@ names(df.holdingsit) <- c(
     "coded_location",    # 852f
     "noncoded_location", # 852g
     "url",               # 852u
-    
     "call_number",       # 852h
     "item_part",         # 852i
     "shelving_control",  # 852j
     "call_number_prefix",# 852k
     "call_number_suffix",# 852l
     "piece_designation", # 852m
-    
     "nonpublic_note",    # 852x
     "public_note"        # 852z
   )

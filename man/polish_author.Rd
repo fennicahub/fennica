@@ -4,14 +4,14 @@
 \alias{polish_author}
 \title{Polish author}
 \usage{
-polish_author(s, stopwords = NULL, verbose = FALSE)
+polish_author(s, verbose = FALSE)
 }
 \arguments{
 \item{s}{Vector of author names}
 
-\item{stopwords}{Stopwords}
-
 \item{verbose}{verbose}
+
+\item{stopwords}{Stopwords}
 }
 \value{
 Polished vector
@@ -20,7 +20,7 @@ Polished vector
 Polish author.
 }
 \examples{
-# s2 <- polish_author("Smith, William")
+# s2 <- polish_author("Smith, William") 
 }
 \references{
 See citation("fennica")

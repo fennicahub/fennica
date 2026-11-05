@@ -1,64 +1,63 @@
-
-#' @title Polish Title
-#' @description Polish the title field.
-#' @param x Vector of titles
-#' @return Vector of titles polished
+#' Polish Title
+#'
+#' Moved from funcs.R. Documentation to be added.
+#' @keywords internal
 #' @export
-#' @details Remove ending commas, periods, spaces and parentheses,
-#' 	    starting prepositions etc.
-#' @author Leo Lahti \email{leo.lahti@@iki.fi}, Julia Matveeva \email yulmat@utu.fi
-#' @references See citation("fennica")
-#' @examples \dontrun{x2 <- polish_title(x)}
-#' @keywords utilities
-polish_title <- function (x) {
-
+polish_title <- function(x) {
+  
   title_original <- as.character(x)
-  x <- title_original
-  x0 <- x
-  #x <- as.character(x)
-  x <- unique(x)
+  x0 <- as.character(x)
+  x <- unique(x0)
   xinds <- match(x0, x)
-
-  x <- gsub("\\,$", "", x) # Remove commas at the end
-  x <- gsub("[ ]+$", "", x) # Remove trailing spaces
-  x <- gsub("\\]$", "", x) # Remove closing square brackets at the end
-  x <- gsub("^\\[", "", x) # Remove opening square brackets at the start
-  x <- gsub("^\\(", "", x) # Remove opening parentheses at the start
-  x <- gsub("\\:+$", "", x) # Remove colon at the end
-  x <- gsub("^\\:", "", x) # Remove colon at the start
-  x <- gsub("\\;+$", "", x) # Remove semicolon at the end
+  
+  x <- trimws(x)
+  x <- gsub("\\.+$", "", x)
+  x <- gsub("^\\.+", "", x)
+  x <- gsub(",$", "", x)
+  x <- gsub("[ ]+$", "", x)
+  x <- gsub("\\(|\\)", "", x)
+  x <- gsub("^\\[", "", x)
+  x <- gsub("\\]$", "", x)
+  x <- gsub("^\\(", "", x)
+  x <- gsub(":+$", "", x)
+  x <- gsub("^:", "", x)
+  x <- gsub(";+$", "", x)
   x <- gsub("/", "", x)
   x <- gsub("=", "", x)
-  x <- stringr::str_replace_all(x, "\\|", "") # Remove pipe characters
-  x <- stringr::str_replace_all(x, "\\/", "") # Remove slashes
-  x <- gsub("\\s+$", "", x)
-  x <- gsub("^\\s+", "", x)
-  x <- gsub('"', "", x, fixed=TRUE) # Corrected line to remove double quotes
-
-  # Capitalize the first letter of words
+  x <- gsub("\\|", "", x)
+  x <- gsub('"', "", x, fixed = TRUE)
+  x <- trimws(x)
+  
   x <- gsub("^a", "A", x)
   x <- gsub("^the", "The", x)
-
-  # Remove periods
-  x <- gsub("\\.+$", "", as.character(x))
-  x <- gsub("\\. $", "", as.character(x))
-  x <- gsub("^\\.+", "", as.character(x))
-  x <- gsub("^\\.+", "", as.character(x))
-
-
+  
+  x <- trimws(x)
+  x <- gsub("/+$", "", x)
+  x <- gsub("\\]+$", "", x)
+  x <- gsub("\\.+$", "", x)
+  x <- gsub("\\|+$", "", x)
+  x <- trimws(x)
+  
   x[x == ""] <- NA
-
-  # Map back to originals
-  x <- x[xinds]
-
-#  x
-  # Prepare output
-  result <- list(
+  
+  title_harmonized <- x[xinds]
+  title_harmonized <- trimws(title_harmonized)
+  title_harmonized <- gsub("\\]+$", "", title_harmonized)
+  title_harmonized <- trimws(title_harmonized)
+  
+  title_length <- nchar(title_harmonized)
+  
+  title_word_count <- rep(NA_integer_, length(title_harmonized))
+  ok <- !is.na(title_harmonized)
+  title_word_count[ok] <- lengths(strsplit(title_harmonized[ok], "\\s+"))
+  
+  df <- data.frame(
     title_original = title_original,
-    title_harmonized = x,
-    title_length = nchar(x),
-    title_word_count = lengths(strsplit(x, "\\s+"))
+    title_harmonized = title_harmonized,
+    title_length = title_length,
+    title_word_count = title_word_count,
+    stringsAsFactors = FALSE
   )
-
-  return(result)
+  
+  return(df)
 }

@@ -1,15 +1,326 @@
-###########################################################################
-#source("harmonized_fennica.R")
-
-df.harmonized <- df2
+# in terminal nohup Rscript init.R > render.log 2>&1 &
 
 
-df.harmonized$language_original <- df.orig$language_original
+library(devtools)
+library(dplyr)
+library(tidyr)
+library(tm)
+library(stringr)
+library(knitr)
+library(R.utils)
+library(ggplot2)
+library(Cairo)
+library(purrr)
+library(stringi)
+library(parallel)
+library(qdapRegex)
+library(readxl)
+library(arrow)
+library(textutils)
+library(data.table)
+library(brms)
+library(rnaturalearth)
+library(sf)
+library(countrycode)
+library(scales)
+library(viridis)
+
+
+# Install latest version from Github
+# install_github("fennicahub/fennica") # or
+#devtools::load_all() # if you are working from the clone and modifying it
+library(fennica)
+
+# Load misc functions needed for harmonization
+source("funcs.R")
+
+# Define create the output folder
+output.folder <- "output.tables/"
+if (!file.exists(output.folder)) {
+  dir.create(output.folder)
+}
+
+library(arrow)
+library(dplyr)
+library(stringr)
+
+# NOTE:
+# The priority fields dataset (priority_fields_062026.parquet) is generated
+# through preprocessing scripts in the "field_picking" folder. The main script,
+# pick_fields.py, extracts and structures MARC fields for downstream analysis.
+# This script reads the prepared Parquet file and performs further cleaning
+# and harmonisation. Comments were generated with AI assistance and validated
+# by Julia Matveeva.
+
+library(arrow)
+library(dplyr)
+
+url <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/priority_fields.parquet"
+
+
+
+df.orig <- arrow::read_parquet(url)
+
+ names(df.orig) <- c(
+   "id", "leader", "field_008",
+   "author_name", "author_date", "asteri_id",
+   "language_041", "language_original",
+   "title_uniform", "title", "title_remainder", "title_part_number",
+   "publication_place", "publisher", "physical_dimensions", "physical_extent",
+   "publication_frequency", "publication_dates", "signum", "signum2",
+   "UDC", "UDC_aux", "unknown", "genre_655", "subject_650", "note_500",
+   "unknown1", "unknown2", "unknown3"
+ )
+ df.orig <- df.orig[, !is.na(names(df.orig)), drop = FALSE]
+ df.orig <- slice(df.orig, -(1:2))
+ 
+ df.orig <- df.orig %>%
+   filter(!if_all(everything(), ~ is.na(.) | trimws(as.character(.)) == "")) %>%
+   distinct()
+
+ #extract from leader-> type_of_record and bibliographic_level and add to data
+ source("leader.R")
+ 
+ #extract from 008 -> date_entered, publication_status, publication_time,
+ source("008_field.R") 
+ 
+ df.new <- df.orig %>%
+  dplyr::select(
+       id, leader, field_008,
+       author_name, author_date, asteri_id, 
+       title, title_remainder,title_part_number,
+       language_041, language_original,
+       publication_dates, signum, 
+       UDC, UDC_aux, genre_655
+     )
+ arrow::write_parquet(df.new, "subset_raw_2024.parquet")
+ 
+url <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/subset_raw_2024.parquet"
+
+url <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/harmonized_fennica_subsets.csv"
+names(arrow::read_parquet(url))
+ 
+df.orig <- arrow::read_parquet(url)
+
+#extract from leader-> type_of_record and bibliographic_level and add to data
+source("leader.R")
+
+#extract from 008 -> date_entered, publication_status, publication_time,
+source("008_field.R")
+
+
+# #initialize df.harmonized
+df.harmonized <- data.frame(id = df.orig$id,
+                            data_element = df.orig$data_element_008,
+                            genre_008 = df.orig$converted_008_33,
+                            record_type = df.orig$type_of_record,
+                            biblio_level = df.orig$bibliographic_level,
+                            publication_status = df.orig$publication_status)
+
+field <- "author_name"
+df.orig$author_name[df.orig$author_name == ""] <- NA
+# Full author name (Last, First, Full)
+author <- polish_author(df.orig[[field]], verbose = TRUE)
+
+
+# Collect the results into a data.frame
+df.tmp <- data.frame(id = df.orig$id, 
+                     orig = df.orig$author_name,
+                     author_name = author$full_name, 
+                     first = author$first, 
+                     last= author$last)
+
+df.tmp$author_name[trimws(df.tmp$author_name) == ""] <- NA
+df.tmp$author_name[trimws(df.tmp$author_name) == "NA"] <- NA
+df.tmp$author_name[trimws(df.tmp$author_name) == "-"] <- NA
+
+df.tmp$first[trimws(df.tmp$first) == ""] <- NA
+df.tmp$first[trimws(df.tmp$first) == "-"] <- NA
+df.tmp$first[trimws(df.tmp$first) == "NA"] <- NA
+
+
+df.tmp$last[trimws(df.tmp$last) == ""] <- NA
+df.tmp$last[trimws(df.tmp$last) == "-"] <- NA
+df.tmp$last[trimws(df.tmp$last) == "NA"] <- NA
+df.harmonized$author_name_100 <- df$author_name
+df.harmonized$first_100 <- df$first
+df.harmonized$last_100 <- df$author_name
+
+
+field <- "author_date"
+
+# Empty strings to NA
+df.orig[[field]][df.orig[[field]] == ""] <- NA
+
+# TODO make a tidy cleanup function to shorten the code here
+df.tmp <- polish_author_years(df.orig[[field]], check = TRUE)
+
+df.tmp <- df.tmp %>%
+  dplyr::rename(
+    author_birth = from,
+    author_death = till
+  ) %>%
+  mutate(
+    author_age = author_death - author_birth,
+    
+    # fix BCE→CE crossing (no year 0)
+    author_age = ifelse(
+      !is.na(author_birth) & !is.na(author_death) &
+        author_birth < 0 & author_death > 0,
+      author_age - 1,
+      author_age
+    ),
+    
+    # remove impossible / implausible ages
+    author_age = ifelse(
+      author_age < 10 | author_age > 110,
+      NA,
+      author_age
+    ),
+    
+    # remove zero just in case
+    author_age = na_if(author_age, 0)
+  )         # Replace 0 age with NA
+
+harm <- paste0(
+  ifelse(is.na(df.tmp$author_birth), "", df.tmp$author_birth),
+  "-",
+  ifelse(is.na(df.tmp$author_death), "", df.tmp$author_death)
+)
+harm <- dplyr::na_if(trimws(harm), "")
+harm <- dplyr::na_if(harm, "-")
+
+# Add melinda id info as first column
+df.tmp <- bind_cols(id = df.orig$id,
+                    author_date = harm,
+                    df.tmp)
+rownames(df.tmp) <- NULL
+
+df_date <- df.tmp
+
+df.harmonized$author_birth <- df.tmp$author_birth
+df.harmonized$author_death <- df.tmp$author_death
+df.harmonized$author_age <- df.tmp$author_age
+
+# Define the field to harmonize
+field <- "language_041"
+
+# Harmonize the raw data
+out <- polish_languages(df.orig[[field]])
+df.tmp <- out
+# Reset the index to convert it into a single-index DataFrame
+row.names(df.tmp) <- NULL
+
+# Collect the results into a data.frame
+df.tmp$id <- df.orig$id
+
+df.tmp <- df.tmp %>%
+  dplyr::rename(language = full_language_name)
+
+df.harmonized$language <- df.tmp$full_language_name
+df.harmonized$language_primary <- df.tmp$language_primary
+df.harmonized$language_multi <- df.tmp$multiple
+
+
+# Define the field to harmonize
+field <- "language_original"
+
+# Harmonize the raw data
+out <- polish_languages(df.orig[[field]])
+df.tmp <- out
+# Reset the index to convert it into a single-index DataFrame
+row.names(df.tmp) <- NULL
+
+# Collect the results into a data.frame
+df.tmp$id <- df.orig$id
+
+df.tmp <- df.tmp %>%
+  dplyr::rename(language = full_language_name)
+
+df.harmonized$language_original <- df.tmp$full_language_name
+df.harmonized$language_original_primary <- df.tmp$language_primary
+df.harmonized$language_original_multi <- df.tmp$multiple
+df.harmonized$lang_original_orig <- df.orig$language_original
+
+
+field <- "publication_time"
+
+#polish full data
+tmp  <- polish_years_008(df.orig[[field]])
+
+# Make data.frame
+# Make sure if it called df_pubtime for publication_time, other fields have df.tmp 
+# because publication_time field is sourced in other field processing files 
+df_pubtime <- data.frame(id = df.orig$id,
+                         original = tmp$original,
+                         publication_year_from = tmp$from,
+                         publication_year_till = tmp$till, 
+                         publication_year = tmp$publication_year, 
+                         publication_decade = tmp$decade)
+
+df.harmonized$publication_year_from <- df_pubtime$publication_year_from 
+df.harmonized$publication_year_till <- df_pubtime$publication_year_till
+df.harmonized$publication_year <- df_pubtime$publication_year
+df.harmonized$publication_decade <- df_pubtime$publication_decade
+
+#Genre/form data or focus term (NR)
+
+field <- "genre_655"
+
+df.orig[[field]][df.orig[[field]] == ""] <- NA
+df.orig[[field]][df.orig[[field]] == " "] <- NA
+
+df.tmp <- polish_genre_655(df.orig[[field]])
+df.tmp$id <- df.orig$id
+df.tmp <- select(df.tmp, id, everything())
+
+
+# Ensure the column is character
+df.tmp$harmonized <- as.character(trimws(df.tmp$harmonized))
+df.tmp$harmonized[df.tmp$harmonized == ""] <- NA
+
+# Reset the index to convert it into a single-index DataFrame
+row.names(df.tmp) <- NULL
+
+df.harmonized$genre_655 <- df.tmp$harmonized
+
+
+#080 - Universal Decimal Classification Number (R)
+
+field <- "UDC"
+
+# Harmonize the raw data
+out <- polish_udk(df.orig[[field]])
+
+
+df.tmp <- out$full
+df.tmp$id <- df.orig$id
+df.tmp$udk_aux <- polish_udk_aux(df.orig$UDC_aux)
+df.tmp <- dplyr::select(df.tmp, id, everything())
+df.tmp$id2 <- df.orig$other_system_id
+
+
+df.tmp1 <- out$undetermined
+
+# Reset the index to convert it into a single-index DataFrame
+row.names(df.tmp) <- NULL
+row.names(df.tmp1) <- NULL
+
+df.harmonized$udk_orig <- df.orig$UDC 
+df.harmonized$udk_harm <- df.tmp$cleaned
+df.harmonized$udk_aux <- df.tmp$udk_aux
+df.harmonized$udk <- df.tmp$converted
+df.harmonized$udk_primary <- df.tmp$primary 
+df.harmonized$udk_multi <- df.tmp$multi_udk
+
+
+
+df.harmonized <- unique(df.harmonized)
 
 
 # Clean the corresponding columns in the other dataframe (df.harmonized)
 df.harmonized$signum <- gsub("\\s+", "", df.harmonized$signum)  # Remove all spaces
-df.harmonized$melinda_id <- as.character(df.harmonized$melinda_id)  # Convert to character
+df.harmonized$id <- as.character(df.harmonized$id)  # Convert to character
 df.harmonized$signum <- gsub("1972", "", df.harmonized$signum)
 df.harmonized$signum <- gsub("[[:space:];-]", "",df.harmonized$signum)
 df.harmonized$signum <- tolower(df.harmonized$signum)
@@ -45,19 +356,37 @@ df.harmonized <- unique(df.harmonized)
 #        fileEncoding = "UTF-8")
 ##########################
 #Apply criteria 
+
+
+
+library(readr)
+url <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/harmonized_fennica_subsets.csv"
+df <- read_tsv(
+  url,
+  quote = "",
+  show_col_types = FALSE
+)
+
+dim(df)
+
+df.harmonized <- df
 #1. 1809-1917
 list <- df.harmonized %>% filter(publication_year >= 1809 & publication_year <= 1917)
+list
 #2. Books
 # Start with filtering for "Language material"
 list <- list %>%
   filter(record_type == "Language material")
 
+
 list <- list %>%
   filter(biblio_level == "Monograph/Item")
+
 
 #3. Finnish/Swedish
 # Keep only rows where `language` contains "fin" or "swe", or is NA
 list <- list[grepl("Finnish|Swedish", list$language) | is.na(list$language), ]
+
 
 list <- list[
   sapply(strsplit(list$language, ";"), function(x) {
@@ -67,9 +396,9 @@ list <- list[
 ]
 
 list <- list %>%
-  filter(language_original == "")
+  filter(is.na(language_original))
+list
 
-prim <- list 
 
 #4. Genre
 
@@ -122,9 +451,9 @@ list[list == ""] <- NA
 
 
 list <- list %>%
-  group_by(title, author_name_100) %>%
+  group_by(title_2, author_name) %>%
   filter(publication_year == min(publication_year)) %>%
-  distinct(title, author_name_100, .keep_all = TRUE) %>%
+  distinct(title_2, author_name, .keep_all = TRUE) %>%
   arrange(publication_year)
 
 # Count how many signums are empty

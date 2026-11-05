@@ -1,37 +1,40 @@
-#' @title Check Volumes
-#' @description Pick volume information from page number field
-#' @param x Page number field. Vector or factor of strings.
-#' @return Volume information
-#' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
-#' @examples \dontrun{check_volumes("v.4, 293")}
-#' @keywords utilities
-check_volumes <- function (x) {
-
-  nvol <- vtext <- NULL
-  n2 <- n1 <- NULL
-
-  # Handle some rare special cases manually
-  if (all(is.na(x))) {
+#' Check Volumes
+#'
+#' Moved from funcs.R. Documentation to be added.
+#' @keywords internal
+#' @export
+check_volumes <- function(x) {
   
-    nvol <- NA
-    vtext <- NA
+  nvol <- NA
+  vtext <- NA
   
-  } else if (length(grep("^v.[ ]*[0-9]+[ ]*-[ ]*[0-9]+.*$", x)) > 0) {
-  
-    n1 <- as.numeric(gsub("^v.[ ]*([0-9]+)[ ]*-[ ]*[0-9]+.*$", "\\1", x))
-    n2 <- as.numeric(gsub("^v.[ ]*[0-9]+[ ]*-[ ]*([0-9]+).*$", "\\1", x))
-    
-    # Number of volumes
-    nvol <- n2 - n1 + 1
- 
-    # Volume statement
-    vtext <- paste("v.", n1, "-", n2, sep = "")
-
+  if (length(x) == 0 || all(is.na(x))) {
+    return(list(n = nvol, text = vtext))
   }
-
-  if ( is.null(vtext) ) { vtext <- "" }
-
+  
+  x <- as.character(x[1])
+  x <- stringr::str_trim(x)
+  
+  if (is.na(x) || x == "") {
+    return(list(n = nvol, text = vtext))
+  }
+  
+  # v.4-6, 293  -> 3 volumes
+  if (grepl("^v\\.[ ]*[0-9]+[ ]*-[ ]*[0-9]+.*$", x)) {
+    
+    n1 <- suppressWarnings(
+      as.numeric(gsub("^v\\.[ ]*([0-9]+)[ ]*-[ ]*[0-9]+.*$", "\\1", x))
+    )
+    
+    n2 <- suppressWarnings(
+      as.numeric(gsub("^v\\.[ ]*[0-9]+[ ]*-[ ]*([0-9]+).*$", "\\1", x))
+    )
+    
+    if (!is.na(n1) && !is.na(n2)) {
+      nvol <- n2 - n1 + 1
+      vtext <- paste0("v.", n1, "-", n2)
+    }
+  }
+  
   list(n = nvol, text = vtext)
- 
 }

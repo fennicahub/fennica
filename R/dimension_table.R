@@ -9,21 +9,21 @@
 #' @keywords utilities
 dimension_table <- function (...) {
 
-  f <- system.file("extdata/documentdimensions.csv", package = "bibliographica")
-  dd <- read.csv(f, header = TRUE, sep = ",")# [-1,]
+  #f <- system.file("extdata/documentdimensions.csv", package = "bibliographica")
+  dd <- read.csv("documentdimensions.csv", header = TRUE, sep = ",")# [-1,]
   colnames(dd) <- gsub("^X", "", colnames(dd))
   colnames(dd)[[1]] <- "height"
   colnames(dd) <- gsub("NA.", "NA", colnames(dd))
   dd <- dd[-1,]
 
   dd <- apply(dd, 2, as.character)
-  
+
   # Add 1to
   ss <- sheet_sizes()
-  
+
   dd <- cbind(dd, "1to" = rep("x", nrow(dd)))
   row1 <- rep("x", ncol(dd))
-  dd <- rbind(row1, dd)  
+  dd <- rbind(row1, dd)
   dd[, "height"] <- as.character(dd[, "height"])
   dd[,"NA"] <- as.character(dd[,"NA"])
   dd[,"1to"] <- as.character(dd[,"1to"])

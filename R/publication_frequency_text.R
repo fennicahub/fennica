@@ -4,7 +4,6 @@
 #' @param peryear Estimated annual publication frequency
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
 #' @examples \dontrun{df <- publication_frequency_text("Twice per year" 2)}
 #' @keywords utilities
 publication_frequency_text <- function (x, peryear) {
@@ -14,7 +13,7 @@ publication_frequency_text <- function (x, peryear) {
   peryear.text[!is.na(peryear)] <- as.character(peryear[!is.na(peryear)])
 
   # TODO move to inst/extdata conversion table
-  f <- system.file("extdata/frequency_conversions.csv", package = "bibliographica")
+  f <- system.file("extdata/frequency_conversions.csv", package = "comhis")
   freqs <- read_mapping(f, sep = ",", mode = "vector", include.lowercase = FALSE, from = "name", to = "annual")
   freqs <- sapply(freqs, function (s) {eval(parse(text=s))})
 
@@ -33,5 +32,3 @@ publication_frequency_text <- function (x, peryear) {
 
   peryear.text
 }
-
-

@@ -1,17 +1,22 @@
+#' Harmonize Volume
+#'
+#' Moved from funcs.R. Documentation to be added.
+#' @keywords internal
+#' @export
 harmonize_volume <- function (x, verbose = FALSE, vol.synonyms = NULL) {
 
   if (is.null(vol.synonyms)) {
-    f <- system.file("extdata/harmonize_volume.csv", package = "bibliographica")
+    f <- system.file("extdata/harmonize_volume.csv", package = "fennica")
     if (f == "") {
-      f <- system.file("inst/extdata/harmonize_volume.csv", package = "bibliographica")
+      f <- system.file("inst/extdata/harmonize_volume.csv", package = "fennica")
     }
-    vol.synonyms <- read_mapping(f, sep = ";", mode = "table")  
+    vol.synonyms <- read_mapping(f, sep = ";", mode = "table")
   }
 
   if (verbose) {message("Initial harmonization")}
   s <- condense_spaces(x)
-  s[grep("^v {0,1}[:|;]$", s)] <- "v"  
-  s[s %in% c("v\\. ;", "v\\.:bill\\. ;")] <- NA  
+  s[grep("^v {0,1}[:|;]$", s)] <- "v"
+  s[s %in% c("v\\. ;", "v\\.:bill\\. ;")] <- NA
 
   # FIXME can we put this in synonymes
   s <- gsub("vols*\\.", "v.", s)
@@ -29,7 +34,7 @@ harmonize_volume <- function (x, verbose = FALSE, vol.synonyms = NULL) {
   s <- gsub("\ *vol\\.{0,1} {0,1}$", " v. ", s)
   s <- gsub("\ *vol\\.", "v. ", s)
   s <- gsub(" vol\\.* *;*", "v. ", s)
-  s <- gsub(" vol;", "v. ", s)      
+  s <- gsub(" vol;", "v. ", s)
   s <- gsub("^v\\.\\(", "(", s)
   s <- gsub(" v {0,1}$", "v. ", s)
   s <- condense_spaces(s)
@@ -68,65 +73,4 @@ harmonize_volume <- function (x, verbose = FALSE, vol.synonyms = NULL) {
 
   s
 
-}
-
-
-vol_helper <- function (s) {
-
-     s <- gsub("v,", "v ,", s)
-
-     spl <- unlist(strsplit(s, " "), use.names = FALSE)
-
-     spl[[1]] <- gsub("v", "v.", spl[[1]])
-
-     s <- spl
-     
-     if (length(spl) > 1) {     
-       s <- paste(spl[1:2], collapse = "")   
-     }
-
-     if (length(spl) > 2) {
-       s <- paste(s, paste(spl[3:length(spl)], collapse = " "), collapse = "")
-     }
-
-  s
-}
-
-vol_helper3 <- function (s) {
-
-  # TODO could be combined with vol_helper to speed up	    
-
-     spl <- unlist(strsplit(s, " "), use.names = FALSE)
-
-     s <- spl
-     
-     if (length(spl) > 1) {     
-       s <- paste(spl[1:2], collapse = "")   
-     }
-
-     if (length(spl) > 2) {
-       s <- paste(s, paste(spl[3:length(spl)], collapse = " "), collapse = "")
-     }
-
-  s
-}
-
-
-vol_helper2 <- function (s) {
-    spl <- unlist(strsplit(s, ","), use.names = FALSE)
-    s <- paste(spl[[1]], "-", spl[-1], sep = "")
-    s
-}
-
-vol_helper4 <- function (s) {
-    spl <- unlist(strsplit(s, ","), use.names = FALSE)
-    n1 <- as.numeric(spl[[1]])
-    n2 <- as.numeric(pick_starting_numeric(spl[[2]]))
-    spl[[2]] <- gsub("^[0-9]*", "", spl[[2]])
-    rest <- spl[[2]]
-    if (length(spl)>2) {
-      rest <- paste(rest, spl[3:length(spl)], sep = ",")
-    }
-    s <- paste(n1+n2, "", rest, sep = "")
-    s
 }

@@ -1,3 +1,8 @@
+#' Gatherings Format
+#'
+#' Moved from funcs.R. Documentation to be added.
+#' @keywords internal
+#' @export
 # Recognize gatherings format
 gatherings_format <- function (x) {
 
@@ -5,5 +10,5 @@ gatherings_format <- function (x) {
 
   # Majority vote
   names(which.max(apply(gtab, 2, function (i) {sum(x %in% i)})))
-  
+
 }

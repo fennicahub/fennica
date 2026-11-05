@@ -4,7 +4,6 @@
 #' @return Polished vector
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("fennica")
 #' @examples x2 <- remove_print_statements("Printed in London")
 #' @keywords utilities
 remove_print_statements <- function (x) {
@@ -14,22 +13,22 @@ remove_print_statements <- function (x) {
   x <- xuniq
 
   terms.single = c()
-  terms.multi = c()  
+  terms.multi = c()
 
   ### Get printing terms from tables in various languages
   for (lang in c("finnish", "french", "german", "swedish", "english")) {
 
     f <- system.file(paste0("extdata/printstop_", lang, ".csv"), package = "fennica")
-    terms <- unique(str_trim(tolower(read.csv(f, stringsAsFactors = FALSE)[,1])))
+    terms <- unique(stringr::str_trim(tolower(read.csv(f, stringsAsFactors = FALSE)[,1])))
 
-    # Harmonize the terms 
+    # Harmonize the terms
     terms.multi <- c(terms.multi, terms[nchar(terms) > 1])
     terms.single <- c(terms.single, terms[nchar(terms) == 1])
 
   }
 
   terms.multi = unique(terms.multi)
-  terms.single = unique(terms.single)  
+  terms.single = unique(terms.single)
 
   x <- remove_terms(x, terms.multi, where = "all", polish = FALSE, include.lowercase = FALSE)
   x <- condense_spaces(x)
@@ -57,7 +56,7 @@ remove_print_statements <- function (x) {
   x <- xuniq <- unique(xorig)
 
   # remove sine loco
-  f <- system.file("extdata/sl.csv", package = "fennica") 
+  f <- system.file("extdata/sl.csv", package = "fennica")
   sineloco <- as.character(read.csv(f)[,1])
   x <- remove_terms(x, sineloco, include.lowercase = TRUE)
 
@@ -75,6 +74,6 @@ remove_print_statements <- function (x) {
   x[x==""] <- NA
 
   x = x[match(xorig, xuniq)]
-  
+
   x
 }

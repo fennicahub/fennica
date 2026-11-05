@@ -6,22 +6,7 @@
 \usage{
 polish_languages(x)
 }
-\arguments{
-\item{x}{language field (a vector)}
-}
-\value{
-data.frame with separate fields for different languages
-}
 \description{
-Construct binary matrix of languages for each entry
+Moved from funcs.R. Documentation to be added.
 }
-\examples{
-\dontrun{df <- mark_languages(c("fin;lat","eng"))}
-}
-\references{
-See citation("fennica")
-}
-\author{
-Leo Lahti \email{leo.lahti@iki.fi}
-}
-\keyword{utilities}
+\keyword{internal}

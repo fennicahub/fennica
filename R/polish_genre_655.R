@@ -1,53 +1,58 @@
+#' Polish Genre 655
+#'
+#' Moved from funcs.R. Documentation to be added.
+#' @keywords internal
+#' @export
 polish_genre_655 <- function(x) {
-  x0 <- x
-  x <- gsub("\\.", "", as.character(x))  # Ensure x is treated as a character and remove dots
   
-  # Load the genre-language mapping
-  genre_lang_df <- read.csv("genre_655.csv", sep = ";", stringsAsFactors = FALSE)
+  x0 <- as.character(x)
   
-  # Function to remove duplicates, capitalize first letter, and rejoin the values
-  remove_duplicates <- function(x) {
-    if (is.na(x) || x == "") return(NA)  # Convert empty values to NA
-    unique_values <- unique(strsplit(x, "\\|")[[1]])  # Split by '|', remove duplicates
-    unique_values <- sapply(unique_values, function(val) {
-      val <- trimws(val)  # Remove leading/trailing spaces
-      paste0(toupper(substring(val, 1, 1)), substring(val, 2))  # Capitalize the first letter
-    })
-    paste(unique_values, collapse = "; ")  # Rejoin with '; '
+  url <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/unique_slm_labels_fi.csv"
+            
+  slm_table <- read.csv(
+    file = url,
+    stringsAsFactors = FALSE,
+    fileEncoding = "UTF-8"
+  )
+  if (!"label" %in% names(slm_table)) {
+    stop("Column 'label' not found in SLM labels file. Available columns: ",
+         paste(names(slm_table), collapse = ", "))
   }
   
-  # Apply the function to the input
-  harmonized <- sapply(x, remove_duplicates)  # Apply on x, not x0
+  slm_labels <- slm_table %>%
+    dplyr::pull(label) %>%
+    as.character() %>%
+    stringr::str_trim() %>%
+    na.omit() %>%
+    unique()
   
-  # Function to determine languages
-  assign_languages <- function(genre_list) {
-    if (is.na(genre_list)) return(c(NA, NA, NA))  # If NA, return NA for all languages
-    genres <- unlist(strsplit(genre_list, "; "))  # Split by '; ' to get individual genres
+  
+  clean_one <- function(value) {
+    if (is.na(value) || value == "") return(NA_character_)
     
-    # Check which languages exist for each genre
-    finnish <- swedish <- english <- NA
-    for (genre in genres) {
-      lang <- genre_lang_df$language[match(genre, genre_lang_df$genre)]
-      if (!is.na(lang)) {
-        if (lang == "Finnish") finnish <- ifelse(is.na(finnish), genre, paste(finnish, genre, sep = "; "))
-        if (lang == "Swedish") swedish <- ifelse(is.na(swedish), genre, paste(swedish, genre, sep = "; "))
-        if (lang == "English") english <- ifelse(is.na(english), genre, paste(english, genre, sep = "; "))
-      }
-    }
-    return(c(finnish, swedish, english))
+    values <- value %>%
+      stringi::stri_trans_nfc() %>%
+      stringr::str_replace_all("\\u00A0", " ") %>%
+      stringr::str_replace_all("\\.", "") %>%
+      stringr::str_split("\\|") %>%
+      unlist() %>%
+      stringr::str_squish()
+    
+    values <- unique(values[values != ""])
+    
+    matched <- values[values %in% slm_labels]
+    
+    
+    if (length(matched) == 0) NA_character_
+    else paste(matched, collapse = "; ")
   }
   
-  # Assign languages based on harmonized genres
-  lang_matrix <- t(sapply(harmonized, assign_languages))
+  harmonized <- vapply(x0, clean_one, character(1))
   
-  df <- data.frame(
+  data.frame(
     original = x0,
     harmonized = harmonized,
-    finnish = lang_matrix[,1],
-    swedish = lang_matrix[,2],
-    english = lang_matrix[,3],
+    finnish = harmonized,
     stringsAsFactors = FALSE
   )
-  
-  return(df)
 }

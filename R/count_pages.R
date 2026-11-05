@@ -1,3 +1,8 @@
+#' Count Pages
+#'
+#' Moved from funcs.R. Documentation to be added.
+#' @keywords internal
+#' @export
 count_pages <- function (z) {
 
   pp <- 0

@@ -5,13 +5,12 @@
 #' @param output.folder Output folder path
 #' @return NULL
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
 #' @export
 #' @examples # generate_summary_tables(df)
 #' @keywords utilities
 generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "output.tables") {
 
-  # Circumvent build warnings			
+  # Circumvent build warnings
   df <- author <- author_name <- author_birth <- author_death <- author_pseudonyme <- author_gender <- name <- NULL
   mean_pagecounts_multivol <- mean_pagecounts_singlevol <- mean_pagecounts_issue <- NULL
   obl <- NULL
@@ -35,23 +34,23 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
   width <- NULL
   height <- NULL
 
-  # Ensure compatibility			
+  # Ensure compatibility
   df.orig <- df.orig[match(df.preprocessed$original_row, df.orig$original_row),]
 
   message("Write summaries of field entries and count stats for all fields")
   for (field in setdiff(names(df.preprocessed),
-    c(names(df.preprocessed)[grep("language", names(df.preprocessed))] , 
+    c(names(df.preprocessed)[grep("language", names(df.preprocessed))] ,
     "row.index", "paper", "publication_decade",
     "publication_year", "publication_year_from", "publication_year_till",
     "publication_interval",
     "publication_interval_from",
-    "publication_interval_till",        
-    "subject_topic", 
+    "publication_interval_till",
+    "subject_topic",
     "pagecount", "obl", "obl.original", "original_row", "dissertation",
     "synodal", "language", "original", "unity", "author_birth", "author_death",
     "gatherings.original", "width.original", "height.original",
     "longitude", "latitude", "page", "item", "publisher.printedfor",
-    "publisher", "author_pseudonyme", 
+    "publisher", "author_pseudonyme",
     "control_number", "system_control_number",
     "author_name", "author", "area", "width", "height", "gender"))) {
 
@@ -81,7 +80,7 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
       x <- tab %>% group_by(original, polished) %>%
                    tally() %>%
 		   arrange(desc(n))
-      
+
       tmp <- write.table(x, file = paste(output.folder, field, "_conversion_nontrivial.csv", sep = ""),
                             quote = FALSE,
 			    row.names = FALSE
@@ -116,7 +115,7 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
          tally() %>%
 	 arrange(desc(n))
 
-  write.table(x, 
+  write.table(x,
       file = paste(output.folder, paste("author_conversion_nontrivial.csv", sep = "_"), sep = ""),
       quote = FALSE,
       row.names = FALSE
@@ -144,22 +143,22 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
      polished <- as.character(df.preprocessed[[field]][inds])
      tab <- cbind(original = original, polished = polished)
      # Exclude trivial cases (original == polished exluding cases)
-     tab <- tab[!tolower(tab[, "original"]) == tolower(tab[, "polished"]), ] 
+     tab <- tab[!tolower(tab[, "original"]) == tolower(tab[, "polished"]), ]
      tmp <- write_xtable(tab, paste(output.folder, field, "_conversion_nontrivial.csv", sep = ""), count = TRUE)
    }
-  
+
   # -----------------------------------------------------
 
   message("Author")
   # Separate tables for real names and pseudonymes
   tab <- df.preprocessed %>% filter(!author_pseudonyme) %>%
       	 		     select(author, author_gender)
-			     
+
   tmp <- write_xtable(tab,
       paste(output.folder, paste("author_accepted.csv", sep = "_"), sep = ""),
       count = FALSE, sort.by = "author")
 
-  # -------------------------------------------------      
+  # -------------------------------------------------
 
   message("Pseudonyme")
   tab <- df.preprocessed %>% filter(author_pseudonyme) %>% select(author)
@@ -186,14 +185,14 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
   message("Discarded gender")
   inds <- which(is.na(df.preprocessed[["author_gender"]]))
   dg <- condense_spaces(gsub("\\.", " ", tolower(as.vector(na.omit(as.character(df.preprocessed$author[inds]))))))
-  inds <- grep("^[a-z] [a-z]-[a-z]$", dg)  
+  inds <- grep("^[a-z] [a-z]-[a-z]$", dg)
   if (length(inds)>0) {
     dg <- dg[-inds]
   }
   tmp <- write_xtable(dg,
         paste(output.folder, "author_gender_discarded.csv", sep = ""),
 	count = TRUE)
- 
+
   message("Author gender tables realized in the final data")
   tab <- data.frame(list(name = pick_firstname(df.preprocessed$author_name),
                          gender = df.preprocessed$author_gender))
@@ -221,8 +220,8 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
   inds <- c(which(nchar(tmp) == 1),
             grep("^[a-z]{1,2} [a-z]{1,2}$", tmp),
             grep("^[a-z]{1,2} [a-z]{1,2} von$", tmp),
-	    grep("^von$", tmp),	    
-            grep("^[a-z] von$", tmp),	    
+	    grep("^von$", tmp),
+            grep("^[a-z] von$", tmp),
        	    grep("^[a-z] [a-z] [a-z]$", tmp))
   if (length(inds) > 0) { tmp <- tmp[-inds] }
   tmpg <- write_xtable(tmp, paste(output.folder, "gender_ambiguous.csv", sep = ""))
@@ -240,7 +239,7 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
           group_by(publisher, self_published) %>%
 	  tally() %>%
 	  arrange(desc(n))
-   
+
    s <- write.table(x,
      	  file = paste(output.folder, field, "_accepted.csv", sep = ""),
 	  quote = FALSE, row.names = FALSE
@@ -253,8 +252,8 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
       # Remove trivial cases to simplify output
       inds <- c(grep("^\\[*s\\.*n\\.*\\]*[0-9]*\\.*$", tolower(original)),
       	        grep("^\\[*s\\.*n\\.*\\[*[0-9]*$", tolower(original)))
-		
-      if (length(inds) > 0) {		
+
+      if (length(inds) > 0) {
         original <- original[-inds]
       }
       tmp <- write_xtable(original, paste(output.folder, field, "_discarded.csv", sep = ""), count = TRUE)
@@ -268,7 +267,7 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
       	 		      polished = x[inds]),
       paste(output.folder, paste(field, "conversion_nontrivial.csv", sep = "_"),
       sep = ""), count = TRUE)
-    
+
   # --------------------------------------------
 
 
@@ -292,8 +291,8 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
       # Remove trivial cases to simplify output
       inds <- c(grep("^\\[*s\\.*n\\.*\\]*[0-9]*\\.*$", tolower(original)),
       	        grep("^\\[*s\\.*n\\.*\\[*[0-9]*$", tolower(original)))
-		
-      if (length(inds) > 0) {		
+
+      if (length(inds) > 0) {
         original <- original[-inds]
       }
       tmp <- write_xtable(original, paste(output.folder, field, "_discarded.csv", sep = ""), count = TRUE)
@@ -308,7 +307,7 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
       	 		      polished = x[inds]),
       paste(output.folder, paste(nam, "conversion_nontrivial.csv", sep = "_"),
       sep = ""), count = TRUE)
-      
+
   # ----------------------------
 
   message("Pagecount  conversions")
@@ -322,16 +321,16 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
   # x2[is.na(df.preprocessed[["pagecount.orig"]])] <- "estimate"
   inds <- which(!is.na(x) & !(tolower(o) == tolower(x)) &
                 !is.na(df.preprocessed[["pagecount.orig"]]))
-		
+
   tmp <- cbind(gatherings = g[inds],
-      	                    original_extent = o[inds],  
+      	                    original_extent = o[inds],
       	 		    final_pagecount = x[inds]
 			    )
   xx <- as.data.frame(tmp) %>% group_by(gatherings, original_extent, final_pagecount) %>%
                               tally() %>%
 			      arrange(desc(n))
 
-  write.table(xx, 
+  write.table(xx,
     file = paste(output.folder, "pagecount_conversions.csv", sep = ""),
        quote = FALSE,
        row.names = FALSE)
@@ -342,7 +341,7 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
   inds <- which(is.na(df.preprocessed$pagecount.orig))
 
   tmp <- cbind(
-      	   gatherings = g[inds],	   
+      	   gatherings = g[inds],
 	   physical_extent = o[inds],
 	   estimated_pagecount = x[inds]
 	   )
@@ -361,11 +360,11 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
   tab <- cbind(original = o, x)
   tab <- tab[!is.na(tab$publication_year),]
   xx <- as.data.frame(tab) %>% group_by(original, publication_year) %>% tally() %>% arrange(desc(n))
-  
+
   tmp <- write.table(xx,
       file = paste(output.folder, "publication_year_conversion.csv",
       sep = ""), quote = FALSE, row.names = FALSE)
-  
+
   message("Discarded publication year")
   o <- as.character(df.orig[["publication_time"]])
   x <- as.character(df.preprocessed[["publication_year"]])
@@ -383,25 +382,25 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
 
      dfp <- df.preprocessed[, c("publication_frequency_text",
 			        "publication_frequency_annual")]
-     # Remove NA			 
+     # Remove NA
      inds <- is.na(dfp$publication_frequency_text) &
      	     is.na(dfp$publication_frequency_annual)
      dfp <- dfp[!inds,]
      xx <- dfp %>% group_by(publication_frequency_text, publication_frequency_annual) %>%
                    tally() %>%
 		   arrange(desc(publication_frequency_annual))
-     
+
     tmp <- write.table(xx,
       file = paste(output.folder, "publication_frequency_accepted.csv", sep = ""),
       quote = FALSE, row.names = FALSE
       )
-  
+
     message("Conversion: publication frequency")
     o <- cbind(original_frequency = condense_spaces(tolower(gsub("\\.$", "", as.character(df.orig[["publication_frequency"]])))),
                original_interval = condense_spaces(tolower(gsub("\\.$", "", as.character(df.orig[["publication_interval"]])))),
                original_time = condense_spaces(tolower(gsub("\\.$", "", as.character(df.orig[["publication_time"]]))))
        )
-       
+
     x <- df.preprocessed[, c("publication_frequency_text", "publication_frequency_annual")]
     tab <- cbind(x, o)
     tab$publication_frequency_annual <- round(tab$publication_frequency_annual, 2)
@@ -414,23 +413,23 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
     tmp <- write.table(xx,
       file = paste(output.folder, "publication_frequency_conversion.csv",
       sep = ""), quote = FALSE, row.names = FALSE)
-  
+
     message("Discarded publication frequency")
     o <- as.character(df.orig[["publication_frequency"]])
     x1 <- as.character(df.preprocessed[["publication_frequency_annual"]])
-    x2 <- as.character(df.preprocessed[["publication_frequency_text"]])    
+    x2 <- as.character(df.preprocessed[["publication_frequency_text"]])
     inds <- which(is.na(x1) & is.na(x2))
     tmp <- write_xtable(o[inds],
       paste(output.folder, "publication_frequency_discarded.csv", sep = ""),
       count = TRUE)
-      
+
   }
 
   # --------------------------------------------
 
   message("Conversion: publication interval")
   if ("publication_interval_from" %in% names(df.preprocessed)) {
-  
+
     # Publication interval
     o <- tolower(gsub("\\.$", "", as.character(df.orig[["publication_interval"]])))
     x <- df.preprocessed[, c("publication_interval_from", "publication_interval_till")]
@@ -440,7 +439,7 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
     tmp <- write.table(xx,
       paste(output.folder, "publication_interval_conversion_nontrivial.csv",
       sep = ""), quote = FALSE, row.names = FALSE)
-  
+
     message("Discarded publication interval")
     o <- df.orig[, c("publication_interval", "publication_time", "publication_frequency")]
     o$publication_time <- gsub("^\\[", "", gsub("\\]$", "", gsub("\\.$", "", o$publication_time)))
@@ -462,7 +461,7 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
     xx <- x[inds,] %>% group_by(publication_interval_from, publication_interval_till) %>% tally() %>% arrange(desc(n))
     tmp <- write.table(xx,
       file = paste(output.folder, "publication_interval_accepted.csv", sep = ""),
-      quote = FALSE, row.names = FALSE      
+      quote = FALSE, row.names = FALSE
       )
 
   }
@@ -472,7 +471,7 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
   message("Authors with missing life years")
   tab <- df.preprocessed %>% filter(!is.na(author_name) & (is.na(author_birth) | is.na(author_death))) %>% select(author_name, author_birth, author_death)
   tmp <- write.table(tab, file = paste(output.folder, "authors_missing_lifeyears.csv", sep = ""), quote = F, row.names = F)
- 
+
   message("Ambiguous authors with many birth years")
   births <- split(df.preprocessed$author_birth, df.preprocessed$author_name)
   births <- births[sapply(births, length, USE.NAMES = FALSE) > 0]
@@ -484,63 +483,6 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
   write.table(dfs, paste(output.folder, "author_life_ambiguous.csv", sep = ""), quote = F, sep = "\t", row.names = FALSE)
 
   # -------------------------------------------------------
-
-  message("Undefined language")
-  gc(); rm(dfs); rm(tmp) # Cleanup
-  # Remove "und" from the list ("Undetermined")
-  f <- system.file("extdata/language_abbreviations.csv", package = "bibliographica")
-  abrv <- read_mapping(f, include.lowercase = T, self.match = T, ignore.empty = FALSE, mode = "table", sep = "\t")
-  # List unique languages that occur in the data
-  lang <- tolower(df.orig$language)
-  lang <- unique(lang[!is.na(lang)])
-  lang <- unlist(strsplit(lang, ";"), use.names = FALSE)
-  lang <- unique(lang)
-  lang <- lang[!grepl("^[0-9]$", lang)] # Remove numerics
-  # Remove the known ones (und is Undetermined)
-  known.abbreviations <- setdiff(abrv$synonyme, "und") # und = Undetermined
-  discarded.lang <- c("*", ".", "^,", "", "-", "\\\\?", "&")
-  unknown.lang <- lang[!lang %in% c(known.abbreviations, discarded.lang)]
-
-  message("Write unknown languages")
-  if (length(unknown.lang)>0) {
-    ltab <- table(df.orig$language)
-    #spl <- unlist(strsplit(names(ltab), ";"), use.names = FALSE)
-    # Count occurrences for each unknown lang
-    # TODO should be easy to speed up by considering unique entries only
-    # and them summing up their stats
-    # Identify hits 0/1
-    u <- sapply(unknown.lang, function (ul) grepl(paste("^", ul, "$", sep = ""), names(ltab))) |
-      	 sapply(unknown.lang, function (ul) grepl(paste("^", ul, ";", sep = ""), names(ltab))) |
-      	 sapply(unknown.lang, function (ul) grepl(paste(";", ul, ";", sep = ""), names(ltab))) |
-      	 sapply(unknown.lang, function (ul) grepl(paste(";", ul, "$", sep = ""), names(ltab)))
-
-    # Multiply by counts of each case 
-    u <- apply(u, 2, function (x) {x * ltab})	 
-
-    # Sum up the occurrence counts for each unknown language
-    u <- colSums(u)
-    u <- u[u > 0]    
-    u <- rev(sort(u))
-    tab <- cbind(term = names(u), n = unname(u))
-    tmp <- write.csv(tab,
-	     file = paste(output.folder, "language_discarded.csv", sep = ""),
-	     quote = F, row.names = F)
-  } else {
-    write.csv("No entries.", file = paste(output.folder, "language_discarded.csv", sep = ""))
-  }
-
-  message("Accepted languages")
-  known.lang <- lang[lang %in% known.abbreviations]
-  tmp <- write_xtable(map(known.lang, abrv), paste(output.folder, "language_accepted.csv", sep = ""), count = TRUE)
-
-  message("Language conversions")
-  field = "language"
-  original <- as.character(df.orig[[field]])
-  polished <- as.character(df.preprocessed[[field]])
-  tab <- cbind(original = original, polished = polished)
-  tmp <- write_xtable(tab, paste(output.folder, field, "_conversions.csv", sep = ""), count = TRUE)
-
-  # ---------------------------------------------------------
 
   message("Page counts")
   use.fields <- intersect(c("pagecount", "volnumber", "volcount"), names(df.preprocessed))
@@ -574,4 +516,3 @@ generate_summary_tables <- function (df.preprocessed, df.orig, output.folder = "
 
   return(NULL)
 }
-

@@ -4,16 +4,13 @@
 #' @return A polished vector
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("fennica")
 #' @examples \dontrun{x2 <- remove_trailing_periods(x)}
 #' @keywords utilities
-remove_trailing_periods <- function (x){ 
+remove_trailing_periods <- function (x){
 
   if (all(is.na(x))) {return(x)}
   x <- gsub("\\.+$", "", x)
   x <- gsub("^\\.+", "", x)
-    
+
   x
 }
-
-

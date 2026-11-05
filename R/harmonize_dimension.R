@@ -1,12 +1,12 @@
 #' @title Harmonize dimension
-#' @description Harmonize dimension information 
+#' @description Harmonize dimension information
 #' @param x A character vector that may contain dimension information
 #' @param synonyms Synonyme table
 #' @return The character vector with dimension information harmonized
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
 #' @examples \dontrun{harmonize_dimension("fol.")}
 #' @keywords internal
+#' @export
 harmonize_dimension <- function (x, synonyms = NULL) {
 
   s <- x
@@ -46,7 +46,7 @@ harmonize_dimension <- function (x, synonyms = NULL) {
 
   # 4to and 8vo -> 4to-8vo
   inds <- grep("[0-9]+.o and [0-9]+.o", s)
-  s[inds] <- gsub(" and ", "-", s[inds])  
+  s[inds] <- gsub(" and ", "-", s[inds])
 
   #4to.;4to
   inds <- grep("^[0-9]+.o[\\.|\\,|;| ]+[0-9]+.o$", s)
@@ -57,4 +57,3 @@ harmonize_dimension <- function (x, synonyms = NULL) {
   s
 
 }
-

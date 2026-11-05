@@ -9,8 +9,8 @@
 #' @keywords utilities
 gatherings_table <- function (...) {
 
-  f <- system.file("extdata/document_size_abbreviations.csv", package = "bibliographica")
-  dd <- read.csv(f, header = TRUE, sep = ";")
+  #f <- system.file("extdata/document_size_abbreviations.csv", package = "bibliographica")
+  dd <- read.csv("document_size_abbreviations.csv", header = TRUE, sep = ";")
   dd <- apply(dd, 2, as.character)
   dd[dd == ""] <- NA
   dd <- as.data.frame(dd, stringsAsFactors = FALSE)

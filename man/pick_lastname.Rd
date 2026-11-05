@@ -25,9 +25,6 @@ Pick last name from full name, assuming the format is known
 \examples{
 pick_lastname("Hobbes, Thomas")
 }
-\references{
-See citation("fennica")
-}
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}
 }

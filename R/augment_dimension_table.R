@@ -7,7 +7,7 @@
 #' @return Augmented dimension table.
 #' @seealso polish_dimensions
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @export
 #' @examples # augment_dimension_table(dim.tab)
 #' @keywords utilities
@@ -26,7 +26,7 @@ augment_dimension_table <- function (dim.tab, dim.info = NULL, sheet.dim.tab = N
   }
 
   # Entry IDs
-  if (verbose) {message("Unique dimension IDs.")}  
+  if (verbose) {message("Unique dimension IDs.")}
   id.orig <- apply(dim.tab, 1, function (x) {paste(as.character(x), collapse = "")})
   dim.tab.uniq <- unique(dim.tab)
   id.uniq <- apply(dim.tab.uniq, 1, function (x) {paste(as.character(x), collapse = "")})
@@ -38,7 +38,7 @@ augment_dimension_table <- function (dim.tab, dim.info = NULL, sheet.dim.tab = N
   # Only consider unique entries to speed up
   tmp <- NULL
   for (i in 1:nrow(dim.tab.uniq)) {
-    if (verbose) {message(paste(i, "/", nrow(dim.tab.uniq)))}  
+    if (verbose) {message(paste(i, "/", nrow(dim.tab.uniq)))}
     tmp <- rbind(tmp, fill_dimensions(dim.tab.uniq[i, ], dim.info, sheet.dim.tab))
   }
 

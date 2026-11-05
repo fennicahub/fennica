@@ -18,9 +18,6 @@ Remove trailing periods.
 \examples{
 \dontrun{x2 <- remove_trailing_periods(x)}
 }
-\references{
-See citation("fennica")
-}
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}
 }

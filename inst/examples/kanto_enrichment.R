@@ -54,7 +54,7 @@ author_ids_clean <- fennica_asteri %>%
   select(author_ID) %>%
   distinct()
 
-test <- finto::get_kanto(head(author_ids_clean, 50))
+#test <- finto::get_kanto(head(author_ids_clean, 50))
 
 # 3. get Kanto metadata
 authors_df <- finto::get_kanto(author_ids_clean)

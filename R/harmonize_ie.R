@@ -5,7 +5,6 @@
 #' @return A vector polished
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("fennica")
 #' @examples \dontrun{x2 <- harmonize_ie("i.e.")}
 #' @keywords utilities
 harmonize_ie <- function (x, separator = "i.e") {
@@ -19,16 +18,16 @@ harmonize_ie <- function (x, separator = "i.e") {
 
   x <- gsub("\\[oik[\\.]*", "[i.e ", x)
   x <- gsub("p\\.o\\.", " i.e ", x) # Finnish: pitaisi olla
-  x <- gsub("p\\.o ", " i.e ", x) # Finnish: pitaisi olla  
-  x <- gsub("\\[po[\\.]*", " i.e ", x) # Finnish: pitaisi olla  
-  
-  x <- gsub(" ie ", " i.e ", x)  
+  x <- gsub("p\\.o ", " i.e ", x) # Finnish: pitaisi olla
+  x <- gsub("\\[po[\\.]*", " i.e ", x) # Finnish: pitaisi olla
+
+  x <- gsub(" ie ", " i.e ", x)
   x <- gsub("\\[ie ", "[i.e ", x)
   x <- gsub("\\[i\\. *e\\.* ", "[i.e ", x)
   x <- gsub("\\[i *e\\.* ", "[i.e ", x)
-  x <- gsub("\\[i\\.e\\.* ", "[i.e ", x)      
+  x <- gsub("\\[i\\.e\\.* ", "[i.e ", x)
   x <- gsub("^ie ", "i.e ", x)
-  x <- gsub("i\\.e\\.*, ", "i.e ", x)      
+  x <- gsub("i\\.e\\.*, ", "i.e ", x)
 
   x <- gsub("\\,* +i\\.* *e+ *[\\.|\\,]*", h, x)
 
@@ -38,7 +37,7 @@ harmonize_ie <- function (x, separator = "i.e") {
 
   x <- gsub(" +i\\.* *e+ *[\\.|\\,]*", h, x)
 
-  x <- gsub("p\\. i\\.* *e+ *[\\.|\\,]*", h, x) 
+  x <- gsub("p\\. i\\.* *e+ *[\\.|\\,]*", h, x)
   x <- gsub("^p\\. i\\.* *e+ *[\\.|\\,]*", h, x)
   x <- gsub("\\[ *", "\\[", x)
   x <- gsub("^\\. *", "", x)
@@ -48,6 +47,3 @@ harmonize_ie <- function (x, separator = "i.e") {
   x
 
 }
-
-
-

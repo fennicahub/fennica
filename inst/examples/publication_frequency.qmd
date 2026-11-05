@@ -12,7 +12,7 @@ source("publication_frequency.R")
 
 MARC: [310a](https://www.loc.gov/marc/bibliographic/bd310.html)
 
-There are `r sum(is.na(df.orig[[field]]))` records with missing author name information in the original raw data.
+There are `r sum(is.na(df.orig[[field]]))` records with missing publication frequence information in the original raw data.
 
 
 ## Complete Dataset Overview

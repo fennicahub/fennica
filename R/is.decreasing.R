@@ -1,3 +1,8 @@
+#' Is Decreasing
+#'
+#' Moved from funcs.R. Documentation to be added.
+#' @keywords internal
+#' @export
 is.decreasing <- function (x) {
 
   # Remove dashes

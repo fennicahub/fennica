@@ -4,7 +4,6 @@
 #' @return Modified data.frame
 #' @export
 #' @author Ville Vaara and Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
 #' @examples # \dontrun{validate_names(df.preprocessed)}
 #' @keywords utilities
 validate_names <- function(df.preprocessed) {
@@ -26,21 +25,3 @@ validate_names <- function(df.preprocessed) {
 
   return (df.preprocessed)
 }
-
-# -----------------------------------------------------------------
-
-# Author name validation with ready made lists is rather time-consuming
-# Hence skip
-
-#v <- validate_names(df.preprocessed$author_name, "full")
-#discard.inds <- !v$valid
-  
-## Save discarded names for later analysis
-#discarded.author.table <- rev(sort(table(as.character(df.preprocessed$author[discard.inds]))))
-#discarded.author.firstnames <- v$invalid.first
-#discarded.author.lastnames <- v$invalid.last  
-
-## Remove discarded names from the list
-# df.preprocessed$author_name[discard.inds] <- NA
-
-# -----------------------------------------------------------------

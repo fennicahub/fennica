@@ -6,7 +6,6 @@
 #' @param field Field that will be filled in 'df' based on the information in 'info' data.frame
 #' @return Character vector of unique author IDs
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
 #' @export
 #' @examples \dontrun{a <- add_missing_entries(...)}
 #' @keywords utilities
@@ -16,4 +15,3 @@ add_missing_entries <- function (df, info, id, field) {
   v[inds] <- info[match(df[[id]][inds], info[[id]]), field]
   v
 }
-

@@ -1,5 +1,5 @@
 #' @title Pick Last Name
-#' @description Pick last name from full name, assuming the format is known 
+#' @description Pick last name from full name, assuming the format is known
 #' @param x a vector of full names
 #' @param format name format
 #' @param keep.single If the name is without comma ('Shakespeare,
@@ -9,7 +9,6 @@
 #' @return a vector of last names
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("fennica")
 #' @examples pick_lastname("Hobbes, Thomas")
 #' @keywords utilities
 pick_lastname <- function (x, format = "last, first", keep.single = TRUE) {
@@ -17,7 +16,7 @@ pick_lastname <- function (x, format = "last, first", keep.single = TRUE) {
   x <- as.character(x)
 
   if (format == "last, first") {
-    last <- sapply(x, function (x) {y <- unlist(strsplit(x, ", "), use.names = FALSE); if (length(y)>=1) y[[1]] else NA}, USE.NAMES = FALSE) 
+    last <- sapply(x, function (x) {y <- unlist(strsplit(x, ", "), use.names = FALSE); if (length(y)>=1) y[[1]] else NA}, USE.NAMES = FALSE)
   } else if (format == "first last") {
     last <- sapply(x, function (x) {y <- unlist(strsplit(x, " "), use.names = FALSE); y[[length(y)]]}, USE.NAMES = FALSE)
   } else {
@@ -30,5 +29,3 @@ pick_lastname <- function (x, format = "last, first", keep.single = TRUE) {
   last
 
 }
-
-

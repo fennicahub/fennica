@@ -3,9 +3,7 @@
 #' @param df data.frame that includes the given field
 #' @return Output of the polished field
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
 #' @details The function considers self published documents those that have 'author' (or similar) in the publisher field, and those where the publisher is unknown.
-#' @examples \dontrun{a <- polish_field(df, "title")}
 #' @export
 #' @keywords utilities
 self_published <- function (df) {
@@ -37,7 +35,7 @@ self_published <- function (df) {
     yess <- nainds[df[nainds, "publisher"] %in% df[which(selfpub), "publisher"]]
     selfpub[yess] <- TRUE
   }
-  
+
   # Mark remaining self-published NAs to FALSE by default
   # selfpub[is.na(selfpub)] <- FALSE
 

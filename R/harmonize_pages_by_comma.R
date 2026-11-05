@@ -1,3 +1,8 @@
+#' Harmonize Pages by Comma
+#'
+#' Moved from funcs.R. Documentation to be added.
+#' @keywords internal
+#' @export
 # A single instance of pages within commas
 harmonize_pages_by_comma <- function (s) {
 
@@ -18,7 +23,7 @@ harmonize_pages_by_comma <- function (s) {
   s <- condense_spaces(s)
 
   if (length(grep("plates", s)) == 0 && !is.na(s) && length(s) > 0 && length(grep("^sheets*", s))==0) {
-    s <- gsub("^[p|s]", "", s)    
+    s <- gsub("^[p|s]", "", s)
     s <- gsub("^[p|s]\\.\\)", " ", s)
     s <- gsub("[p|s] *$", " ", s)
     s <- gsub("^[p|s] ", "", s)

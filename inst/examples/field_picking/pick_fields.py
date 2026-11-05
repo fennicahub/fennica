@@ -21,17 +21,14 @@ columns_to_pick = [
     ("300", "c"), ("300", "a"),
     ("310", "a"),
     ("362", "a"),
-    ("080", "a"), ("080", "x"),
-    ("655", "a"), ("650", "a"), ("500", "a"),
+    ("080", "a"), ("080", "x"), ("084", "a"),
+    ("655", "a"), ("655", "2"),
+    ("650", "a"), ("500", "a"),
     ("336", "a"),  # content type
     ("505", "a"),  # contents
     ("520", "a"),  # summary
     ("246", "a"),  # variant title
-    ("490", "a"),  # series
-    ("502", "a"),  # dissertation
     ("130", "a"),  # uniform title main
-    ("110", "a"),  # corporate author
-    ("111", "a"),  # event author
 ]
 
 
@@ -67,8 +64,8 @@ df = pd.concat(dfs, ignore_index=True)
 
 #%%
 # Save priority_fields file
-filename = "priority_fields_062026"
-df.to_csv(f"{filename}.csv", sep="\t", index=False)
-
+filename = "priority_fields_102026"
+df.to_parquet(f"{filename}.parquet", index=False)
+print(len(pd.read_parquet(f"{filename}.parquet"))) 
 
 # %%

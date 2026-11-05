@@ -18,9 +18,6 @@ Remove print statements.
 \examples{
 x2 <- remove_print_statements("Printed in London")
 }
-\references{
-See citation("fennica")
-}
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}
 }

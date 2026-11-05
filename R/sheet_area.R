@@ -1,19 +1,19 @@
 #' @title Sheet Area
 #' @description Sheet area in cm2.
-#' @param x Sheet size 
-#' @param sheet.dimension.table Table to estimate sheet area. 
+#' @param x Sheet size
+#' @param sheet.dimension.table Table to estimate sheet area.
 #' 	  If not given, the table given by sheet_sizes() is used by default.
 #' @param verbose Verbose
 #' @return Sheet area (cm2)
 #' @export
-#' @details Sheet size is calculated according to the table given as output 
+#' @details Sheet size is calculated according to the table given as output
 #'          from call sheet_area()
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
 #' @references See citation("bibliographica")
 #' @examples sheet_area("2to")
 #' @keywords utilities
 sheet_area <- function (x = NULL, sheet.dimension.table = NULL, verbose = FALSE) {
-	
+
   if (is.null(sheet.dimension.table)) {
 
     if (verbose) {message("sheet.dimension.table not given, using sheet_sizes() mapping table by default")}
@@ -23,10 +23,10 @@ sheet_area <- function (x = NULL, sheet.dimension.table = NULL, verbose = FALSE)
   }
 
   # Ensure correct formatting
-  tab$format <- str_trim(as.character(tab$format))
-  tab$gatherings <- str_trim(as.character(tab$gatherings))
+  tab$format <- stringr::str_trim(as.character(tab$format))
+  tab$gatherings <- stringr::str_trim(as.character(tab$gatherings))
   for (i in c("width", "height", "area")) {
-    tab[,i] <- as.numeric(str_trim(as.character(tab[,i])))
+    tab[,i] <- as.numeric(stringr::str_trim(as.character(tab[,i])))
   }
 
   if (!is.null(x)) {
@@ -50,4 +50,3 @@ sheet_area <- function (x = NULL, sheet.dimension.table = NULL, verbose = FALSE)
   area
 
 }
-

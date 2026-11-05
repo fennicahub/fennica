@@ -25,7 +25,7 @@
 guess_missing_entries <- function (id, values) {
 
   id <- as.character(id)
-  values <- as.character(values)		        
+  values <- as.character(values)
   tab <- cbind(id = id, values = values)
 
   # Unique entries
@@ -41,7 +41,5 @@ guess_missing_entries <- function (id, values) {
   }
 
   quickdf(list(id = id, values = values))
-  #data.frame(id = id, values = values, stringsAsFactors = FALSE)
-  
-}
 
+}

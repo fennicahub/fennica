@@ -17,13 +17,17 @@ df.harmonized$first_100 <- df$first
 df.harmonized$last_100 <- df$author_name
 
 
-# source("author_name_700.R")
-# df.harmonized <- df.harmonized %>%
-#   left_join(df700_harm, by = "id")
+source("author_name_700.R")
+df700_harm <- df700_harm %>%
+  mutate(id = as.character(id))
+
+df.harmonized <- df.harmonized %>%
+  left_join(df700_harm, by = "id")
+
 
 # source("gender.R")
 # df.harmonized$gender <- df$gender_primary
-
+# 
 source("author_date.R")
 #add harmonized fields to df
 df.harmonized$author_birth <- df.tmp$author_birth
@@ -100,9 +104,10 @@ source("publisher.R")
 
 df.harmonized$publisher <- df.tmp$publisher
 
-# source("signum.R")
+source("signum.R")
 # 
-df.harmonized$signum <- df.orig$call_number
+df.harmonized$signum_original <- df.tmp$x_original
+df.harmonized$signum_harmonized = df.tmp$x_harmonized
 
 source("genre_655.R")
 
@@ -125,7 +130,7 @@ df.harmonized$udk <- df.tmp$converted
 df.harmonized$udk_primary <- df.tmp$primary 
 df.harmonized$udk_multi <- df.tmp$multi_udk
 
-
+source("allas.R")
 
 df.harmonized <- unique(df.harmonized)
 

@@ -20,9 +20,6 @@ Harmonize ie statements.
 \examples{
 \dontrun{x2 <- harmonize_ie("i.e.")}
 }
-\references{
-See citation("fennica")
-}
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}
 }

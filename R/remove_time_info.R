@@ -7,13 +7,12 @@
 #' @export
 #' @details Remove months, year terms and numerics
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("fennica")
 #' @examples \dontrun{x2 <- remove_time_info(x)}
 #' @keywords utilities
 remove_time_info <- function (x, verbose = FALSE, months = NULL) {
 
   if (is.null(months)) {
-    f <- system.file("extdata/months.csv", package = "fennica")
+    f <- "months.csv"
     months <- as.character(read.csv(f, header = TRUE)[,1])
     months <- unique(c(months, tolower(months)))
 
@@ -21,7 +20,7 @@ remove_time_info <- function (x, verbose = FALSE, months = NULL) {
     months <- months[rev(order(nchar(months)))]
   }
 
-  # 17th century 
+  # 17th century
   x <- condense_spaces(gsub("[0-9]*th century", " ", x))
 
   # July 8
@@ -30,43 +29,43 @@ remove_time_info <- function (x, verbose = FALSE, months = NULL) {
     # "march-1777"
     s <- paste0(month, "-")
     if (verbose) { message(paste("Removing", s)) }
-    x <- gsub(s, " ", x)    
+    x <- gsub(s, " ", x)
 
     # "17 or 18 February"
     s <- paste("[0-9]{1,2} or [0-9]{1,2} ", month, sep = "")
-    if (verbose) {message(paste("Removing", s))}    
-    x <- gsub(s, " ", x)    
+    if (verbose) {message(paste("Removing", s))}
+    x <- gsub(s, " ", x)
 
     # " 17 February"
     s <- paste(" [0-9]{1,2} ", month, sep = "")
-    if (verbose) {message(paste("Removing", s))}    
+    if (verbose) {message(paste("Removing", s))}
     x <- gsub(s, " ", x)
 
     # "[17 February"
     s <- paste("\\[[0-9]{1,2} ", month, sep = "")
-    if (verbose) {message(paste("Removing", s))}    
+    if (verbose) {message(paste("Removing", s))}
     x <- gsub(s, " ", x)
 
     # "^17 February"
     s <- paste("^[0-9]{1,2} ", month, sep = "")
-    if (verbose) {message(paste("Removing", s))}    
+    if (verbose) {message(paste("Removing", s))}
     x <- gsub(s, " ", x)
 
     s <- paste(month, " [0-9]{1,2} ", sep = "")
-    s2 <- paste(month, " [0-9]{1,2}\\]", sep = "")    
+    s2 <- paste(month, " [0-9]{1,2}\\]", sep = "")
     s3 <- paste(month, " [0-9]{1,2}$", sep = "")
     s4 <- paste(month, " [0-9]{1,2}\\,", sep = "")
-    s5 <- paste(month, "\\, [0-9]{1,2}", sep = "")            
+    s5 <- paste(month, "\\, [0-9]{1,2}", sep = "")
     if (verbose) {message(paste("Removing", s))}
     x <- gsub(s, " ", x)
-    if (verbose) {message(paste("Removing", s2))}    
+    if (verbose) {message(paste("Removing", s2))}
     x <- gsub(s2, " ", x)
-    if (verbose) {message(paste("Removing", s3))}    
+    if (verbose) {message(paste("Removing", s3))}
     x <- gsub(s3, " ", x)
-    if (verbose) {message(paste("Removing", s4))}    
+    if (verbose) {message(paste("Removing", s4))}
     x <- gsub(s4, " ", x)
-    if (verbose) {message(paste("Removing", s5))}    
-    x <- gsub(s5, " ", x)                
+    if (verbose) {message(paste("Removing", s5))}
+    x <- gsub(s5, " ", x)
 
   }
 
@@ -79,4 +78,3 @@ remove_time_info <- function (x, verbose = FALSE, months = NULL) {
   x
 
 }
-

@@ -4,13 +4,12 @@
 #' @param df data.frame with the fields: author, title, publication_year
 #' @return Logical vector indicating the potential first editions
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
 #' @export
 #' @examples \dontrun{fed <- is_first_edition(df)}
 #' @keywords utilities
 is_first_edition <- function (df) {
 
-  # Author-title combo		 
+  # Author-title combo
   id <- apply(df[, c("author", "title")], 1, function (x) {paste(x, collapse = "|")});
 
   # Split years and indices
@@ -23,7 +22,7 @@ is_first_edition <- function (df) {
   # Identify row indices that correspond to minimum publication years
   # in unique author-title combos
   first <- c()
-  later <- c()  
+  later <- c()
   for (ind in inds) {
     i <- !is.na(spl1[[ind]])
     mininds <- which(spl1[[ind]][i] == min(spl1[[ind]][i]))
@@ -36,7 +35,7 @@ is_first_edition <- function (df) {
   fed <- rep(NA, nrow(df))
   fed[df$original_row %in% unlist(first, use.names = FALSE)] <- TRUE
   fed[df$original_row %in% unlist(later, use.names = FALSE)] <- FALSE
-  
+
   fed
 
 }

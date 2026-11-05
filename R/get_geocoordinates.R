@@ -6,7 +6,6 @@
 #' @return data.frame with latitude and longitude
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
 #' @examples \dontrun{x2 <- get_geocoordinates("Berlin")}
 #' @details Experimental.
 #' @keywords utilities
@@ -16,20 +15,6 @@ get_geocoordinates <- function (x, geonames, places.geonames) {
 
   pubplace.orig <- as.character(x)
   pubplace <- pubplace.uniq <- unique(pubplace.orig)
-
-  # Match publication places to geonames
-  # First match all based on asciiname, then name, only then synonymes.
-  # Otherwise too many mismatches with identical city names from different
-  # continents
-  # Download geonames data (city coordinates etc)
-  # geonames <- get_geonames("cities1000", tempdir())
-  # save(geonames, file = "geonames.RData")
-  # places <- sort(as.character(unique(pubplace)))
-  # @importFrom estc match_geonames
-  # if (!length(places.geonames) == length(places)) {
-  #   places.geonames <- estc::match_geonames(places, geonames)
-  #   save(places.geonames, file = "places.geonames.RData")
-  # }
 
   # print("Match to geonames")
   geocoordinates <- geonames[match(places.geonames, geonames$asciiname), ]
@@ -52,7 +37,7 @@ get_geocoordinates <- function (x, geonames, places.geonames) {
   geocoordinates[place,] <- f
 
   place <- "Dublin"
-  f <- filter(geonames, asciiname == place & country.code == "IE")	
+  f <- filter(geonames, asciiname == place & country.code == "IE")
   geocoordinates[place,] <- f
 
   place <- "Philadelphia Pa"
@@ -127,11 +112,11 @@ get_geocoordinates <- function (x, geonames, places.geonames) {
   f <- filter(geonames, asciiname == "Watertown" & admin1 == "MA")
   geocoordinates[place,] <- f
 
-  place <- "Paris"	 
+  place <- "Paris"
   f <- filter(geonames, asciiname == place & country.code == "FR")
   geocoordinates[place,] <- f
 
-  place <- "Baltimore Md" 
+  place <- "Baltimore Md"
   f <- filter(geonames, asciiname == "Baltimore")
   geocoordinates[place,] <- f
 
@@ -139,13 +124,12 @@ get_geocoordinates <- function (x, geonames, places.geonames) {
   # FIXME integrate all into a single place - country - geocoordinates file
   # that will be used in place - country and place - coordinate mappings
   # systematically
-  f <- system.file("extdata/geocoordinates.csv", package = "bibliographica")
+  f <- system.file("extdata/geocoordinates.csv", package = "fennica")
   geotab <- read.csv(f, sep = "\t")
   rownames(geotab) <- geotab$place
   coms <- intersect(geotab$place, rownames(geocoordinates))
   geocoordinates[coms, c("latitude", "longitude")] <- geotab[coms, c("latitude", "longitude")]
 
-  # print("FIXME move to tidy data principles ie. geographic info are in their own data frames..")
   latitude <- as.numeric(as.character(geocoordinates[as.character(pubplace), "latitude"]))
   longitude <- as.numeric(as.character(geocoordinates[as.character(pubplace), "longitude"]))
 
@@ -175,7 +159,7 @@ get_geocoordinates <- function (x, geonames, places.geonames) {
   }
 
   message("Places with no hit whatsoever in geonames")
-  absent <- NULL 
+  absent <- NULL
   if (length(hits) > 0) {
     absent <- names(which(sapply(hits, function (x) {nrow(x) == 0})))
   }
@@ -188,21 +172,8 @@ get_geocoordinates <- function (x, geonames, places.geonames) {
   nainds <- is.na(tmpdf$latitude) | is.na(tmpdf$longitude)
   missing.geoc <- pubplace.uniq[nainds]
 
-  # Unpolished code showing how the missing coords were retrieved from osm
-  #gctmp <- NULL
-  #library(gisfin)
-  #for (place in missing.geoc) {
-  #  print(place)
-  #  a <- try(get_geocode(paste("&city=", place, sep = ""), service="openstreetmap", raw_query=T))
-  # if (class(a) == "try-error") {a <- list(lat = NA, lon = NA)}; 
-  #  gctmp <- rbind(gctmp, c(lat = a$lat, lon = a$lon))
-  #}
-  #gctmp <- as.data.frame(gctmp)
-  #gctmp$publication_place <- missing.geoc
-  #saveRDS(gctmp, file = "geoc_Kungliga.Rds")
-  #else {
-  f2 <- system.file("extdata/geoc_Kungliga.Rds", package = "bibliographica")
-  f3 <- system.file("extdata/geoc_Finland.Rds", package = "bibliographica")    
+  f2 <- system.file("extdata/geoc_Kungliga.Rds", package = "fennica")
+  f3 <- system.file("extdata/geoc_Finland.Rds", package = "fennica")
   f2r <- readRDS(f2)
   f3r <- readRDS(f2)
   gctmp <- unique(bind_rows(f2r, f3r))
@@ -213,4 +184,3 @@ get_geocoordinates <- function (x, geonames, places.geonames) {
   return(tmpdf[match(pubplace.orig, pubplace.uniq),])
 
 }
-

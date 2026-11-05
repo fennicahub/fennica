@@ -23,14 +23,14 @@ polish_place <- function (x, synonymes = NULL, remove.unknown = FALSE, verbose =
     if (verbose) { message(paste("Reading special char table", f)) }
     # Harmonize places with synonyme table
     f <- system.file("extdata/replace_special_chars.csv",
-		package = "fennica")
+                     package = "fennica")
     spechars <- suppressWarnings(read_mapping(f, sep = ";", mode = "table", include.lowercase = TRUE))
 
     if (verbose) { message(paste("Reading publication place synonyme table", f)) }
     f <- system.file("extdata/harmonize_place.csv", package = "fennica")
     synonymes.spec <- suppressWarnings(read_mapping(f, sep = ";", mode = "table", include.lowercase = TRUE))
     if (verbose) { message(paste("Reading publication place synonyme table", f)) }
-    
+
   }
 
   # Prepare
@@ -43,25 +43,25 @@ polish_place <- function (x, synonymes = NULL, remove.unknown = FALSE, verbose =
   x <- as.character(map(x, spechars, mode = "recursive", verbose = verbose))
 
   if (verbose) { message("Remove brackets") }
-  # Lo[n]don -> London  
+  # Lo[n]don -> London
   x <- remove_brackets_from_letters(x)
 
   # Some trivial trimming to speed up
   # TODO should go to synonyme list?
   # Remove numerics
-  x <- gsub("[0-9]", " ", x) 
+  x <- gsub("[0-9]", " ", x)
   x <- remove_special_chars(x, chars = c("\\(", "\\)", "\\[", "\\]", "\\{", "\\}", "\\="), niter = 1)
   x <- gsub("[_|:|;|,|\\?|\\&|\\.|/|>|<|\"| ]+", " ", x)
   x <- gsub("-+", " ", x)
-  x <- gsub("'", " ", x)  
+  x <- gsub("'", " ", x)
   x <- condense_spaces(x)
   x <- gsub(" sic ", " ", x)
   x <- gsub("^and ", "", x)
-  x <- gsub("^from ", "", x)            
+  x <- gsub("^from ", "", x)
   x <- gsub("^re ", "", x)
   x <- gsub("^[a-z] +[a-z]$", " ", x)
   x <- gsub("^[a-z]\\. [a-z]$", " ", x)
-  x[nchar(gsub(" ", "", x)) <= 2] = NA  
+  x[nchar(gsub(" ", "", x)) <= 2] = NA
   x <- condense_spaces(x)
 
   # Back to original indices, then unique again;
@@ -84,7 +84,7 @@ polish_place <- function (x, synonymes = NULL, remove.unknown = FALSE, verbose =
   if (verbose) {message("Remove stopwords")}
   f <- system.file("extdata/stopwords_for_place.csv", package = "fennica")
   message(paste("Reading stopwords from file ", f))
-  stopwords <- unique(tolower(str_trim(as.character(read.csv(f)[,1]))))
+  stopwords <- unique(tolower(stringr::str_trim(as.character(read.csv(f)[,1]))))
   x <- suppressWarnings(remove_terms(x, stopwords, c("begin", "middle", "end"), recursive = TRUE))
 
   if (verbose) {message("Harmonize ie")}
@@ -141,68 +141,27 @@ polish_place <- function (x, synonymes = NULL, remove.unknown = FALSE, verbose =
     # abo abo abo = abo
     x <- sapply(strsplit(x, " "), function (xi) {paste(unique(xi), collapse = " ")})
 
-    # Then match place names to synonymes		
+    # Then match place names to synonymes
     x <- as.character(map(x, synonymes,
-       		remove.unknown = remove.unknown,
-		mode = "exact.match"))
+                          remove.unknown = remove.unknown,
+                          mode = "exact.match"))
 
   }
 
-  # Remove too short names 
+  # Remove too short names
   x[nchar(gsub(" ", "", x)) <= 2] = NA
   x <- gsub("^[a-z] [a-z]$", " ", x)
-  x <- gsub("^[a-z]\\.[a-z]$", " ", x)  
+  x <- gsub("^[a-z]\\.[a-z]$", " ", x)
 
   if (length(x) == 0) {return(rep(NA, length(xorig)))}
-  
+
   if (verbose) {message("Replace special cases")}
   x[x %in% c("", " ", "na")] <- NA
 
-  if (verbose) {message("Capitalize all names")}    
+  if (verbose) {message("Capitalize all names")}
   x <- capitalize(x)
 
   if (verbose) {message("Convert back to original indices and return")}
   x[match(xorig, xuniq)]
 
-}
-
-
-polish_place_help <- function (x, s, verbose = FALSE) {
-
-  # London i.e. The Hague ->  The Hague
-  # In the Yorke at London -> London
-  # TODO use handle_ie function here or make an improved version
-  x <- splitpick(x, " i.e ", 2)
-  x <- splitpick(x, " at ", 2)  
-
-  # NOTE: this step may loose info on original country
-  # london re/now edinburgh -> london
-  x <- splitpick(x, " re ", 1)
-  
-  # New York N Y -> New York NY
-  if (length(grep(" [a-z] [a-z]$", x))>0) {
-    n <- nchar(x)
-    x <- paste(substr(x, 1, n-2), substr(x, n, n), sep = "")
-  }
-
-  # Remove - may loose considerable information ?
-  # However looks very useful in practice
-    # If the term is not on synonyme list but all its subterms are,
-    # then select the first term
-    # ie "zurich cologne" becomes "zurich"  
-  if (!is.na(x) && any(!is.na(s)) && !(x %in% na.omit(s))) {
-    spl <- unlist(strsplit(x, " "), use.names = FALSE)
-    inds <- which(!is.na(match(spl, c(s, "new"))))
-
-    if (length(inds) > 0) {
-      # Keep only those terms that are on synonyme list
-      # and exception terms "new"
-      x <- paste(unique(spl[inds]), collapse = " ")
-    }
-  }
-
-  
-
-  return(x)
-   
 }

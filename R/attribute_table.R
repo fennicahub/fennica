@@ -1,3 +1,8 @@
+#' Attribute Table
+#'
+#' Moved from funcs.R. Documentation to be added.
+#' @keywords internal
+#' @export
 attribute_table <- function (x) {
 
   # Identify the different page count types and their positions
@@ -26,11 +31,11 @@ attribute_table <- function (x) {
   # SHEET POSITIONS
   pagecount.attributes["sheet", ] <- position_sheets(x)
 
-  # PLATE POSITIONS  
-  # Estimate pages for plates 
+  # PLATE POSITIONS
+  # Estimate pages for plates
   # and indicate their positions along the page count sequence
-  # Example: "127,[1]p.,plates" 
-  pagecount.attributes["plate", ] <- position_plates(x) 
+  # Example: "127,[1]p.,plates"
+  pagecount.attributes["plate", ] <- position_plates(x)
 
   pagecount.attributes
 

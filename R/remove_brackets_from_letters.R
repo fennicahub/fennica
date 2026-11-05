@@ -2,10 +2,9 @@
 #' @description Remove brackets surrounding letters.
 #' @param x A vector
 #' @param myletters Letters to remove
-#' @return A polished vector 
+#' @return A polished vector
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("fennica")
 #' @examples x2 <- remove_brackets_from_letters("[p]")
 #' @keywords utilities
 remove_brackets_from_letters <- function (x, myletters = NULL) {
@@ -16,9 +15,7 @@ remove_brackets_from_letters <- function (x, myletters = NULL) {
   for (l in myletters) {
     x <- gsub(paste("\\[", l, "\\]", sep = ""), l, x)
     x <- gsub(paste("\\(", l, "\\)", sep = ""), l, x)
-  }   
+  }
   x
 
 }
-
-

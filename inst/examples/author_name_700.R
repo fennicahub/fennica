@@ -4,7 +4,7 @@ url <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-co
 
 df700 <- read.csv(url,stringsAsFactors = FALSE)
 
-df700$id <- df700$melinda_id 
+df700$id <- df700$id 
 
 author_700e_unique <- df700$author_700e %>%
   as.character() %>%

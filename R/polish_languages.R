@@ -1,93 +1,64 @@
-#' @title Polish Languages
-#' @description Construct binary matrix of languages for each entry
-#' @param x language field (a vector)
-#' @return data.frame with separate fields for different languages
+#' Polish Languages
+#'
+#' Moved from funcs.R. Documentation to be added.
+#' @keywords internal
 #' @export
-#' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("fennica")
-#' @examples \dontrun{df <- mark_languages(c("fin;lat","eng"))}
-#' @keywords utilities
 polish_languages <- function(x) {
-  #x <- gsub("\\|", ";", x)
-  x0 <- x
-
-  # Unique entries only to speed up
-  xorig <- x
-  xuniq <- unique(xorig)
-  x <- xuniq
 
   # Convert to polished language names as in
   # http://www.loc.gov/marc/languages/language_code.html
-  # TODO: XML version available, read directly in R:
-  # see http://www.loc.gov/marc/languages/
-  f <- system.file("extdata/language_abbreviations.csv", package = "fennica")
-  abrv <- read.csv(f, sep = "\t", header = TRUE, encoding = "UTF-8")
+  abrv <- read.csv("language_abbreviations.csv", sep = "\t", header = TRUE, encoding = "UTF-8")
 
-  # Unrecognized languages?
-  unrec <- as.vector(na.omit(setdiff(
-  	     unique(unlist(strsplit(as.character(unique(x)), ";"))),
-	     abrv$synonyme
-	     )))
+  # Preprocess input data: replace empty strings with NA
+  x[x == "" | x == " "] <- NA  # Replace empty strings with NA
 
-  if (length(unrec) > 0) {
-    warning(paste("Unidentified languages: ", paste(unrec, collapse = ";")))
-  }
+  # Convert pipe '|' to semicolon ';'
+  x <- gsub("\\|", ";", x)
 
-  # TODO Vectorize to speed up ?
-  for (i in 1:length(x)) {    
-      lll <- sapply(unlist(strsplit(x[[i]], ";")), function (xx) {
-               as.character(map(xx, abrv, remove.unknown = TRUE, mode = "exact.match"))
-	       })
+  # Create a mapping of abbreviations to full language names using abrv
+  # Use the match() function for mapping
+  df.transformed <- data.frame(
+    language_original = x,
 
-      lll <- na.omit(as.character(unname(lll)))
-      if (length(lll) == 0) {lll <- NA}
-      
-      # Just unique languages
-      # "Undetermined;English;Latin;Undetermined"
-      # -> "Undetermined;English;Latin"
-      lll <- unique(lll)
-      x[[i]] <- paste(lll, collapse = ";")
+    language_count = sapply(x, function(lang) {
+      if (is.na(lang)) return(NA)  # Return NA if the language is NA
+      length(unlist(strsplit(lang, "\\;")))  # Count the number of languages separated by ';'
+    }),
 
-  }
-  
-  # List all unique languages in the data
-  x[x %in% c("NA", "Undetermined", "und")] <- NA
-  xu <- na.omit(unique(unname(unlist(strsplit(unique(x), ";")))))
+    multiple = sapply(x, function(lang) {
+      if (is.na(lang)) return(NA)  # Return NA if the language is NA
+      lang_count <- length(unlist(strsplit(lang, "\\;")))
+      return(lang_count > 1)  # TRUE if multiple languages, FALSE otherwise
+    }),
 
-  # Only accept the official / custom abbreviations
-  # (more can be added on custom list if needed)
-  xu <- intersect(xu, abrv$name)
+    full_language_name = sapply(x, function(lang) {
+      if (is.na(lang)) return(NA)  # Return NA if the language is NA
+      full_langs <- unlist(strsplit(lang, "\\;"))
 
-  # Now check just the unique and accepted ones, and collapse
-  # TODO: add ID for those that are not recognized
-  # NOTE: the language count and multilingual fields should be fine however
-  # as they are defined above already
-  x <- sapply(strsplit(x, ";"), function (xi) {paste(unique(intersect(xi, xu)), collapse = ";")})
+      # Map abbreviations to full names, and mark unrecognized abbreviations
+      full_names <- sapply(full_langs, function(l) {
+        match_idx <- match(l, abrv$synonyme)  # Find the index of the abbreviation in abrv$synonyme
+        if (!is.na(match_idx)) {
+          return(abrv$name[match_idx])  # Return the full name from abrv$name
+        } else {
+          return("Unrecognized")  # Mark as unrecognized if no match is found
+        }
+      })
 
-  # Multilinguality info
-  len <- sapply(strsplit(x, ";"), length)
-  dff <- data.frame(language_count = len)    
-  multilingual <- len > 1
-  dff$multilingual <- multilingual
+      paste(full_names, collapse = ";")  # Use ";" to separate full names
+    }),
 
-  dff$languages <- x
-  inds <- which(dff$languages == "")
-  if (length(inds) > 0) {
-    dff$languages[inds] <- "Undetermined"
-  }
+    language_primary = sapply(x, function(lang) {
+      if (is.na(lang)) return(NA)  # Return NA if the language is NA
+      first_lang <- unlist(strsplit(lang, "\\;"))[1]
+      match_idx <- match(first_lang, abrv$synonyme)  # Find the index of the abbreviation in abrv$synonyme
+      if (!is.na(match_idx)) {
+        return(abrv$name[match_idx])  # Return the full name of the primary language
+      } else {
+        return("Unrecognized")  # Mark as unrecognized if no match is found
+      }
+    })
+  )
 
-  # Add primary language
-  if (length(grep(";", dff$languages)) > 0) {
-    dff$language_primary <- sapply(strsplit(dff$languages, ";"),
-                                               function (x) {x[[1]]})
-  } else {
-    dff$language_primary <- dff$languages
-  }
-
-  # Convert to factors
-  dff$languages <- as.factor(str_trim(dff$languages))
-  dff$language_primary <- as.factor(str_trim(dff$language_primary))
-  
-  list(harmonized_full = dff[match(xorig, xuniq),], unrecognized = unrec)
-
+  return(df.transformed)
 }

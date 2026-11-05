@@ -20,9 +20,6 @@ Remove persons.
 \examples{
 \dontrun{x2 <- remove_persons(x)}
 }
-\references{
-See citation("fennica")
-}
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}
 }

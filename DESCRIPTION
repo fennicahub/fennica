@@ -1,12 +1,13 @@
 Package: fennica
 Type: Package
 Title: Finnish National Bibliography Fennica Toolkit
-Version: 0.2.9
+Version: 0.3.0
 Authors@R: c(
     person("Leo", "Lahti", email = "leo.lahti@iki.fi", role = c("aut", "cre")),
     person("Hege", "Roivainen", role = "aut"),        
     person("Mikko", "Tolonen", role = "aut"), 
-    person("Julia", "Matveeva", email = "yulmat@utu.fi", role = "aut")
+    person("Julia", "Matveeva", email = "yulmat@utu.fi", role = "aut"),
+    person("Akewak", "Jeba", role = "aut")
     )
 MailingList: comhis <comhis-forum@googlegroups.com>
 Description: Algorithms for Finnish Library Data.
@@ -27,14 +28,15 @@ Imports:
     remotes,
     ggplot2,
     knitr,
-    R.utils
+    R.utils,
+    stringi,
+    tibble
 Suggests:
     rmarkdown,
     testthat,
     gridExtra,
     bookdown,
     Cairo,
-    stringr,
     ggthemes
 LazyLoad: yes
 RoxygenNote: 7.3.2

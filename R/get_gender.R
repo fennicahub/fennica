@@ -5,14 +5,15 @@
 #' @return Author gender information
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
 #' @examples
 #'   \dontrun{
 #'     gendermap <- read_mapping(system.file("extdata/gendermap.csv",
-#'       package = "bibliographica"), sep = "\t", from = "name", to = "gender")
+#'       package = "fennica"), sep = "\t", from = "name", to = "gender")
 #'     get_gender(c("armi", "julius"), gendermap)
 #' }
 #' @keywords utilities
+#' @importFrom gender gender
+#' @import genderdata
 get_gender <- function (x, gendermap) {
 
   # polish up
@@ -21,7 +22,7 @@ get_gender <- function (x, gendermap) {
   first.names.orig <- x
   first.names.uniq <- unique(na.omit(first.names.orig))
   first.names <- first.names.uniq
-  gendermap$name <- tolower(gendermap$name)  
+  gendermap$name <- tolower(gendermap$name)
 
   # Only keep the names that are in our present data. Speeding up
   mynames <- unique(c(first.names, unlist(strsplit(first.names, " "))))
@@ -60,8 +61,5 @@ get_gender <- function (x, gendermap) {
 
   # Project unique names back to the original domain
   gender[match(first.names.orig, first.names.uniq)]
-  
+
 }
-
-
-

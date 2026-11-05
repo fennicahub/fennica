@@ -11,14 +11,14 @@ polish_gatherings <- function (x) {
 
   gtab <- gatherings_table()
 
-  # Denote the polishing directly in the table		 
+  # Denote the polishing directly in the table
   glevels <- unique(c(gtab$Standard,
-               gtab$Name,
-      	       gtab$Alternate,
-     	       gtab$Symbol))
+                      gtab$Name,
+                      gtab$Alternate,
+                      gtab$Symbol))
 
   glevels <- unique(c(glevels, tolower(glevels)))
-  
+
   # Remove unrecognized formats
   inds <- which(!tolower(x) %in% glevels)
   if (length(inds) > 0) {

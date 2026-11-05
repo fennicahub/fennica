@@ -1,50 +1,32 @@
 #' @title Enrich Data
-#' @description Enrich data. 
+#' @description Enrich data.
 #' @param data.validated Validated data.frame
 #' @param df.orig Original data.frame
 #' @return Augmented data.frame
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
 #' @examples \dontrun{df2 <- enrich_preprocessed_data(df)}
 #' @keywords utilities
-enrich_preprocessed_data <- function(data.validated, df.orig) {
+enrich_preprocessed_data <- function(df.preprocessed, df.orig) {
 
+  # NOT processed:
+  # - title
   pagecount <- width <- height <- NULL
 
   # This could be improved - varies in time !
   printrun <- 1000
-
-  df.preprocessed <- data.validated$df.preprocessed
-  update.fields   <- data.validated$update.fields
-  conversions     <- data.validated$conversions
+  update.fields   <- names(df.preprocessed)
 
   # Note the source of page counts. Original MARC data by default.
   df.preprocessed$pagecount_from <- rep("original", nrow(df.preprocessed))
-
-  if ("publication_place" %in% update.fields) {
-    tmp <- enrich_geo(df.preprocessed[["publication_place"]])
-    df.preprocessed$publication_place <- tmp$place
-    df.preprocessed$publication_country <- tmp$country
-  }
-
-  if ("publication_geography" %in% update.fields) {
-    tmp <- enrich_geo(df.preprocessed[["publication_geography"]])
-    df.preprocessed$publication_geography_place <- tmp$place
-    df.preprocessed$publication_geography_country <- tmp$country    
-  }
 
   # Always do. New field "author" needed for first edition recognition.
   # This is fast.
   if (any(c("author_name", "author_date") %in% update.fields)) {
     # this seems to take long even with only
-    # 100 entries in df.preprocessed? -vv 
+    # 100 entries in df.preprocessed? -vv
     df.preprocessed <- enrich_author(df.preprocessed)
   }
-
-  # Always do. This is fast.
-  # Must be done after enrich_author
-  df.preprocessed <- enrich_years(df.preprocessed, df.orig)
 
   if ("publisher" %in% update.fields) {
 
@@ -68,7 +50,7 @@ enrich_preprocessed_data <- function(data.validated, df.orig) {
     df.preprocessed <- enrich_pagecount(df.preprocessed)
 
     message("Add estimated paper consumption")
-    # Estimated print run size for paper consumption estimates    
+    # Estimated print run size for paper consumption estimates
     # Paper consumption in sheets
     # (divide document area by standard sheet area
     sheet.area <- subset(sheet_sizes(), format == "sheet")$area
@@ -81,11 +63,33 @@ enrich_preprocessed_data <- function(data.validated, df.orig) {
 
   }
 
+  message("Identify issues")
+  df.preprocessed$issue <- is.issue(df.preprocessed)
+
+  message("Custom gender information for Fennica")
+  # For author names, use primarily the Finnish names database
+  # hence use it to replace the genders assigned earlier
+  library(fennica)
+  firstname <- pick_firstname(df.preprocessed$author_name, format = "last, first")
+
+  # Let us Finnish gender mappings override others
+  gender.fi <- get_gender_fi()[, c("name", "gender")] # Finnish
+  genderfi  <- get_gender(firstname, gender.fi)
+  inds <- which(!is.na(genderfi))
+  df.preprocessed$author_gender[inds] <- genderfi[inds]
+
+  # Let us Fennica custom gender mappings override others
+  gender.custom <- read_mapping("custom_gender_fennica.csv", sep = "\t",
+               from = "name", to = "gender", mode = "table")
+  gendercustom <- get_gender(firstname, gender.custom)
+  inds <- which(!is.na(gendercustom))
+  df.preprocessed$author_gender[inds] <- gendercustom[inds]
+
+  message("-- Fennica publishers")
+  df.preprocessed$publisher <- polish_publisher_fennica(df.preprocessed)
+
   message("Enrichment OK")
+  return(df.preprocessed)
 
-  enriched.data <- list(df.preprocessed = df.preprocessed,
-                        update.fields = update.fields,
-                        conversions = conversions) 
 
-  return (enriched.data)
 }
