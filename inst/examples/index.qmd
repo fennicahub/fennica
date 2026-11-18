@@ -11,80 +11,139 @@ date: last-modified
 
 # Preface chapter
 
-It is imperative to underscore that this bookdown project is an evolving **work-in-progress**, and several additional fields will be incorporated into the dataset as they undergo the rigorous processes of data cleaning and harmonization.
+This book is a **work in progress**. More fields will be added to the dataset as they go through data cleaning and harmonization.
 
-Within the [FIN-CLARIAH](https://www.kielipankki.fi/organization/fin-clariah/) Metadata Harmonization and Analysis work package, we leverage the Finnish national bibliography (FNB) Fennica dataset to develop a harmonized dataset, serving research purposes and laying the groundwork for further infrastructure iterations. The project's outcomes will be instrumental in supporting the [DHL-FI](https://sites.utu.fi/digital-history-literature-finland/) project funded by the Research Council of Finland. The FNB encompasses metadata for over a million documents, including books, newspapers, maps, etc., with records spanning from 1488 to the present. For more details about Fennica, visit The National Finnish Library [website](https://www.kansalliskirjasto.fi/en/services/fennica-finnish-national-bibliography).
+Within the [FIN-CLARIAH](https://www.kielipankki.fi/organization/fin-clariah/) Metadata Harmonization and Analysis work package, we use the Finnish national bibliography (FNB) Fennica to build a harmonized dataset. It serves research and lays the groundwork for further infrastructure work, and it supports the [DHL-FI](https://sites.utu.fi/digital-history-literature-finland/) project funded by the Research Council of Finland. Fennica holds metadata for over a million documents, including books, newspapers and maps, with records from 1488 to the present. For more about Fennica, see the National Library of Finland [website](https://www.kansalliskirjasto.fi/en/services/fennica-finnish-national-bibliography).
 
+The harmonization runs in two pipelines: the **Complete FNB Pipeline** and the **1809 to 1917 Period Pipeline**. The chapters of this book cover the individual metadata categories.
 
-Currently, the bookdown project comprises a few distinct chapters. Notably, the harmonization process has been executed through the establishment of dual pipelines: **Complete FNB Pipeline** and **1809 to 1917 Period Pipeline** These chapters are dedicated to the specific metadata categories.
+## The harmonized dataset
 
-You could include something like this in the dataset documentation.
+The choice of fields to harmonize is guided by the needs of the [Digital History for Literature in Finland (2022-2026)](https://sites.utu.fi/digital-history-literature-finland/) project funded by the Research Council of Finland. The project uses digital collections and methods to expand the prevailing understanding of Finnish literary history.
 
-### Dataset variables
+The current release covers the complete digital Fennica, **1,318,062 records**. From the MARC 21 source data, 19 harmonized analytical fields were produced. They are distributed over 92 columns, three of which are record identifiers. Most fields keep the source value alongside the harmonized value and, where relevant, add a primary-value column, a multiple-value indicator and derived variables. Publication language, for example, occupies 12 columns: the combined value and its two sources (041,a and 008/35--37) each come with these companion columns.
 
-The choice of fields to harmonize is guided by the needs of the [Digital History for Literature in Finland (2022-2026)](https://sites.utu.fi/digital-history-literature-finland/) project funded by the Research Council of Finland. The project aims to use digital collections and methods to significantly expand the prevailing understanding of Finnish literature history.
+### Fields and columns
 
-The harmonized Fennica dataset contains bibliographic metadata, harmonized classifications, publication information, author information, and physical description fields. The variables are:
+| \# | Field | Source | Columns | n |
+|----|-------|--------|---------|---|
+| – | Identifiers | – | `id`, `id2`, `data_element` | 3 |
+| 1 | Record type | Leader/06 | `record_type` | 1 |
+| 2 | Bibliographic level | Leader/07 | `biblio_level` | 1 |
+| 3 | Publication status | 008/06 | `publication_status` | 1 |
+| 4 | Genre (008/33) | 008/33 | `genre_008` | 1 |
+| 5 | Main author | 100 | `author_name_100`, `first_100`, `last_100` | 3 |
+| 6 | Other contributors | 700 | `author_orig_700`, `author_name_700`, `first_700`, `last_700` | 4 |
+| 7 | Author authority attributes | Kanto (Asteri) | `author_birth`, `author_death`, `author_age`, `n_authors`, `author_keys`, `author_names_all`, `author_genders_all`, `author_births_all`, `author_professions_all`, `n_female_authors`, `n_authors_with_gender`, `author_key_100`, `author_name_db_100`, `author_gender_100`, `author_birth_100`, `author_death_100`, `author_profession_100` | 17 |
+| 8 | Title | 245,a–b | `title`, `title_remainder`, `title2`, each with `_length` and `_word` | 9 |
+| 9 | Publication language | 041,a; 008/35–37 | `language_full`, `language_041`, `language_008`, each with `_primary`, `_multi` and `lang_*_orig` | 12 |
+| 10 | Original language | 041,h | `language_original`, `language_original_primary`, `language_original_multi`, `lang_original_orig` | 4 |
+| 11 | Publication time | 008/06–14 | `publication_year_from`, `publication_year_till`, `publication_year`, `publication_decade` | 4 |
+| 12 | Publication place | 260,a; 264,a | `publication_place` | 1 |
+| 13 | Publication country | Geographic linkage | `publication_country` | 1 |
+| 14 | Publisher | 260,b; 264,b | `publisher` | 1 |
+| 15 | Signum | NLF | `signum_original`, `signum_harmonized` | 2 |
+| 16 | Genre/form | 655,a | `genre_655` | 1 |
+| 17 | UDC | 080 | `udk_orig`, `udk_harm`, `udk_aux`, `udk`, `udk_primary`, `udk_multi` | 6 |
+| 18 | Physical dimensions | 300,c | `original`, `gatherings`, `width`, `height`, `obl`, `area`, `gatherings.original`, `width.original`, `height.original`, `obl.original` | 10 |
+| 19 | Physical extent | 300,a | `pagecount`, `pagecount.multiplier`, `pagecount.squarebracket`, `pagecount.plate`, `pagecount.arabic`, `pagecount.roman`, `pagecount.sheet`, `volnumber`, `volcount`, `parts` | 10 |
+| | **Total** | | | **92** |
 
-| Variable                 | Description                                              |
-| ------------------------ | -------------------------------------------------------- |
-| `melinda_id`             | Unique Melinda record identifier                         |
-| `data_element`           | MARC 008 data element values                             |
-| `genre_008`              | Harmonized genre classification derived from MARC 008/33 |
-| `record_type`            | MARC record type                                         |
-| `biblio_level`           | Bibliographic level                                      |
-| `publication_status`     | Publication status code                                  |
-| `author_name`            | Harmonized author name                                   |
-| `author_birth`           | Author birth year                                        |
-| `author_death`           | Author death year                                        |
-| `author_age`             | Author lifespan or age information                       |
-| `title`                  | Harmonized title                                         |
-| `title_length`           | Number of characters in the title                        |
-| `title_word`             | Number of words in the title                             |
-| `title_remainder`        | Remainder of title (subtitle information)                |
-| `title_remainder_length` | Number of characters in the remainder of title           |
-| `title_remainder_word`   | Number of words in the remainder of title                |
-| `title2`                 | Combined title and remainder of title                    |
-| `title2_length`          | Number of characters in the combined title               |
-| `title2_word`            | Number of words in the combined title                    |
-| `language`               | Harmonized language name(s)                              |
-| `language_primary`       | Primary publication language                             |
-| `language_multi`         | Indicator for multilingual publications                  |
-| `lang_orig`              | Original language field from source metadata             |
-| `publication_year_from`  | Earliest publication year extracted from the record      |
-| `publication_year_till`  | Latest publication year extracted from the record        |
-| `publication_year`       | Harmonized publication year                              |
-| `publication_decade`     | Publication decade                                       |
-| `publication_place`      | Harmonized place of publication                          |
-| `publication_country`    | Country of publication                                   |
-| `publisher`              | Harmonized publisher name                                |
-| `signum`                 | Library call number                                      |
-| `udk_orig`               | Original UDC notation                                    |
-| `udk_harm`               | Harmonized UDC notation                                  |
-| `udk_aux`                | UDC auxiliary notation                                   |
-| `udk`                    | Converted UDC classification                             |
-| `udk_primary`            | Primary UDC class                                        |
-| `udk_multi`              | Indicator for multiple UDC classes                       |
-| `genre_655`              | Harmonized genre/form terms derived from MARC 655        |
-| `id2`                    | Other system identifier(s)                               |
+: Harmonized fields and their columns in the released dataset. {#tbl-harmonized-fields}
 
-In addition, the dataset includes physical description variables extracted from MARC 300 fields:
+### Column descriptions
 
-| Variable                  | Description                            |
-| ------------------------- | -------------------------------------- |
-| `physical_dimension`      | Physical dimensions of the publication |
-| `pagecount`               | Total page count                       |
-| `volcount`                | Number of volumes                      |
-| `volnumber`               | Volume number                          |
-| `parts`                   | Number of parts                        |
-| `pagecount_arabic`        | Arabic numeral pages                   |
-| `pagecount_roman`         | Roman numeral pages                    |
-| `pagecount_sheet`         | Sheet count                            |
-| `pagecount_plate`         | Plate count                            |
-| `pagecount_squarebracket` | Pages reported in square brackets      |
-| `pagecount_multiplier`    | Page multiplier information            |
-| `pagecount_page_info`     | Original page count statement          |
+**Identifiers and record-level codes**
 
+| Column | Description |
+|--------|-------------|
+| `id` | Melinda record identifier |
+| `id2` | Other system identifier(s) |
+| `data_element` | MARC 008 data element values |
+| `record_type` | Record type (Leader/06), as a descriptive category |
+| `biblio_level` | Bibliographic level (Leader/07) |
+| `publication_status` | Publication status (008/06) |
+| `genre_008` | Literary form from 008/33, as one of 13 categories |
+
+**Authors**
+
+| Column | Description |
+|--------|-------------|
+| `author_name_100`, `first_100`, `last_100` | Main author (100): full name, first name, last name |
+| `author_orig_700` | Other contributors as recorded in 700 |
+| `author_name_700`, `first_700`, `last_700` | Other contributors (700): full name, first name, last name |
+| `n_authors` | Number of named contributors (100 and 700 combined) |
+| `author_keys` | Authority keys of all contributors |
+| `author_names_all`, `author_genders_all`, `author_births_all`, `author_professions_all` | Names, genders, birth years and professions of all contributors |
+| `n_female_authors` | Number of contributors recorded as female |
+| `n_authors_with_gender` | Number of contributors with a gender value |
+| `author_key_100`, `author_name_db_100` | Authority key and authorized name of the main author |
+| `author_gender_100`, `author_birth_100`, `author_death_100`, `author_profession_100` | Gender, birth year, death year and profession of the main author |
+| `author_birth`, `author_death` | Author birth and death year |
+| `author_age` | Calculated lifespan (death year minus birth year); present only when both are known |
+
+**Title**
+
+| Column | Description |
+|--------|-------------|
+| `title` | Title proper (245,a) |
+| `title_remainder` | Remainder of title, subtitle (245,b) |
+| `title2` | Title and remainder combined |
+| `*_length`, `*_word` | Number of characters and words in each of the three title columns |
+
+**Language**
+
+| Column | Description |
+|--------|-------------|
+| `language_full` | Publication language(s), combined from 041,a and, where 041 is missing, 008/35–37 |
+| `language_041`, `language_008` | Publication language(s) from each source separately |
+| `*_primary` | First (primary) language |
+| `*_multi` | `TRUE` if the record has more than one language |
+| `lang_*_orig` | Language code(s) as recorded in the source |
+| `language_original` (with `_primary`, `_multi`, `lang_original_orig`) | Original language of a translated work |
+
+**Publication**
+
+| Column | Description |
+|--------|-------------|
+| `publication_year_from`, `publication_year_till` | First and last year; `publication_year_till` is filled only for date ranges |
+| `publication_year` | Harmonized publication year |
+| `publication_decade` | Publication decade |
+| `publication_place` | Harmonized place of publication |
+| `publication_country` | Country of publication |
+| `publisher` | Harmonized publisher name |
+| `signum_original`, `signum_harmonized` | Library call number as supplied by the NLF, and harmonized |
+
+**Classification**
+
+| Column | Description |
+|--------|-------------|
+| `genre_655` | Genre/form terms from 655,a that match the Finto SLM vocabulary |
+| `udk_orig` | UDC notation as recorded |
+| `udk_harm` | Harmonized UDC notation |
+| `udk_aux` | UDC auxiliary notation |
+| `udk` | UDC classes converted into descriptive categories |
+| `udk_primary` | Primary UDC class |
+| `udk_multi` | `TRUE` if the record has more than one UDC class |
+
+**Physical description (MARC 300)**
+
+| Column | Description |
+|--------|-------------|
+| `original` | Dimension statement (300,c) as recorded |
+| `gatherings.original`, `width.original`, `height.original`, `obl.original` | Format, width, height and oblong flag as stated in the source |
+| `gatherings` | Harmonized bibliographic format (e.g. `4to`, `8vo`); 20 categories |
+| `width`, `height` | Width and height in cm, partly inferred from format |
+| `obl` | Oblong format (1 = yes) |
+| `area` | Page area in cm² |
+| `pagecount` | Estimated total page count |
+| `pagecount.arabic`, `pagecount.roman` | Pages numbered with arabic and roman numerals |
+| `pagecount.squarebracket` | Unnumbered pages (given in square brackets) |
+| `pagecount.plate`, `pagecount.sheet` | Plates and sheets |
+| `pagecount.multiplier` | Multiplier applied to the page count |
+| `volnumber`, `volcount`, `parts` | Volume number, number of volumes and number of parts (rarely filled) |
+
+### Downloads
 
 [Download harmonized_fennica.feather](https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/harmonized_fennica.feather).
 
@@ -95,3 +154,337 @@ Harmonized data is also available for a subset of years 1809-1917:
 For more information contact Julia Matveeva (yulmat\@utu.fi).
 
 [How to reproduce the workflow](https://github.com/fennicahub/fennica/blob/master/README.md)
+
+
+## Metadata availability by field
+
+The share of records with at least one harmonized value varies widely between fields (@fig-coverage-field, @tbl-coverage-field).
+
+```{r}
+#| label: setup-coverage
+#| message: false
+#| warning: false
+#| include: false
+
+library(arrow)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+
+# Local copy of
+# https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/harmonized_fennica.feather
+d <- arrow::read_feather("output.tables/harmonized_fennica.feather")
+N <- nrow(d)
+
+# A value counts as present if it is not NA and is not only "NA",
+# separators (; | ,) or whitespace. Catches placeholders such as "NA;NA".
+has <- function(x) {
+  if (is.logical(x) || is.numeric(x)) return(!is.na(x))
+  x <- as.character(x)
+  !is.na(x) & nzchar(gsub("\\bNA\\b|[;|,[:space:]]", "", x))
+}
+
+# TRUE if ANY of the listed columns has a value; missing columns are skipped
+any_of <- function(...) {
+  cols <- intersect(c(...), names(d))
+  if (length(cols) == 0) return(logical(0))
+  Reduce(`|`, lapply(d[cols], has))
+}
+
+# TRUE if a numeric count column is > 0
+positive <- function(col) {
+  if (!col %in% names(d)) return(logical(0))
+  x <- suppressWarnings(as.numeric(d[[col]]))
+  !is.na(x) & x > 0
+}
+
+# ---- Field definitions: one presence vector per field -----------------------
+# Tiers follow the Results text (origin in MARC 21, not a coverage threshold).
+fields <- tribble(
+  ~field,                  ~source,                 ~tier,
+  "Record type",           "Leader/06",             1,
+  "Bibliographic level",   "Leader/07",             1,
+  "Publication status",    "008/06",                1,
+  "Genre (008/33)",        "008/33",                1,
+  "Publication language",  "041,a; 008/35-37",      1,
+  "Title",                 "245,a-b",               1,
+  "Publication time",      "008/07-14",             2,
+  "Publication place",     "260,a; 264,a",          2,
+  "Publication country",   "derived from place",    2,
+  "Physical extent",       "300,a (parsed)",        2,
+  "Call number",           "NLF signum",            3,
+  "Publisher",             "260,b; 264,b",          3,
+  "Physical dimensions",   "300,c",                 3,
+  "UDC",                   "080",                   3,
+  "Author names",          "100; 700 (authors)",    3,
+  "Asteri identifier",     "Kanto",                 4,
+  "Author gender",         "inferred from name",    4,
+  "Birth year",            "Kanto",                 4,
+  "Profession",            "Kanto",                 4,
+  "Genre/form (655)",      "655,a (SLM)",           4,
+  "Original language",     "041,h",                 4,
+  "Death year",            "Kanto",                 4,
+  "Calculated lifespan",   "derived",               4
+)
+
+presence <- list(
+  "Record type"          = any_of("record_type"),
+  "Bibliographic level"  = any_of("biblio_level"),
+  "Publication status"   = any_of("publication_status"),
+  "Genre (008/33)"       = any_of("genre_008"),
+  "Publication language" = any_of("language_full"),
+  "Title"                = any_of("title", "title2"),
+  "Publication time"     = any_of("publication_year"),
+  "Publication place"    = any_of("publication_place"),
+  "Publication country"  = any_of("publication_country"),
+  # Parsed page components. The raw 300,a string is not in the release,
+  # so this is the 86.5% figure, not the 92.3% in the draft text.
+  "Physical extent"      = any_of("pagecount", "pagecount.arabic", "pagecount.roman",
+                                  "pagecount.squarebracket", "pagecount.plate",
+                                  "pagecount.sheet", "pagecount.multiplier"),
+  "Call number"          = any_of("signum_harmonized"),
+  "Publisher"            = any_of("publisher"),
+  "Physical dimensions"  = any_of("height"),
+  "UDC"                  = any_of("udk"),
+  # n_authors counts persons accepted as authors (relator e = tekijä),
+  # so 700 contributors with other roles are excluded. See diagnostics.
+  "Author names"         = positive("n_authors"),
+  "Asteri identifier"    = any_of("author_key_100", "author_keys"),
+  "Author gender"        = any_of("author_gender_100", "author_genders_all"),
+  "Birth year"           = any_of("author_birth"),
+  "Profession"           = any_of("author_profession_100", "author_professions_all"),
+  "Genre/form (655)"     = any_of("genre_655"),
+  "Original language"    = any_of("language_original"),
+  "Death year"           = any_of("author_death"),
+  "Calculated lifespan"  = any_of("author_age")
+)
+
+# Drop (and warn about) fields whose columns were not found
+empty <- names(presence)[lengths(presence) == 0]
+if (length(empty)) warning("No column found, field skipped: ", paste(empty, collapse = ", "))
+presence <- presence[lengths(presence) > 0]
+
+coverage <- tibble(
+  field = names(presence),
+  n     = vapply(presence, sum,  numeric(1)),
+  pct   = 100 * vapply(presence, mean, numeric(1))
+) |>
+  left_join(fields, by = "field") |>
+  arrange(tier, desc(pct))
+```
+
+```{r}
+#| label: fig-coverage-field
+#| fig-cap: "Share of records with at least one harmonized value, by field."
+#| fig-width: 7.5
+#| fig-height: 6.5
+#| echo: false
+#| message: false
+#| warning: false
+
+p <- ggplot(coverage, aes(x = pct, y = reorder(field, pct))) +
+  geom_col(width = 0.7, fill = "grey35") +
+  geom_text(aes(label = sprintf("%.1f%%", pct)),
+            hjust = -0.15, size = 3, colour = "black") +
+  scale_x_continuous(limits = c(0, 112), breaks = seq(0, 100, 25),
+                     labels = function(x) paste0(x, "%"), expand = c(0, 0)) +
+  labs(x = "Records with at least one harmonized value", y = NULL) +
+  theme_bw(base_size = 10) +
+  theme(
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor   = element_blank(),
+    panel.grid.major.x = element_line(colour = "grey85", linewidth = 0.3),
+    axis.text.y        = element_text(colour = "black"),
+    plot.margin        = margin(5, 10, 5, 5)
+  )
+
+p
+invisible(ggsave("coverage_by_field.png", p, width = 7.5, height = 6.5,
+                 dpi = 300, bg = "white"))
+```
+
+```{r}
+#| label: tbl-coverage-field
+#| tbl-cap: "Records with at least one harmonized value, by field. Tiers as defined in the text."
+#| echo: false
+
+coverage_tbl <- coverage |>
+  transmute(Tier = tier,
+            Field = field,
+            Source = source,
+            Records = format(n, big.mark = ","),
+            `Share (%)` = sprintf("%.1f", pct))
+
+knitr::kable(coverage_tbl, align = c("c", "l", "l", "r", "r"))
+
+# LaTeX version for \input{coverage-field} in the paper
+writeLines(
+  knitr::kable(coverage_tbl, format = "latex", booktabs = TRUE, linesep = "",
+               align = c("c", "l", "l", "r", "r"),
+               caption = "Records with at least one harmonized value, by field.",
+               label = "coverage-field"),   # gives \label{tab:coverage-field}
+  "coverage-field.tex"
+)
+```
+
+## Metadata availability over time
+
+```{r}
+#| label: coverage-decade-data
+#| include: false
+
+# Publication decade; fall back to publication_year if the decade column
+# is not a plain number such as 1850
+decade <- suppressWarnings(as.integer(as.character(d$publication_decade)))
+if (all(is.na(decade))) {
+  decade <- 10L * as.integer(floor(suppressWarnings(as.numeric(d$publication_year)) / 10))
+}
+
+decade_fields <- c("Author names", "Asteri identifier", "UDC",
+                   "Genre/form (655)", "Physical dimensions", "Original language")
+decade_fields <- intersect(decade_fields, names(presence))
+
+min_n <- 100   # decades with fewer records are too noisy to plot
+
+coverage_decade_wide <- as_tibble(presence[decade_fields]) |>
+  mutate(decade = decade) |>
+  filter(!is.na(decade)) |>
+  group_by(decade) |>
+  summarise(records = n(),
+            across(all_of(decade_fields), ~ 100 * mean(.x)),
+            .groups = "drop")
+
+coverage_decade <- coverage_decade_wide |>
+  pivot_longer(all_of(decade_fields), names_to = "field", values_to = "pct") |>
+  mutate(field = factor(field, levels = decade_fields))
+
+write.csv(coverage_decade_wide, "output.tables/coverage_by_decade.csv", row.names = FALSE)
+```
+
+Availability of authority-dependent and classification fields changes strongly over time (@fig-coverage-decade). Decades with fewer than `r min_n` records are omitted; the shaded band marks the Grand Duchy period (1809–1917).
+
+```{r}
+#| label: fig-coverage-decade
+#| fig-cap: "Availability of selected harmonized fields by publication decade. Shaded: 1809–1917."
+#| fig-width: 7.5
+#| fig-height: 5
+#| echo: false
+#| warning: false
+
+p_dec <- coverage_decade |>
+  filter(records >= min_n) |>
+  ggplot(aes(x = decade, y = pct)) +
+  annotate("rect", xmin = 1809, xmax = 1917, ymin = -Inf, ymax = Inf,
+           fill = "grey85", alpha = 0.6) +
+  geom_line(colour = "grey20", linewidth = 0.5) +
+  geom_point(colour = "grey20", size = 0.6) +
+  facet_wrap(~ field, ncol = 3) +
+  scale_y_continuous(limits = c(0, 100), breaks = seq(0, 100, 25),
+                     labels = function(x) paste0(x, "%")) +
+  scale_x_continuous(breaks = seq(1500, 2000, 100)) +
+  labs(x = "Publication decade", y = "Records with a value") +
+  theme_bw(base_size = 10) +
+  theme(panel.grid.minor = element_blank(),
+        strip.background = element_rect(fill = "grey95"),
+        axis.text = element_text(colour = "black"))
+
+p_dec
+invisible(ggsave("coverage_by_decade.png", p_dec, width = 7.5, height = 5,
+                 dpi = 300, bg = "white"))
+```
+
+```{r}
+#| label: tbl-coverage-period
+#| tbl-cap: "Availability of selected fields (%) by period."
+#| echo: false
+
+# Period summary, to support the description of Figure coverage-decade
+as_tibble(presence[decade_fields]) |>
+  mutate(decade = decade) |>
+  filter(!is.na(decade)) |>
+  mutate(period = cut(decade,
+                      breaks = c(-Inf, 1800, 1910, 1940, 1990, Inf),
+                      labels = c("before 1809", "1809–1917", "1918–1944",
+                                 "1945–1999", "2000–"),
+                      right = TRUE)) |>
+  # decade 1800 holds 1800–1809, 1910 holds 1910–1919: boundaries are
+  # approximate to the decade
+  group_by(Period = period) |>
+  summarise(Records = format(n(), big.mark = ","),
+            across(all_of(decade_fields), ~ sprintf("%.1f", 100 * mean(.x))),
+            .groups = "drop") |>
+  knitr::kable()
+```
+
+```{r}
+#| label: coverage-diagnostics
+#| eval: false
+#| include: false
+# Run interactively (not rendered) to resolve the CHECK comments in Results.
+
+# 1. Author names: which definition gives 64.8%?
+c(main_100      = mean(any_of("author_name_100")),
+  any_700       = mean(any_of("author_name_700")),
+  any_100_700   = mean(any_of("author_name_100", "author_name_700")),
+  n_authors_gt0 = mean(positive("n_authors"))) * 100
+
+# 2. Asteri keys: IDs or names?
+head(na.omit(d$author_key_100), 10)
+head(na.omit(d$author_keys), 10)
+mean(grepl("[0-9]{6,}", d$author_key_100))   # share that look like numeric IDs
+
+# 3. Gender: do placeholder values ("unknown", "") inflate the 40%?
+sort(table(d$author_gender_100, useNA = "ifany"), decreasing = TRUE)
+
+# 4. Physical extent: components vs total page count; format
+100 * c(components = mean(presence[["Physical extent"]]),
+        pagecount  = mean(has(d$pagecount)),
+        format     = mean(has(d$gatherings)))
+
+# 5. Uninformative language codes (und = undetermined, mul = multiple, zxx = no linguistic content)
+round(100 * prop.table(table(d$language_full_primary))[c("und", "mul", "zxx")], 2)
+# If the column holds language names rather than codes, check:
+# sort(table(d$language_full_primary), decreasing = TRUE)[1:15]
+
+# 6. Values for the cascade sentence
+round(coverage$pct[match(c("Author names", "Asteri identifier", "Author gender",
+                           "Birth year", "Profession", "Death year",
+                           "Calculated lifespan"), coverage$field)], 1)
+```
+
+```{r}
+#| label: check-columns
+#| echo: false
+#| results: asis
+
+# Warns in the rendered book if the documentation and the data drift apart
+documented <- c("id","id2","data_element","genre_008","record_type","biblio_level",
+  "publication_status","author_name_100","first_100","last_100","author_orig_700",
+  "author_name_700","first_700","last_700","author_birth","author_death","author_age",
+  "title","title_length","title_word","title_remainder","title_remainder_length",
+  "title_remainder_word","title2","title2_length","title2_word","language_full",
+  "language_full_primary","language_full_multi","lang_full_orig","language_041",
+  "language_041_primary","language_041_multi","lang_041_orig","language_008",
+  "language_008_primary","language_008_multi","lang_008_orig","language_original",
+  "language_original_primary","language_original_multi","lang_original_orig",
+  "publication_year_from","publication_year_till","publication_year","publication_decade",
+  "publication_place","publication_country","publisher","signum_original",
+  "signum_harmonized","genre_655","udk_orig","udk_harm","udk_aux","udk","udk_primary",
+  "udk_multi","gatherings.original","width.original","height.original","obl.original",
+  "original","gatherings","width","height","obl","area","pagecount.multiplier",
+  "pagecount.squarebracket","pagecount.plate","pagecount.arabic","pagecount.roman",
+  "pagecount.sheet","pagecount","volnumber","volcount","parts","n_authors","author_keys",
+  "author_names_all","author_genders_all","author_births_all","author_professions_all",
+  "n_female_authors","n_authors_with_gender","author_key_100","author_name_db_100",
+  "author_gender_100","author_birth_100","author_death_100","author_profession_100")
+
+missing_in_data <- setdiff(documented, names(d))
+undocumented    <- setdiff(names(d), documented)
+if (length(missing_in_data) || length(undocumented)) {
+  cat("::: {.callout-warning}\n**Documentation and data differ.**\n\n")
+  if (length(missing_in_data)) cat("Documented but not in the data:", paste0("`", missing_in_data, "`", collapse = ", "), "\n\n")
+  if (length(undocumented))    cat("In the data but not documented:", paste0("`", undocumented, "`", collapse = ", "), "\n\n")
+  cat(":::\n")
+}
+```
+

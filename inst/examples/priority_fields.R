@@ -53,3 +53,10 @@ df.orig <- df.orig %>%
     asteri_id = str_extract(asteri_id, "\\d{9}")
   )
 
+
+df.orig_19 <- df.orig[df.orig$id %in% ids_19,]
+# Store the harmonized dataset as Feather
+arrow::write_feather(
+  df.orig_19,
+  paste0(output.folder, "priority_fields19.feather")
+)

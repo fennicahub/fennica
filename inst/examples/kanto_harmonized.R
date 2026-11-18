@@ -1,6 +1,15 @@
 library(dplyr)
 
-source("funcs.R")
+# funcs.R is already loaded by init.R; only source it when run on its own
+if (!exists("polish_author")) source("funcs.R")
+
+# Part 2 (kantofull, every Kanto field harmonized) is slow and not used by
+# run_all.R / authors.R. run_all.R sets build_kantofull <- FALSE.
+if (!exists("build_kantofull")) build_kantofull <- TRUE
+
+if (!exists("authors_df")) {
+  stop("authors_df not found: run 700_authors.R and author_by_id.R first", call. = FALSE)
+}
 
 
 # =============================================================================
@@ -466,151 +475,153 @@ message(
   nrow(kanto_harmonized)
 )
 
-message("kanto_harmonized.R: DONE")
-
-library(dplyr)
-
-# -------------------------------------------------------------------------
-# Create kantofull from the complete df.kanto table
-#
-# This ensures that every original Kanto field is retained.
-# The selected name fields are additionally harmonized.
-# -------------------------------------------------------------------------
-
-name_fields <- c(
-  "prefLabel",
-  "altLabel",
-  "variantName",
-  "fullerFormOfName",
-  "hiddenLabel",
-  "authorizedAccessPoint",
-  "relatedPersonOfPerson",
-  "relatedPerson"
-)
-
-# Begin with every column from df.kanto
-kantofull <- df.kanto %>%
-  mutate(
-    asteri_id = as.character(asteri_id)
-  )
+message("kanto_harmonized.R: kanto_harmonized done")
 
 
-# -------------------------------------------------------------------------
-# Harmonize the Kanto name fields
-#
-# For each field:
-#   field_orig  = original Kanto value
-#   field       = harmonized full name
-#   field_first = harmonized first name
-#   field_last  = harmonized last name
-# -------------------------------------------------------------------------
-
-for (field in name_fields) {
+if (build_kantofull) {
   
-  original_value <- as.character(kantofull[[field]])
+  # -------------------------------------------------------------------------
+  # Create kantofull from the complete df.kanto table
+  #
+  # This ensures that every original Kanto field is retained.
+  # The selected name fields are additionally harmonized.
+  # -------------------------------------------------------------------------
   
-  original_value <- trimws(original_value)
-  original_value[
-    original_value %in% c("", "NA", "NULL")
-  ] <- NA_character_
-  
-  polished_name <- polish_author(
-    original_value,
-    verbose = TRUE
+  name_fields <- c(
+    "prefLabel",
+    "altLabel",
+    "variantName",
+    "fullerFormOfName",
+    "hiddenLabel",
+    "authorizedAccessPoint",
+    "relatedPersonOfPerson",
+    "relatedPerson"
   )
   
-  # Preserve the original value
-  kantofull[[paste0(field, "_orig")]] <- original_value
+  # Begin with every column from df.kanto
+  kantofull <- df.kanto %>%
+    mutate(
+      asteri_id = as.character(asteri_id)
+    )
   
-  # Replace the source field with its harmonized full name
-  kantofull[[field]] <- polished_name$full_name
   
-  # Add harmonized first and last names
-  kantofull[[paste0(field, "_first")]] <- polished_name$first
-  kantofull[[paste0(field, "_last")]] <- polished_name$last
-}
-
-
-# -------------------------------------------------------------------------
-# Add the combined harmonized author variables
-#
-# `note` is not joined because the original df.kanto note column is already
-# present in kantofull.
-# -------------------------------------------------------------------------
-
-kanto_author_info <- kanto_harmonized %>%
-  mutate(
-    asteri_id = as.character(asteri_id)
-  ) %>%
-  select(
-    asteri_id,
-    author_name,
-    first,
-    last,
-    profession,
-    from,
-    till,
-    kanto_all,
-    author_age
+  # -------------------------------------------------------------------------
+  # Harmonize the Kanto name fields
+  #
+  # For each field:
+  #   field_orig  = original Kanto value
+  #   field       = harmonized full name
+  #   field_first = harmonized first name
+  #   field_last  = harmonized last name
+  # -------------------------------------------------------------------------
+  
+  for (field in name_fields) {
+    
+    original_value <- as.character(kantofull[[field]])
+    
+    original_value <- trimws(original_value)
+    original_value[
+      original_value %in% c("", "NA", "NULL")
+    ] <- NA_character_
+    
+    polished_name <- polish_author(
+      original_value,
+      verbose = FALSE
+    )
+    
+    # Preserve the original value
+    kantofull[[paste0(field, "_orig")]] <- original_value
+    
+    # Replace the source field with its harmonized full name
+    kantofull[[field]] <- polished_name$full_name
+    
+    # Add harmonized first and last names
+    kantofull[[paste0(field, "_first")]] <- polished_name$first
+    kantofull[[paste0(field, "_last")]] <- polished_name$last
+  }
+  
+  
+  # -------------------------------------------------------------------------
+  # Add the combined harmonized author variables
+  #
+  # `note` is not joined because the original df.kanto note column is already
+  # present in kantofull.
+  # -------------------------------------------------------------------------
+  
+  kanto_author_info <- kanto_harmonized %>%
+    mutate(
+      asteri_id = as.character(asteri_id)
+    ) %>%
+    select(
+      asteri_id,
+      author_name,
+      first,
+      last,
+      profession,
+      from,
+      till,
+      kanto_all,
+      author_age
+    )
+  
+  
+  kantofull <- kantofull %>%
+    left_join(
+      kanto_author_info,
+      by = "asteri_id"
+    )
+  
+  
+  # -------------------------------------------------------------------------
+  # Assign gender from the combined harmonized first-name field
+  # -------------------------------------------------------------------------
+  
+  # `first` can hold several names ("Anna; Anni"): use the first one
+  kantofull$gender <- assign_gender(
+    trimws(sub(";.*", "", kantofull$first))
   )
-
-
-kantofull <- kantofull %>%
-  left_join(
-    kanto_author_info,
-    by = "asteri_id"
-  )
-
-
-# -------------------------------------------------------------------------
-# Assign gender from the combined harmonized first-name field
-# -------------------------------------------------------------------------
-
-kantofull$gender <- assign_gender(
-  kantofull$first
-)
-
-
-# -------------------------------------------------------------------------
-# Collapse duplicate Kanto rows to one row per Asteri ID
-# -------------------------------------------------------------------------
-
-kantofull <- kantofull %>%
-  group_by(asteri_id) %>%
-  summarise(
-    across(
-      everything(),
-      collapse_unique
-    ),
-    .groups = "drop"
-  )
-
-
-# -------------------------------------------------------------------------
-# Move the principal harmonized variables to the beginning
-# -------------------------------------------------------------------------
-
-kantofull <- kantofull %>%
-  relocate(
-    author_name,
-    first,
-    last,
-    gender,
-    profession,
-    from,
-    till,
-    author_age,
-    .after = asteri_id
-  )
-
-
-# Verify that every original Kanto column is present
-setdiff(
-  names(df.kanto),
-  names(kantofull)
-)
-
-# Inspect the result
-
-names(kantofull)
-head(kantofull, 100)
+  kantofull$gender <- sapply(strsplit(as.character(kantofull$gender), "\\|"), `[`, 1)
+  
+  
+  # -------------------------------------------------------------------------
+  # Collapse duplicate Kanto rows to one row per Asteri ID
+  # -------------------------------------------------------------------------
+  
+  kantofull <- kantofull %>%
+    group_by(asteri_id) %>%
+    summarise(
+      across(
+        everything(),
+        collapse_unique
+      ),
+      .groups = "drop"
+    )
+  
+  
+  # -------------------------------------------------------------------------
+  # Move the principal harmonized variables to the beginning
+  # -------------------------------------------------------------------------
+  
+  kantofull <- kantofull %>%
+    relocate(
+      author_name,
+      first,
+      last,
+      gender,
+      profession,
+      from,
+      till,
+      author_age,
+      .after = asteri_id
+    )
+  
+  
+  # Verify that every original Kanto column is present
+  missing_cols <- setdiff(names(df.kanto), names(kantofull))
+  if (length(missing_cols)) {
+    warning("kantofull is missing Kanto columns: ", paste(missing_cols, collapse = ", "))
+  }
+  
+  message("kanto_harmonized.R: kantofull done")
+  
+}  # end if (build_kantofull)

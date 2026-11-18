@@ -1,171 +1,115 @@
+# Cache for the UDK lookup table so it is downloaded only once per R session
+.udk_cache <- new.env(parent = emptyenv())
+
+#' Load UDK synonym table (cached per session)
+#' @keywords internal
+load_udk_table <- function(
+    url = "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/udk.csv",
+    refresh = FALSE) {
+  if (refresh || is.null(.udk_cache$table)) {
+    udk <- utils::read.csv(
+      url,
+      sep = ";",
+      header = FALSE,
+      encoding = "UTF-8",
+      stringsAsFactors = FALSE
+    )
+    colnames(udk) <- c("synonyme", "name")
+    .udk_cache$table <- udk
+  }
+  .udk_cache$table
+}
+
 #' Polish Udk
 #'
 #' Moved from funcs.R. Documentation to be added.
+#' @param x Character vector of UDK fields.
+#' @param chunk_size Ignored; kept for backward compatibility.
+#' @param udk Optional data.frame with columns synonyme, name. If NULL, the
+#'   table is downloaded once and cached for the session.
 #' @keywords internal
 #' @export
-polish_udk <- function(x, chunk_size = 10000) {
-  x0 <- x
+polish_udk_new <- function(x, chunk_size = 10000, udk = NULL) {
+  x0 <- as.character(x)
+  n  <- length(x0)
   
-  # make sure input is character
-  x <- as.character(x)
-  x0 <- as.character(x0)
+  # Replace separators / remove parentheses (vectorised)
+  x <- gsub("|", ";", x0, fixed = TRUE)
+  x <- gsub("[()]", "", x)
   
-  # Replace separators / remove parentheses
-  x <- gsub("\\|", ";", x)
-  x <- gsub("\\(|\\)", "", x)
+  if (is.null(udk)) udk <- load_udk_table()
+  syn <- as.character(udk[[1]])
+  nm  <- as.character(udk[[2]])
   
-  # Load UDK synonyms and names
-  url <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/udk.csv"
-  udk <- read.csv(
-    url,
-    sep = ";",
-    header = FALSE,
-    encoding = "UTF-8",
+  # ---- 1. Split everything once into a long table (row_id, code) ----------
+  parts  <- strsplit(x, ";", fixed = TRUE)
+  row_id <- rep.int(seq_len(n), lengths(parts))
+  codes  <- trimws(unlist(parts, use.names = FALSE))
+  
+  # drop empty / NA codes, and duplicates within the same row (keeps order)
+  keep <- !is.na(codes) & codes != ""
+  row_id <- row_id[keep]
+  codes  <- codes[keep]
+  dup <- duplicated(paste(row_id, codes, sep = "\r"))
+  row_id <- row_id[!dup]
+  codes  <- codes[!dup]
+  
+  # ---- 2. Longest-prefix lookup, done once per UNIQUE code, vectorised ----
+  ucodes <- unique(codes)
+  res <- rep("Undetermined", length(ucodes))
+  cur <- ucodes
+  idx <- seq_along(ucodes)
+  while (length(idx) > 0) {
+    m   <- match(cur, syn)
+    hit <- !is.na(m) & !is.na(nm[m])
+    res[idx[hit]] <- nm[m[hit]]
+    cur <- cur[!hit]
+    idx <- idx[!hit]
+    nc  <- nchar(cur)
+    alive <- nc > 1
+    cur <- substr(cur[alive], 1, nc[alive] - 1)
+    idx <- idx[alive]
+  }
+  conv <- res[match(codes, ucodes)]
+  
+  # ---- 3. Per-row aggregates ---------------------------------------------
+  grp <- factor(row_id, levels = seq_len(n))
+  udk_count <- tabulate(row_id, nbins = n)
+  has <- udk_count > 0
+  
+  cleaned <- vapply(split(codes, grp), paste, character(1), collapse = ";")
+  converted <- vapply(split(conv, grp), paste, character(1), collapse = ";")
+  cleaned[!has] <- NA_character_
+  converted[!has] <- NA_character_
+  
+  # first non-"Undetermined" mapping per row
+  conv_trim <- trimws(conv)
+  ok <- conv_trim != "Undetermined"
+  rows_ok <- row_id[ok]
+  vals_ok <- conv_trim[ok]
+  first <- !duplicated(rows_ok)
+  primary <- ifelse(has, "Undetermined", NA_character_)
+  primary[rows_ok[first]] <- vals_ok[first]
+  
+  udk_count[!has] <- NA_integer_
+  
+  result_df <- data.frame(
+    original  = x0,
+    cleaned   = unname(cleaned),
+    converted = unname(converted),
+    primary   = primary,
+    udk_count = udk_count,
+    multi_udk = udk_count > 1,
     stringsAsFactors = FALSE
   )
-  colnames(udk) <- c("synonyme", "name")
   
-  # Create mapping vector
-  mapping <- setNames(udk$name, udk$synonyme)
-  
-  # Map value with fallback truncation
-  map_with_fallback <- function(value) {
-    if (is.na(value) || value == "") return(NA_character_)
-    
-    value <- trimws(value)
-    
-    while (nchar(value) > 0) {
-      if (!is.na(mapping[value])) {
-        return(mapping[value])
-      }
-      value <- substr(value, 1, nchar(value) - 1)
-    }
-    
-    return("Undetermined")
-  }
-  
-  # Safe split helper
-  safe_split <- function(value) {
-    if (is.na(value) || value == "") return(character(0))
-    trimws(unlist(strsplit(as.character(value), ";", fixed = TRUE)))
-  }
-  
-  # Process one chunk
-  process_chunk <- function(chunk, chunk_index) {
-    cleaned_values <- lapply(seq_along(chunk), function(i) {
-      row <- chunk[i]
-      
-      if (is.na(row) || row == "") {
-        return(c(
-          original = x0[(chunk_index - 1) * chunk_size + i],
-          cleaned = NA_character_,
-          converted = NA_character_
-        ))
-      }
-      
-      split_values <- unique(safe_split(row))
-      split_values <- split_values[split_values != ""]
-      
-      if (length(split_values) == 0) {
-        return(c(
-          original = x0[(chunk_index - 1) * chunk_size + i],
-          cleaned = NA_character_,
-          converted = NA_character_
-        ))
-      }
-      
-      cleaned_str <- paste(split_values, collapse = ";")
-      converted_values <- vapply(split_values, map_with_fallback, character(1))
-      converted_str <- paste(converted_values, collapse = ";")
-      
-      c(
-        original = x0[(chunk_index - 1) * chunk_size + i],
-        cleaned = cleaned_str,
-        converted = converted_str
-      )
-    })
-    
-    do.call(rbind, cleaned_values)
-  }
-  
-  # Split into chunks
-  num_chunks <- ceiling(length(x) / chunk_size)
-  chunks <- split(x, ceiling(seq_along(x) / chunk_size))
-  
-  # Parallel processing
-  result_chunks <- parallel::mclapply(
-    seq_along(chunks),
-    function(i) process_chunk(chunks[[i]], i),
-    mc.cores = max(1, parallel::detectCores() - 1)
-  )
-  
-  # Combine results
-  result_df <- do.call(rbind, result_chunks)
-  result_df <- as.data.frame(result_df, stringsAsFactors = FALSE)
-  
-  # force character columns
-  result_df$original <- as.character(result_df$original)
-  result_df$cleaned <- as.character(result_df$cleaned)
-  result_df$converted <- as.character(result_df$converted)
-  
-  # Find first non-Undetermined mapped value
-  find_primary_udk <- function(value) {
-    if (is.na(value) || value == "") return(NA_character_)
-    
-    split_value <- safe_split(value)
-    primary <- split_value[split_value != "Undetermined"]
-    
-    if (length(primary) == 0) {
-      return("Undetermined")
-    } else {
-      return(primary[1])
-    }
-  }
-  
-  result_df$primary <- vapply(result_df$converted, find_primary_udk, character(1))
-  
-  # Count UDKs safely
-  len <- vapply(
-    result_df$cleaned,
-    function(z) {
-      if (is.na(z) || z == "") return(NA_integer_)
-      length(safe_split(z))
-    },
-    integer(1)
-  )
-  
-  result_df$udk_count <- ifelse(is.na(result_df$converted), NA, len)
-  result_df$multi_udk <- ifelse(is.na(result_df$converted), NA, len > 1)
-  
-  # Split values for accepted / undetermined tables
-  split_cleaned_list <- Map(function(a, b) {
-    if (is.na(a) || is.na(b) || a == "" || b == "") return(NULL)
-    
-    aa <- safe_split(a)
-    bb <- safe_split(b)
-    
-    n <- min(length(aa), length(bb))
-    if (n == 0) return(NULL)
-    
-    data.frame(
-      udk = aa[seq_len(n)],
-      explanation = bb[seq_len(n)],
-      stringsAsFactors = FALSE
-    )
-  }, result_df$cleaned, result_df$converted)
-  
-  f <- do.call(rbind, split_cleaned_list)
-  
-  if (is.null(f)) {
-    f <- data.frame(
-      udk = character(0),
-      explanation = character(0),
-      stringsAsFactors = FALSE
-    )
-  }
-  
-  undetermined <- subset(f, explanation == "Undetermined")
-  accepted <- subset(f, explanation != "Undetermined")
+  # ---- 4. Accepted / undetermined tables ---------------------------------
+  f <- data.frame(udk = codes, explanation = conv_trim, stringsAsFactors = FALSE)
+  is_und <- f$explanation == "Undetermined"
+  undetermined <- f[is_und, , drop = FALSE]
+  accepted <- f[!is_und, , drop = FALSE]
+  rownames(undetermined) <- NULL
+  rownames(accepted) <- NULL
   
   list(
     full = result_df,

@@ -130,24 +130,12 @@ df.harmonized$udk <- df.tmp$converted
 df.harmonized$udk_primary <- df.tmp$primary 
 df.harmonized$udk_multi <- df.tmp$multi_udk
 
-source("allas.R")
+#source("allas.R")
 
 df.harmonized <- unique(df.harmonized)
 
 df.processed <- df.harmonized
 
-# Store the data
-data.file <- paste0(field, ".Rds")
-saveRDS(df.processed, file = data.file)
-#Load the RDS file
-df.processed <- readRDS(data.file)
-# Convert to CSV and store in the output.tables folder
-write.table(df.processed, 
-            file = paste0(output.folder, "harmonized_fennica.feather"),
-            sep = "\t",
-            row.names=FALSE, 
-            quote = FALSE,
-            fileEncoding = "UTF-8")    
 
 # Store the harmonized dataset as Feather
 arrow::write_feather(
@@ -163,14 +151,14 @@ arrow::write_feather(
   paste0(output.folder, "harmonized_fennica19.feather")
 )
 ###############################################################################
+df.harmonized <- read_feather(paste0(output.folder, "harmonized_fennica.feather"))
+df.harmonized19 <- read_feather(paste0(output.folder, "harmonized_fennica19.feather"))
 
-
-
-###############################################################################
-
-url <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/harmonized_fennica.feather"
-
-library(arrow)
-
-df <- read_feather(url)
+# ###############################################################################
+# 
+# url <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/harmonized_fennica.feather"
+# 
+# library(arrow)
+# 
+# df <- read_feather(url)
 

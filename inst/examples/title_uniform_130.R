@@ -46,7 +46,7 @@ write.table(df, file = paste0(output.folder, paste0(field, ".csv")))
 # Subset 1809-1917 
 # ------------------------------------------------------------
 
-df_19 <- df.tmp[df.tmp$melinda_id %in% melindas_19,] # publication time has df.harmonized instead of df.tmp 
+df_19 <- df.tmp[df.tmp$id %in% id_19,] # publication time has df.harmonized instead of df.tmp 
 field <- "title_uniform_130"
 
 
