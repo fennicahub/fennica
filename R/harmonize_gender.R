@@ -8,7 +8,7 @@
 #' @examples x2 <- harmonize_gender(c("male", "female", "either"))
 #' @keywords utilities
 harmonize_gender <- function (x) {
-  fn <- system.file("extdata/harmonize_gender.csv", package = "bibliographica")
+  fn <- system.file("extdata/harmonize_gender.csv", package = "fennica")
   sn <- read_mapping(fn, sep = ";", mode = "table")
   as.character(suppressWarnings(map(x, synonymes = sn)))
 }

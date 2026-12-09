@@ -40,11 +40,11 @@ harmonize_publisher <- function(x, publication_year, languages=c("english")) {
   
   for (language in languages) {
     if (language=="swedish") {
-      f <- system.file("extdata/sv_publisher.csv",package = "bibliographica")
+      f <- system.file("extdata/sv_publisher.csv",package = "fennica")
     } else if (language=="english") {
       
     } else if (language=="finnish") {
-      f <- system.file("extdata/fi_publisher.csv", package = "bibliographica")  
+      f <- system.file("extdata/fi_publisher.csv", package = "fennica")  
     }
     synonyms <- read.csv(f, sep = "\t", fileEncoding = "UTF-8")
     q <- map(q, synonyms, mode="recursive")

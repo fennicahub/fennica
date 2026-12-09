@@ -9,7 +9,7 @@
 #' @keywords utilities
 field_table <- function (...) {
 
-  f <- system.file("extdata/fieldnames.csv", package = "bibliographica")
+  f <- system.file("extdata/fieldnames.csv", package = "fennica")
   dd <- read.csv(f, header = TRUE, sep = "|")
   dd <- apply(dd, 2, as.character)
   dd[dd == ""] <- NA

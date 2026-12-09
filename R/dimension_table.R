@@ -9,7 +9,7 @@
 #' @keywords utilities
 dimension_table <- function (...) {
 
-  #f <- system.file("extdata/documentdimensions.csv", package = "bibliographica")
+  #f <- system.file("extdata/documentdimensions.csv", package = "fennica")
   dd <- read.csv(system.file("extdata/documentdimensions.csv", package = "fennica"), header = TRUE, sep = ",")# [-1,]
   colnames(dd) <- gsub("^X", "", colnames(dd))
   colnames(dd)[[1]] <- "height"

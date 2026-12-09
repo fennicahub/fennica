@@ -8,7 +8,7 @@
 #' @keywords utilities
 dimension_synonymes <- function (...) {
 
-  f <- system.file("extdata/harmonize_dimensions.csv", package = "bibliographica")
+  f <- system.file("extdata/harmonize_dimensions.csv", package = "fennica")
   dd <- read.csv(f, header = TRUE, sep = "\t", fileEncoding = "latin1")
   dd <- apply(dd, 2, as.character)
   dd[dd == ""] <- NA

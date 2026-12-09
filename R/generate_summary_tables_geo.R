@@ -46,7 +46,7 @@ generate_summary_tables_geo <- function (df.preprocessed, df.orig, output.folder
 
   message("Ambiguous publication place harmonization")  
   f <- system.file("extdata/PublicationPlaceSynonymes.csv",
-	           package = "bibliographica")
+	           package = "fennica")
   tab <- read_mapping(f, include.lowercase = T, self.match = T,
       	                 ignore.empty = FALSE,
                          mode = "table", remove.ambiguous = FALSE)
@@ -94,7 +94,7 @@ generate_summary_tables_geo <- function (df.preprocessed, df.orig, output.folder
   
   message("Publication place todo file")
   f <- system.file("extdata/PublicationPlaceSynonymes.csv",
-         package = "bibliographica")
+         package = "fennica")
   synonymes <- suppressWarnings(read_mapping(f, include.lowercase = T,
   	         self.match = T, ignore.empty = FALSE,
 		 mode = "table", trim = TRUE))
@@ -107,7 +107,7 @@ generate_summary_tables_geo <- function (df.preprocessed, df.orig, output.folder
 
   message("Missing country")
   f <- system.file("extdata/PublicationPlaceSynonymes.csv",
-         package = "bibliographica")
+         package = "fennica")
   syn <- read_mapping(f, include.lowercase = T, self.match = T,
       	   ignore.empty = FALSE, mode = "table")  
   rms <- as.character(syn$synonyme[is.na(as.character(syn$name))])
@@ -120,7 +120,7 @@ generate_summary_tables_geo <- function (df.preprocessed, df.orig, output.folder
   # -------------------------------------------------------------------
   
   message("Ambiguous countries listing")    
-  tab <- read.csv(system.file("extdata/reg2country.csv", package = "bibliographica"), sep = ";")
+  tab <- read.csv(system.file("extdata/reg2country.csv", package = "fennica"), sep = ";")
   
   # Cases with explicit mention of ambiguity
   inds2 <- c(grep("Ambiguous", tab$publication_country),

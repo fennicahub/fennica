@@ -21,7 +21,7 @@ cleanup_synonyme_table <- function (f, sep = ";", write = FALSE) {
 
   # Harmonize places with synonyme table
   # system("cp PublicationPlaceSynonymes.csv ~/tmp/"); s <- cleanup_synonyme_table("PublicationPlaceSynonymes.csv", sep = ";", write = TRUE)
-  # f <- system.file("extdata/PublicationPlaceSynonymes.csv", package = "bibliographica")
+  # f <- system.file("extdata/PublicationPlaceSynonymes.csv", package = "fennica")
 		
   synonymes <- read.csv(f, sep = sep, stringsAsFactors = FALSE)
 

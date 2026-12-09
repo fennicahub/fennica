@@ -22,7 +22,7 @@ generate_summaryfiles <- function (df, df.orig = NULL, author = "Author TBA", ou
   for (id in summaries) {
     this.folder <- getwd()
     outputs[[id]] <- knit(input = system.file(paste("extdata/", id, ".Rmd", sep = ""),
-  	       	package = "bibliographica"),
+  	       	package = "fennica"),
        output = paste(id, ".md", sep = "")) # envir = globalenv()
        gc()
   }

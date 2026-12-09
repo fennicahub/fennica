@@ -9,7 +9,7 @@
 #' @keywords utilities
 gatherings_table <- function (...) {
 
-  #f <- system.file("extdata/document_size_abbreviations.csv", package = "bibliographica")
+  #f <- system.file("extdata/document_size_abbreviations.csv", package = "fennica")
   dd <- read.csv(system.file("extdata/document_size_abbreviations.csv", package = "fennica"), header = TRUE, sep = ";")
   dd <- apply(dd, 2, as.character)
   dd[dd == ""] <- NA

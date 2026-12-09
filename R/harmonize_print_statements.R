@@ -19,7 +19,7 @@ harmonize_print_statements <- function (x, lowercase = FALSE) {
   ### Get printing terms from tables in various languages
 
   for (lang in c("finnish", "french", "german", "swedish", "english")) {
-    f <- system.file(paste0("extdata/printterms_", lang, ".csv"), package = "bibliographica")
+    f <- system.file(paste0("extdata/printterms_", lang, ".csv"), package = "fennica")
     terms <- read_mapping(f, sep = "|", mode = "table")
     x <- tolower(x)
 

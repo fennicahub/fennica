@@ -10,7 +10,7 @@
 sheet_sizes <- function (...) {
 
   # Read the mapping table
-  #f <- system.file("extdata/sheetsizes.csv", package = "bibliographica")
+  #f <- system.file("extdata/sheetsizes.csv", package = "fennica")
   tab <- as.data.frame(read.csv(system.file("extdata/sheetsizes.csv", package = "fennica"), sep = ","))
   tab$format <- stringr::str_trim(as.character(tab$format))
   tab$gatherings <- stringr::str_trim(as.character(tab$gatherings))

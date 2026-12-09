@@ -15,13 +15,13 @@ harmonize_publishers_per_language <- function (q, languages) {
   # Used to the first thing to do in this function
   for (language in languages) {
     if (language == "swedish") {
-      f <- system.file("extdata/sv_publisher.csv", package="bibliographica")
+      f <- system.file("extdata/sv_publisher.csv", package = "fennica")
     } else if (language == "english") {
-      f <- system.file("extdata/en_publisher.csv", package="bibliographica")
+      f <- system.file("extdata/en_publisher.csv", package = "fennica")
     } else if (language == "finnish") {
-      f <- system.file("extdata/fi_publisher.csv", package="bibliographica")
+      f <- system.file("extdata/fi_publisher.csv", package = "fennica")
     } else if (language == "latin") {
-      f <- system.file("extdata/lat_publisher.csv", package="bibliographica")
+      f <- system.file("extdata/lat_publisher.csv", package = "fennica")
     } else {
       warning(paste0("Unknown language in languages: ", language))
     }

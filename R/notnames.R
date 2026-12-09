@@ -9,8 +9,8 @@
 #' @keywords utilities
 notnames <- function (...) {
 
-  generic <- as.character(read.csv(system.file("extdata/names/notnames/generic.csv", package = "bibliographica"), sep = "\t")[,1])
-  organization <- as.character(read.csv(system.file("extdata/organization.csv", package = "bibliographica"), sep = "\t")[,1])
+  generic <- as.character(read.csv(system.file("extdata/names/notnames/generic.csv", package = "fennica"), sep = "\t")[,1])
+  organization <- as.character(read.csv(system.file("extdata/organization.csv", package = "fennica"), sep = "\t")[,1])
 
   union(generic, organization)
 

@@ -12,7 +12,7 @@ ambiguous_authors_table <- function (file = NULL) {
 
   # Read author synonymes for ambiguous authors
   if (is.null(file)) {
-    file <- system.file("extdata/ambiguous-authors.csv", package = "bibliographica")
+    file <- system.file("extdata/ambiguous-authors.csv", package = "fennica")
   }
 
   aa <- read_mapping(file, mode = "list", sep = ";") 
