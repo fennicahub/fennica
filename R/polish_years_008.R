@@ -13,16 +13,12 @@ polish_years_008 <- function(x) {
   current_year <- as.numeric(format(Sys.Date(), "%Y"))
 
   # Create publication_year_from and publication_year_till
-  from <- ifelse(
-    grepl(" ", x),  # Check if there are two dates
-    as.numeric(substr(x, start = 1, stop = 4)),  # Extract first year
-    as.numeric(x)  # Use the single year if no space
-  )
-
+  from <- suppressWarnings(as.numeric(substr(x, 1, 4)))
+  
   till <- ifelse(
-    grepl(" ", x),  # Check if there are two dates
-    as.numeric(substr(x, start = 6, stop = nchar(x))),  # Extract second year
-    NA  # If no second year, assign NA
+    grepl(" ", x),
+    suppressWarnings(as.numeric(substr(x, start = 6, stop = nchar(x)))),
+    NA
   )
 
   # Apply the conditions
