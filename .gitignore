@@ -16,6 +16,9 @@ language.Rds
 # Dockerfile
 .dockerignore
 *.csv
+!inst/extdata/*.csv       
+!inst/extdata/**/*.csv     
+
 inst/examples/priority_fields.csv
 
 inst/examples/df.preprocessed.csv
