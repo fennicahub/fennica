@@ -7,17 +7,38 @@
 assign_gender(
   x,
   current_gender = NULL,
-  dict_path = "../extdata/fennica_name_genders.csv"
+  dict_path = "../extdata/fennica_name_genders.csv",
+  keep_positions = FALSE,
+  drop_ambiguous = FALSE
 )
 }
 \arguments{
-\item{x}{Character vector of genders (male, female, unknown)}
+\item{x}{Character vector of author names, one element per record. Several
+authors in a record are separated by '|' (or legacy ';'). Names are in
+the form "Surname, Firstname" or "Firstname Surname".}
+
+\item{current_gender}{Optional character vector of known genders, same
+length as \code{x}. Records with a value here are not looked up.}
+
+\item{dict_path}{Path to a CSV with columns \code{name} and \code{gender}.}
+
+\item{keep_positions}{If \code{TRUE}, authors without a gender are kept as
+"NA" so that the i-th gender matches the i-th author
+("male | NA | female"). If \code{FALSE} (default, the previous
+behaviour), they are dropped ("male | female").}
+
+\item{drop_ambiguous}{If \code{TRUE}, first names listed with both genders
+in the dictionary are left unassigned. If \code{FALSE} (default, the
+previous behaviour), the first listed gender is used.}
 }
 \value{
-Data frame with gender
+Character vector of the same length as \code{x}: "male", "female",
+  several genders separated by " | ", or \code{NA}.
 }
 \description{
-Gender assign based on a first name.
+Assign author gender from a first-name dictionary. Genders
+  already known (e.g. from the NLF author table) are kept; only records
+  without a gender are looked up.
 }
 \references{
 See citation("fennica")

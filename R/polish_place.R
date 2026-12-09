@@ -169,4 +169,4 @@ polish_place <- function (x, synonymes = NULL, remove.unknown = FALSE, verbose =
   if (verbose) {message("Convert back to original indices and return")}
   x[match(xorig, xuniq)]
   
-# }
+}
