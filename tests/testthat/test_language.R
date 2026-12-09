@@ -1,19 +1,25 @@
 context("Language")
-library(dplyr, quiet = TRUE)
+
+
 test_that("Language recognition works correctly", {
-  expect_equal(as.character(mark_languages("swe;eng")$languages), "Swedish;English")
-  expect_equal(as.character(mark_languages("swe;eng")$language_primary), "Swedish")  
-  expect_equal(as.character(mark_languages("swe")$languages), "Swedish")
-  expect_equal(as.character(mark_languages("swe;")$languages), "Swedish")
-  expect_equal(as.character(mark_languages("Swedish")$languages), "Swedish")      
-  expect_equal(as.character(mark_languages("swe;eng")$languages), "Swedish;English")
-  expect_equal(as.character(mark_languages("swe;eng")$languages), "Swedish;English")
-  expect_equal(as.character(unlist(mark_languages(c("swe;eng", "fin", "und", "lat;eng"))[3,"languages"])), "Undetermined")
-  expect_equal(as.character(unlist(mark_languages(c("swe;eng", "fin", "und", "lat;eng"))[2,"languages"])), "Finnish")
-  expect_equal(as.character(unlist(mark_languages(c("swe;eng", "fin", "und", "lat;eng"))[2,"languages"])), "Finnish")
-  expect_equal(as.character(unlist(mark_languages(c("swe;eng", "fin", "und", "lat;eng"))[4,"language_primary"])), "Latin")
-  expect_true(mark_languages("swe;eng")[["multilingual"]])
-  expect_true(!mark_languages(c("swe;eng", "lat"))[["multilingual"]][[2]])
-  expect_true(mark_languages(c("swe;eng", "lat", "eng;swe"))$multilingual[[3]])
-  expect_equal(mark_languages(c("swe;eng", "lat", "eng;fin"))$language_count[[3]], 2)
+  x <- polish_languages(c("swe;eng", "fin", "und", "lat;eng"))
+  
+  # Full language names
+  expect_equal(x$full_language_name[1], "Swedish;English")
+  expect_equal(x$full_language_name[2], "Finnish")
+  expect_equal(x$full_language_name[3], "Undetermined")
+  
+  # Primary language is the first one listed
+  expect_equal(x$language_primary[1], "Swedish")
+  expect_equal(x$language_primary[4], "Latin")
+  
+  # Multilingual flag and count
+  expect_true(x$multiple[1])
+  expect_false(x$multiple[2])
+  expect_equal(x$language_count[1], 2)
+  expect_equal(x$language_count[2], 1)
+  
+  # Single codes and a trailing separator
+  expect_equal(polish_languages("swe")$full_language_name, "Swedish")
+  expect_equal(polish_languages("swe;")$full_language_name, "Swedish")
 })
