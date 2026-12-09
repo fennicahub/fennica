@@ -60,7 +60,7 @@ tmp <- write_xtable(original.discarded,
                     paste(output.folder, field, "_discarded.csv", sep = ""),
                     count = TRUE)
 #----------------------------------------------------------
-message("Discarded entries in the original data")
+message("Discarded entries in the original data with id")
 
 # Final NA values after harmonization
 inds <- which(is.na(df.tmp[[field]]))

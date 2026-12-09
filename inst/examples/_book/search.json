@@ -384,7 +384,7 @@
     "href": "publication_place.html#geocoordinates",
     "title": "9  Publication place",
     "section": "9.3 Geocoordinates",
-    "text": "9.3 Geocoordinates\n\n86.2% of the documents were matched to geographic coordinates (based on COMHIS geomapping process).\n5095 unique places (88.3% of all unique places and 13.84% of all documents) are missing geocoordinates. See list of places missing geocoordinate information.",
+    "text": "9.3 Geocoordinates\n\n85.9% of the documents were matched to geographic coordinates (based on COMHIS geomapping process).\n5193 unique places (90% of all unique places and 14.13% of all documents) are missing geocoordinates. See list of places missing geocoordinate information.",
     "crumbs": [
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>Publication place</span>"
     ]
