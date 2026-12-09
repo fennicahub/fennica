@@ -17,7 +17,7 @@
 #'
 #' @author Leo Lahti et al. \email{leo.lahti@@iki.fi}
 #' @references
-#' See citation("bibliographica")
+#' See citation("fennica")
 #' \url{https://github.com/ropengov/bibliographica}
 #' @examples library(bibliographica)
 #' @keywords package

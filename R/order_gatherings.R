@@ -3,7 +3,7 @@
 #' @param x A vector or factor of gathering data
 #' @return A factor with ordered gatherings levels
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples order_gatherings(factor(c("2fo", "1to", "8vo")))
 #' @export
 #' @keywords utilities

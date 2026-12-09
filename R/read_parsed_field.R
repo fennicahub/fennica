@@ -7,7 +7,7 @@
 #' @return data.frame with raw data fields
 #' @export
 #' @author Leo Lahti
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{df <- read_parsed_fields(f)}
 #' @keywords utilities
 read_parsed_fields <- function(f, field = 300, subfield = "c", n = NULL) { 

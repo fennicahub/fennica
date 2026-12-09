@@ -8,7 +8,7 @@ polish_publication_frequencies <- function (x) {
   # Convert with different languages. Use the one with least NAs
   # not an optimal hack but works for the time being..
   tmps <- list()
-  # tmps[["English"]] <- suppressWarnings(polish_publication_frequency_english(x))
+  tmps[["English"]] <- suppressWarnings(polish_publication_frequency_english(x))
   tmps[["Swedish"]] <- suppressWarnings(polish_publication_frequency_swedish(x))
   tmps[["Finnish"]] <- suppressWarnings(polish_publication_frequency_finnish(x))
   lang <- names(which.min(sapply(tmps, function (tmp) {sum(is.na(tmp))})))

@@ -3,7 +3,7 @@
 #' @param x A vector or factor of gathering data
 #' @return A factor with polished gatherings levels
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples polish_gatherings(factor(c("2fo", "1tolded", "8vo")))
 #' @export
 #' @keywords utilities

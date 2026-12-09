@@ -5,7 +5,7 @@
 #' @return A vector of initials
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples name_initials("Thomas Albert")
 #' @keywords utilities
 name_initials <- function (x, format = NULL) {

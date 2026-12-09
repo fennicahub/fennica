@@ -4,7 +4,7 @@
 #' @return List of ambiguous country mappings
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples aa <- test_ambiguous_country()
 #' @keywords utilities
 test_ambiguous_country <- function (f = system.file("extdata/reg2country.csv", package = "fennica")) {

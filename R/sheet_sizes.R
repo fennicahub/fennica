@@ -4,7 +4,7 @@
 #' @return Sheet size table
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples sheetsizes <- sheet_sizes()
 #' @keywords utilities
 sheet_sizes <- function (...) {

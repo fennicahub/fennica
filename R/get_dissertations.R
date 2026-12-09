@@ -6,7 +6,7 @@
 #' @return Data frame of core fields
 #' @export
 #' @author Hege Roivainen \email{hege.roivainen@@gmail.com}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @keywords utilities
 get_dissertations <- function(processed_frame, catalog_name="ANY", before=NULL) {
   

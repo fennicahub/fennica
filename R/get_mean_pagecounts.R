@@ -5,7 +5,7 @@
 #' @return Average page count information.
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{m <- get_mean_pagecounts(df)}
 #' @keywords utilities
 get_mean_pagecounts <- function(df, exclude.plates = TRUE) {

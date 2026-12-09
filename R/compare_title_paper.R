@@ -11,7 +11,7 @@
 #' }
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{compare_title_paper(df, "author")}
 #' @keywords utilities
 compare_title_paper <- function (x, field, selected = NULL, plot.mode = "text") {

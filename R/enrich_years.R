@@ -5,7 +5,7 @@
 #' @return Augmented data.frame
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{df2 <- enrich_years(df)}
 #' @keywords utilities
 enrich_years <- function(df.preprocessed, df.orig) {

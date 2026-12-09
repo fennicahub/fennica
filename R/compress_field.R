@@ -9,7 +9,7 @@
 #' @details With the min.freq argument, groups that have less items
 #'          that this will be merged.
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @aliases collapse
 #' @examples
 #'   p <- compress_field(c("A", "A", "A", "B","B","C", "D"),

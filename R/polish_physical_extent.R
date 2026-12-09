@@ -16,7 +16,7 @@
 #' implement is provided in:
 #' \url{https://www.libraries.psu.edu/psul/cataloging/training/bpcr/300.html}
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples
 #' tab <- polish_physical_extent("4p.", verbose = TRUE)
 #' @keywords utilities

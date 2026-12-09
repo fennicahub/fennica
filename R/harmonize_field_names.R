@@ -4,7 +4,7 @@
 #' @return Vector of field names
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("comhis")
+#' @references See citation("fennica")
 #' @examples x2 <- harmonize_field_names("041a")
 #' @details For MARC field descriptions, see \url{https://www.loc.gov/marc/bibliographic/}.
 #' @keywords utilities

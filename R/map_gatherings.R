@@ -5,7 +5,7 @@
 #' @param to Output terms to map (see \code{names(gatherings_table())} for options)
 #' @return Mapped gatherings.
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @export
 #' @examples map_gatherings(c("8vo", "16mo"), from = "short", to = "long") 
 #' @keywords utilities

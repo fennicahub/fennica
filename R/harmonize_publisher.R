@@ -8,7 +8,7 @@
 #' @importFrom stringdist amatch
 #' @importFrom stringr str_replace
 #' @author Hege Roivainen \email{hege.roivainen@@gmail.com}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples # harmonize_publisher(x, publication_year, languages=c("finnish", "swedish", "latin"))
 #' @keywords utilities
 harmonize_publisher <- function(x, publication_year, languages=c("english")) {

@@ -9,7 +9,7 @@
 #' @details Sheet size is calculated according to the table given as output
 #'          from call sheet_area()
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples sheet_area("2to")
 #' @keywords utilities
 sheet_area <- function (x = NULL, sheet.dimension.table = NULL, verbose = FALSE) {

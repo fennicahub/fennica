@@ -4,7 +4,7 @@
 #' @return Document gatherings table
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples gatherings_table()
 #' @keywords utilities
 gatherings_table <- function (...) {

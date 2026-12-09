@@ -7,7 +7,7 @@
 #' @return data.frame with raw data fields
 #' @export
 #' @author Leo Lahti, Ville Vaara
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{df.orig <- load_initial_datafile(datafile, reload.data = TRUE)}
 #' @keywords utilities
 load_initial_datafile <- function(datafile, reload.data = FALSE, output.file = "parsed.Rds", sep = "|") { 

@@ -8,7 +8,7 @@
 #' @param languages Languages to be used in polishing
 #' @return Preprocessed data.frame and field conversion list.
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{a <- polish_all(df.orig)}
 #' @export
 #' @keywords utilities

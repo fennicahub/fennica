@@ -7,7 +7,7 @@
 #' @return File name
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{f <- update_preprocessed_data_file(file)}
 #' @keywords utilities
 update_preprocessed_data_file <- function (file, df.preprocessed, mode = "update") {

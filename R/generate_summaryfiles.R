@@ -8,7 +8,7 @@
 #' @param summaries A character vector specifying the summaries to be produced.
 #' @return A vector of output file paths
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @export
 #' @importFrom knitr knit
 #' @examples # generate_summaryfiles()

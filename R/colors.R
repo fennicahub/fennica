@@ -4,7 +4,7 @@
 #' @param v Optional. Vector of elements to color.
 #' @return Named character vector of default colors
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @export
 #' @examples \dontrun{col <- default_colors("language")}
 #' @keywords utilities

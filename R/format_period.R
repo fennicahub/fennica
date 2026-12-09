@@ -3,7 +3,7 @@
 #' @param x A vector (numeric/character/factor)
 #' @return Converted entries.
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @export
 #' @examples format_period("[1700, 1800)")
 #' @details Converts format [1700, 1800) into 1700-1799. Used in polishing tables and figures.

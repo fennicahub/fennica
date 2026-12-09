@@ -5,7 +5,7 @@
 #' @param to Field to map to.
 #' @return Mapped terms
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @export
 #' @examples map_fieldnames("gatherings") 
 #' @keywords utilities

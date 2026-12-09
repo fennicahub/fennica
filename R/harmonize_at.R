@@ -7,7 +7,7 @@
 #'
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' 
 #' @examples \dontrun{x2 <- harmonize_at(x)}
 #' @keywords utilities

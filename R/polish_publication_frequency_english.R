@@ -73,7 +73,7 @@ polish_publication_frequency_english <- function(x) {
   unit <- rep(NA, length = length(x))
 
   # English
-  f <- system.file("extdata/numbers_english.csv", package = "comhis")
+  f <- system.file("extdata/numbers_english.csv", package = "fennica")
   char2num <- read_mapping(f, sep = ",", mode = "table", from = "character", to = "numeric")
   x <- map(x, synonymes = char2num, from = "character", to = "numeric", mode = "match")
 

@@ -4,7 +4,7 @@
 #' @return Augmented data.frame
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{df2 <- enrich_dimensions(df)}
 #' @keywords utilities
 enrich_dimensions <- function(df) {

@@ -10,7 +10,7 @@
 #'          spaces are also removed from the strings.
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{x2 <- remove_terms_all(x, terms)}
 #' @keywords utilities
 remove_terms_all <- function (x, terms, include.lowercase = FALSE, polish = TRUE, recursive = FALSE) {

@@ -4,7 +4,7 @@
 #' @param sheet.dimensions Mapping between document dimensions.
 #' @return Vector (single input) or matrix (multiple inputs)
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @export
 #' @examples d <- gatherings_size("Octavo")
 #' @keywords utilities

@@ -5,7 +5,7 @@
 #' @return data.frame with the fields 'start' and 'end'
 #' @export
 #' @author Leo Lahti and Hege Roivainen email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{df <- polish_years(c("1746", "1745-1750"))}
 #' @keywords utilities
 approximate_years <- function(x, polished_year = NULL) {

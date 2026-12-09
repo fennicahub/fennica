@@ -9,7 +9,7 @@
 #'          writes back to file (optional)
 #'
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' 
 #' @importFrom dplyr arrange
 #' @importFrom dplyr bind_rows

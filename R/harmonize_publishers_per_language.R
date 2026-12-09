@@ -5,7 +5,7 @@
 #' @return Harmonized terms
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{x <- harmonize_publishers_per_language(q, languages)}
 #' @keywords utilities
 harmonize_publishers_per_language <- function (q, languages) {

@@ -4,7 +4,7 @@
 #' @return Document dimension table
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples dimension_table()
 #' @keywords utilities
 dimension_table <- function (...) {

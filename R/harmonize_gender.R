@@ -4,7 +4,7 @@
 #' @return Harmonized vector
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples x2 <- harmonize_gender(c("male", "female", "either"))
 #' @keywords utilities
 harmonize_gender <- function (x) {

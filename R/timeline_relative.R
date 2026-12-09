@@ -7,7 +7,7 @@
 #' @return data.frame
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{timeline_relative(df, "gatherings")}
 #' @keywords utilities
 timeline_relative <- function (x, y, myfield, time.window = 10) {

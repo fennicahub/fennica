@@ -5,7 +5,7 @@
 #' @return Country vector
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("comhis")
+#' @references See citation("fennica")
 #' @examples x2 <- get_country("Berlin")
 #' @keywords utilities
 get_country <- function (x, map = NULL) {

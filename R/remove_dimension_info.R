@@ -3,7 +3,7 @@
 #' @param x A character vector that may contain dimension information
 #' @return The character vector with dimension information removed
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{remove_dimension_info("4to 40cm")}
 #' @keywords internal
 remove_dimension_info <- function (x, harmonize = TRUE) {

@@ -5,7 +5,7 @@
 #' @param estimate Which estimate to use for pagecount ("median.pages" / "mean.pages")
 #' @return Page count estimates
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @export
 #' @examples \dontrun{p <- estimate_pages_singlevol(df)}
 #' @keywords utilities

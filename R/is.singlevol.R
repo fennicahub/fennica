@@ -5,7 +5,7 @@
 #' @param df data.frame of documents x variables
 #' @return Logical vector indicating the single-volume docs
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @export
 #' @examples \dontrun{issue <- is.singlevol(df)}
 #' @keywords utilities

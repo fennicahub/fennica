@@ -7,7 +7,7 @@
 #' @param languages Languages to be used in polishing
 #' @return Output of the polished field
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @details A wrapper bringing together the separate field processing methods into a single function.
 #' @examples \dontrun{a <- polish_field(df, "title")}
 #' @export

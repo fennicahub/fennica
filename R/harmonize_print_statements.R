@@ -5,7 +5,7 @@
 #' @return Harmonized vector
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples # x2 <- harmonize_print_statements("prentyd in London")
 #' @keywords utilities
 harmonize_print_statements <- function (x, lowercase = FALSE) {

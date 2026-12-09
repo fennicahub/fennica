@@ -6,7 +6,7 @@
 #' @return Filtered data frame
 #' @export
 #' @author Hege Roivainen \email{hege.roivainen@@gmail.com}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @keywords utilities
 filter_dissertations <- function(df.combined, catalog_name="ANY", town="ANY") {
   

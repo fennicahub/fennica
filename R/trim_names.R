@@ -6,7 +6,7 @@
 #' @return Polished vector
 #' @export 
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica") 
+#' @references See citation("fennica") 
 #' @examples s2 <- trim_names("james", "and")
 #' @keywords utilities
 trim_names <- function (s, stopwords, remove.letters = FALSE) {

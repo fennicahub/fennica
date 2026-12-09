@@ -5,7 +5,7 @@
 #' @param output.folder Output folder path
 #' @return NULL
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @export
 #' @examples # generate_summary_tables_geo(df)
 #' @keywords utilities

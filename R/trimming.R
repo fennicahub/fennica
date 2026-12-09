@@ -4,7 +4,7 @@
 #' @param n iterations
 #' @return Polished vector
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{x2 <- trimming(x, n = 1)}
 #' @keywords utilities
 trimming <- function (x, n = 1){ 

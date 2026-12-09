@@ -8,7 +8,7 @@
 #' }
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples # field_availability(df)
 #' @keywords utilities
 field_availability <- function (df) {

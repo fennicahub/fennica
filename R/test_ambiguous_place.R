@@ -4,7 +4,7 @@
 #' @return List of ambiguous place mappings
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples aa <- test_ambiguous_place()
 #' @keywords utilities
 test_ambiguous_place <- function (f = system.file("extdata/PublicationPlaceSynonymes.csv", package = "fennica")) {

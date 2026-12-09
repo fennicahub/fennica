@@ -10,7 +10,7 @@
 #' }
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{paper_timeline(df, "gatherings")}
 #' @keywords utilities
 paper_timeline <- function (x, field, nmin = 0) {

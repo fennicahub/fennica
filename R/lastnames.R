@@ -4,7 +4,7 @@
 #' @return Vector of last names
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{x <- lastnames()}
 #' @keywords utilities
 lastnames <- function (...) {

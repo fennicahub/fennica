@@ -4,7 +4,7 @@
 #' @return Author synonyme data frame with fields 'name' and 'synonyme' 
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @details Each row of the input file corresponds to a unique author with potentially multiple name variants, separated by semicolon. The first column gives the accepted version of the name, the other columns list synonymes that will be mapped to the accepted version.
 #' @examples aa <- ambiguous_authors_table()
 #' @keywords utilities

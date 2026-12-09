@@ -14,7 +14,7 @@
 #' }
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples \dontrun{plot_timeline(df, "publication_year")}
 #' @keywords utilities
 plot_timeline <- function (data, x, y = "n", group = NULL, nmin = 0, mode = "absolute", time.window = 10) {

@@ -3,7 +3,7 @@
 #' @param s input char
 #' @return vector
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @keywords internal
 #' @export
 polish_physext_help <- function(s, page.harmonize) {

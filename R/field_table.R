@@ -4,7 +4,7 @@
 #' @return Field codes table
 #' @export
 #' @author Leo Lahti \email{leo.lahti@@iki.fi}
-#' @references See citation("bibliographica")
+#' @references See citation("fennica")
 #' @examples field_table()
 #' @keywords utilities
 field_table <- function (...) {
