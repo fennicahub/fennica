@@ -19,7 +19,11 @@ test_that("First name picking ok", {
 
 
 test_that("Generic testing", {
-  expect_equal(polish_author(" Candid Lover Of Truth.]"), "Candid Lover Of Truth")
+  expect_equal(polish_author("Runeberg, Johan Ludvig.")$full_name, "Runeberg, Johan Ludvig")
+  expect_equal(polish_author("Lönnrot, Elias,")$full_name, "Lönnrot, Elias")
+  expect_equal(polish_author("[Kivi, Aleksis.]")$full_name, "Kivi, Aleksis")
+  expect_equal(polish_author("[Kivi, Aleksis.]")$last, "Kivi")
+  expect_equal(polish_author("Topelius, Zacharias")$first, "Zacharias")
 })
 
 test_that("Capitalization ok", {

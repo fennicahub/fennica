@@ -31,7 +31,7 @@ polish_author <- function(s, verbose = FALSE) {
   s <- stringr::str_trim(s)
   s <- gsub(",+$", "", s)
   s <- gsub("[0-9]", "", s)
-  s <- gsub("[\\[\\]\\(\\)\\?]", "", s)
+  s <- gsub("[\\[\\]()?]", "", s, perl = TRUE)
   s <- gsub("-+", "-", s)
   s <- stringr::str_trim(s)
   s[s == ""] <- NA
