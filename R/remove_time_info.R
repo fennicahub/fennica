@@ -12,7 +12,7 @@
 remove_time_info <- function (x, verbose = FALSE, months = NULL) {
 
   if (is.null(months)) {
-    f <- "months.csv"
+    f <- system.file("extdata/months.csv", package = "fennica")
     months <- as.character(read.csv(f, header = TRUE)[,1])
     months <- unique(c(months, tolower(months)))
 

@@ -32,7 +32,7 @@ polish_author_years <- function(x,
     message(paste("Polishing years:", length(xuniq), "unique cases"))
   }
   
-  f <- "months.csv"
+  f <- system.file("extdata/months.csv", package = "fennica")
   months <- as.character(read.csv(f, header = TRUE)[, 1])
   months <- unique(c(months, tolower(months)))
   months <- months[rev(order(nchar(months)))]

@@ -132,8 +132,8 @@ polish_dimension <- function(x, synonyms) {
       
       if (length(left) == 1 && length(right) == 1 &&
           !is.na(left) && !is.na(right)) {
-        width  <- left
-        height <- right
+        height <- left
+        width  <- right
       }
     }
     

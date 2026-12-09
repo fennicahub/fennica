@@ -29,7 +29,7 @@ polish_dimensions <- function (x, fill = TRUE, dimtab = NULL, verbose = FALSE, s
 
 
   if (is.null(synonyms)) {
-    f <- "harmonize_dimensions.csv"
+    f <- system.file("extdata/harmonize_dimensions.csv", package = "fennica")
     synonyms <- read_mapping(f, sep = "\t", mode = "table",encoding = "UTF-8")
   }
 

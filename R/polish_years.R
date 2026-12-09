@@ -142,7 +142,7 @@ polish_years <- function(x,
     x[inds] <- sapply(x[inds], function(x) gsub("l", "1", x))
   }
   
-  f <- "months.csv"
+  f <- system.file("extdata/months.csv", package = "fennica")
   months <- as.character(read.csv(f, header = TRUE)[, 1])
   months <- unique(c(months, tolower(months)))
   months <- months[rev(order(nchar(months)))]

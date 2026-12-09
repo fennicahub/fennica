@@ -1,0 +1,8 @@
+context("Gender")
+
+test_that("Gender assignments", {
+  #gendermap <- read_mapping(system.file("inst/extdata/gendermap.csv", package = "fennica"), sep = "\t", from = "name", to = "gender")
+  #expect_equal(get_gender("aapo", gendermap), "male")
+  #expect_equal(get_gender("zurildia", gendermap), "female")
+})
+
