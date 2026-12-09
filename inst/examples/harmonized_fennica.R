@@ -154,11 +154,9 @@ arrow::write_feather(
 df.harmonized <- read_feather(paste0(output.folder, "harmonized_fennica.feather"))
 df.harmonized19 <- read_feather(paste0(output.folder, "harmonized_fennica19.feather"))
 
-# ###############################################################################
-# 
-# url <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/harmonized_fennica.feather"
-# 
-# library(arrow)
-# 
-# df <- read_feather(url)
+# # ###############################################################################
+# url   <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/harmonized_fennica.feather"
+# url19 <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/harmonized_fennica19.feather"
+# df   <- read_feather(url)
+# df19   <- read_feather(url)
 

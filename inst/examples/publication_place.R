@@ -18,9 +18,10 @@ tab <- polish_place(df.orig_p[[field]], remove.unknown = FALSE)
 # Attach country
 tab_country <- get_country(tab)
 
+#f <- system.file("extdata/all_mapped_places_2026-12-08.csv", package = "fennica")
+#geo_data <-  read.csv(f,fileEncoding = "UTF-8")
 # Read geo data table in
-f <- system.file("extdata/all_mapped_places_2020-06-15.csv", package = "fennica")
-geo_data <-  read.csv(f,fileEncoding = "UTF-8")
+geo_data <- read.csv("all_mapped_places_2026-12-08.csv", fileEncoding = "UTF-8")
 
 # Collect the results into a data.frame
 df.tmp <- data.frame(id=df.orig[field_2], publication_place = tab,country=tab_country) %>% left_join(.,geo_data)

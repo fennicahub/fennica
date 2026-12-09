@@ -13,3 +13,8 @@ Dockerfile
 .dockerignore
 ^\.dockerignore$
 ^old_duplicates$
+^inst/examples$
+^bayes_summer_school$
+^old_duplicates$
+\.xlsx$
+^make_environment\.txt$
