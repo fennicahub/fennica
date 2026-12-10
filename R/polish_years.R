@@ -56,10 +56,10 @@ polish_years <- function(x,
   x <- gsub("\\[(-?[0-9]+),[^\\]]+\\]", "\\1", x)
   
   # handle EDTF intervals
-  x <- gsub("(-?[0-9]+)/(-?[0-9]+)", "\\1", x)
+  x <- gsub("^(-?[0-9]+)/(-?[0-9]+)$", "\\1", x)
   
   # extract year from long numeric dates
-  x <- gsub("^([0-9]{4})[0-9]+", "\\1", x)
+  x <- gsub("^([0-9]{4})[0-9]{4}\\b", "\\1", x, perl = TRUE)
   
   # clean spaces
   x <- stringr::str_squish(x)
@@ -289,11 +289,11 @@ polish_years <- function(x,
   
   clean1 <- function(x) {
     x <- strsplit(x, "\\]-")[[1]]
-    start <- polish_year(x[[1]])
+    start <- polish_year(x[[1]])[[1]]
     
     end <- ""
     if (length(x) > 1) {
-      end <- polish_year(x[[2]])
+      end <- polish_year(x[[2]])[[1]]
     }
     
     paste(start, end, sep = "-")

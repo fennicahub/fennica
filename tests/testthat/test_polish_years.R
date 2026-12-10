@@ -20,7 +20,7 @@ test_that("Year polishing is correct", {
   expect_true(is.na(polish_years("19-19", min.year = 1000)$from))
   expect_true(is.na(polish_years("19-19", min.year = 1000)$till))
 
-  expect_true(is.na(polish_years("19920831-19920831")$from))
+  expect_equal(polish_years("19920831-19920831")$from, 1992)
   expect_true(is.na(polish_years("19920831-19920831")$till))
 
   expect_true(is.na(polish_years("19765-19765")$from))
