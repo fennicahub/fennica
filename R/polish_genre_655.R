@@ -7,7 +7,7 @@ polish_genre_655 <- function(x) {
   
   x0 <- as.character(x)
   
-  url <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/unique_slm_labels_fi.csv"
+  url <- system.file("extdata/unique_slm_labels_fi.csv", package = "fennica")
             
   slm_table <- read.csv(
     file = url,

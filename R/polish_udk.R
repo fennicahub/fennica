@@ -4,7 +4,7 @@
 #' Load UDK synonym table (cached per session)
 #' @keywords internal
 load_udk_table <- function(
-    url = "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/udk.csv",
+    url = system.file("extdata/udk.csv", package = "fennica"),
     refresh = FALSE) {
   if (refresh || is.null(.udk_cache$table)) {
     udk <- utils::read.csv(

@@ -1,3 +1,4 @@
+#source("init.R")
 field <- "publication_place"
 field_2 <- "id"
 
@@ -15,17 +16,23 @@ df.orig$publication_place[df.orig$publication_place == ""] <-NA
 # Harmonize the raw data
 tab <- polish_place(df.orig_p[[field]], remove.unknown = FALSE)
 
-# Attach country
-tab_country <- get_country(tab)
+# Read geo data table (country + coordinates)
+f <- system.file("extdata/all_mapped_places_2026-12-08.csv", package = "fennica")
+geo_data <- read.csv(f, fileEncoding = "UTF-8")
 
-#f <- system.file("extdata/all_mapped_places_2026-12-08.csv", package = "fennica")
-#geo_data <-  read.csv(f,fileEncoding = "UTF-8")
-# Read geo data table in
-geo_data <- read.csv("all_mapped_places_2026-12-08.csv", fileEncoding = "UTF-8")
+# Join on place only; country comes from the coordinates table
+df.tmp <- data.frame(id = df.orig[[field_2]], publication_place = tab) %>%
+  dplyr::left_join(geo_data, by = "publication_place")
 
-# Collect the results into a data.frame
-df.tmp <- data.frame(id=df.orig[field_2], publication_place = tab,country=tab_country) %>% left_join(.,geo_data)
-colnames(df.tmp) <- c("id","publication_place","publication_country","longitude","latitude","chosen_id")
+# Fallback for places missing from the coordinates table: old reg2country table,
+# harmonized to the same country names
+fallback <- get_country(df.tmp$publication_place)
+fallback[fallback %in% c("England", "Scotland", "Wales", "Northern Ireland")] <- "United Kingdom"
+fallback[fallback == "Czech Republic"] <- "Czechia"
+df.tmp$country <- ifelse(is.na(df.tmp$country), fallback, df.tmp$country)
+
+colnames(df.tmp) <- c("id", "publication_place", "publication_country", "longitude", "latitude", "chosen_id")
+
 df.tmp$id2 <- df.orig$other_system_id
 df.tmp$publication_place[df.tmp$publication_place == ""] <-NA
 df.tmp$publication_country[df.tmp$publication_country == ""] <-NA
