@@ -39,7 +39,7 @@ Timeline data for selected variable (possibly across various groups).
 \dontrun{timeline(df, "gatherings")}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

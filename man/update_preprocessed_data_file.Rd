@@ -24,7 +24,7 @@ Update Preprocessed Data File.
 \dontrun{f <- update_preprocessed_data_file(file)}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

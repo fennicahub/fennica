@@ -21,7 +21,7 @@ Map geographic places to country names.
 x2 <- get_country("Berlin")
 }
 \references{
-See citation("comhis")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

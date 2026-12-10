@@ -1,7 +1,11 @@
-# Cache for the UDK lookup table so it is downloaded only once per R session
+# Cache for the UDK lookup table so it is read only once per R session
 .udk_cache <- new.env(parent = emptyenv())
 
 #' Load UDK synonym table (cached per session)
+#' @param url Path to the UDK table (semicolon-separated: code;label).
+#'   Defaults to the table shipped with the package.
+#' @param refresh Logical. Re-read the table even if it is cached.
+#' @return data.frame with columns synonyme and name.
 #' @keywords internal
 load_udk_table <- function(
     url = system.file("extdata/udk.csv", package = "fennica"),
@@ -20,22 +24,28 @@ load_udk_table <- function(
   .udk_cache$table
 }
 
-#' Polish Udk
+#' Polish UDK
 #'
-#' Moved from funcs.R. Documentation to be added.
+#' Harmonize UDC (field 080) codes into labels using a longest-prefix lookup.
+#' Several codes in one record are separated by '|' or ';'. Auxiliaries in
+#' parentheses, such as place (480) or form (091), are removed before the
+#' lookup so that they do not change the main class.
 #' @param x Character vector of UDK fields.
 #' @param chunk_size Ignored; kept for backward compatibility.
 #' @param udk Optional data.frame with columns synonyme, name. If NULL, the
-#'   table is downloaded once and cached for the session.
+#'   table shipped with the package is used (read once per session).
+#' @return List with elements full (one row per record), undetermined and
+#'   accepted (one row per code).
 #' @keywords internal
 #' @export
-polish_udk_new <- function(x, chunk_size = 10000, udk = NULL) {
+polish_udk <- function(x, chunk_size = 10000, udk = NULL) {
   x0 <- as.character(x)
   n  <- length(x0)
   
-  # Replace separators / remove parentheses (vectorised)
+  # Replace separators; remove auxiliaries in parentheses together with
+  # their content: "3(480)" -> "3", not "3480"
   x <- gsub("|", ";", x0, fixed = TRUE)
-  x <- gsub("[()]", "", x)
+  x <- gsub("\\([^)]*\\)", "", x)
   
   if (is.null(udk)) udk <- load_udk_table()
   syn <- as.character(udk[[1]])

@@ -21,7 +21,7 @@ Default colors for different variables.
 \dontrun{col <- default_colors("language")}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

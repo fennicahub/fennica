@@ -23,7 +23,7 @@ Convert the field names in the data in print-friendly form.
 map_fieldnames("gatherings") 
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

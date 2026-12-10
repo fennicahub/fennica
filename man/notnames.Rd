@@ -19,7 +19,7 @@ List of strings that are not names (manually checked)
 \dontrun{x <- notnames()}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

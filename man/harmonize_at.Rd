@@ -19,7 +19,7 @@ Handle at statements
 \dontrun{x2 <- harmonize_at(x)}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

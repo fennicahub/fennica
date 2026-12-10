@@ -5,10 +5,18 @@
 \title{Load UDK synonym table (cached per session)}
 \usage{
 load_udk_table(
- 
-    url = "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/udk.csv",
+  url = system.file("extdata/udk.csv", package = "fennica"),
   refresh = FALSE
 )
+}
+\arguments{
+\item{url}{Path to the UDK table (semicolon-separated: code;label).
+Defaults to the table shipped with the package.}
+
+\item{refresh}{Logical. Re-read the table even if it is cached.}
+}
+\value{
+data.frame with columns synonyme and name.
 }
 \description{
 Load UDK synonym table (cached per session)

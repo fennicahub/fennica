@@ -30,7 +30,7 @@ Load datafile in csv.gz format, or use previously saved Rds.
 \dontrun{df.orig <- load_initial_datafile(datafile, reload.data = TRUE)}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti, Ville Vaara

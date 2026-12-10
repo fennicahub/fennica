@@ -21,7 +21,7 @@ Harmonize print statements.
 # x2 <- harmonize_print_statements("prentyd in London")
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

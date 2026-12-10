@@ -23,7 +23,7 @@ Therefore no page count is considered in assessing the issue status.
 \dontrun{issue <- is.singlevol(df)}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

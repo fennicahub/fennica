@@ -28,7 +28,7 @@ Sheet size is calculated according to the table given as output
 sheet_area("2to")
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

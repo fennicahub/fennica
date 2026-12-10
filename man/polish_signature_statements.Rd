@@ -16,7 +16,7 @@ vector
 Internal
 }
 \references{
-See citation("bibliographica") and explanations of signature statements in \url{https://collation.folger.edu/2016/05/signature-statements/} and \url{https://manual.stcv.be/p/Inputting_Collation_Data_in_Brocade}.
+See citation("fennica") and explanations of signature statements in \url{https://collation.folger.edu/2016/05/signature-statements/} and \url{https://manual.stcv.be/p/Inputting_Collation_Data_in_Brocade}.
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

@@ -21,7 +21,7 @@ Trim strings.
 \dontrun{x2 <- trimming(x, n = 1)}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

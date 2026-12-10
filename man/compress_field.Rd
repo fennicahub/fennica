@@ -33,7 +33,7 @@ With the min.freq argument, groups that have less items
          topn = c("A", "B"), rest = "Other")
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

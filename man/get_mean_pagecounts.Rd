@@ -21,7 +21,7 @@ Calculate mean page counts for different document types.
 \dontrun{m <- get_mean_pagecounts(df)}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

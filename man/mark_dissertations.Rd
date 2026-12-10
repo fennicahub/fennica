@@ -27,7 +27,7 @@ Establish two binary variables: dissertation and synodal dissertation
 \dontrun{df <- mark_dissertations(c("Diss.","Diss. synod"))}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 
 See citation("fennica")
 }

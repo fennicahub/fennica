@@ -23,7 +23,7 @@ Trim names.
 s2 <- trim_names("james", "and")
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

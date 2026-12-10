@@ -25,7 +25,7 @@ Relative timeline for selected variable between two data sets.
 \dontrun{timeline_relative(df, "gatherings")}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

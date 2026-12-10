@@ -21,7 +21,7 @@ Harmonize publishers per language.
 \dontrun{x <- harmonize_publishers_per_language(q, languages)}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

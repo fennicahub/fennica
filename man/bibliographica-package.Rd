@@ -22,7 +22,7 @@ LazyLoad: \tab yes\cr
 library(bibliographica)
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 \url{https://github.com/ropengov/bibliographica}
 }
 \author{

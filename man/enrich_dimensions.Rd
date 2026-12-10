@@ -19,7 +19,7 @@ Augment dimensions.
 \dontrun{df2 <- enrich_dimensions(df)}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

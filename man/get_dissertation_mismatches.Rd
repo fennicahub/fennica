@@ -16,7 +16,7 @@ Data frame of core fields
 Lists titles which are tagged as dissertations in another catalog, but not in the other one
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Hege Roivainen \email{hege.roivainen@gmail.com}

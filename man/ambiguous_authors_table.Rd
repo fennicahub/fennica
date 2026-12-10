@@ -22,7 +22,7 @@ Each row of the input file corresponds to a unique author with potentially multi
 aa <- ambiguous_authors_table()
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

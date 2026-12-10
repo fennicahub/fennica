@@ -20,7 +20,7 @@ Filtered data frame
 Gets publications printed in a single town from a single catalog or all of them
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Hege Roivainen \email{hege.roivainen@gmail.com}

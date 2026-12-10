@@ -5,7 +5,7 @@
 \title{Identify Ambiguous Country Mappings}
 \usage{
 test_ambiguous_country(
-  f = system.file("extdata/reg2country.csv", package = "bibliographica")
+  f = system.file("extdata/reg2country.csv", package = "fennica")
 )
 }
 \arguments{
@@ -21,7 +21,7 @@ Identify ambiguous country mappings in the region-counry mapping table.
 aa <- test_ambiguous_country()
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

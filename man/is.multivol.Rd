@@ -22,7 +22,7 @@ Used to estimate pagecounts for documents with missing page count information. T
 \dontrun{issue <- is.multivol(df)}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

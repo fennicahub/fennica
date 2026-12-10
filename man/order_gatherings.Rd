@@ -19,7 +19,7 @@ Sort gatherings levels
 order_gatherings(factor(c("2fo", "1to", "8vo")))
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

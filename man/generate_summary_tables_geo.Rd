@@ -24,7 +24,7 @@ Generate summary tables from the preprocessed data frame.
 # generate_summary_tables_geo(df)
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

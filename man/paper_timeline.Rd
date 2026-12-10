@@ -27,7 +27,7 @@ Compare paper consumption among selected groups
 \dontrun{paper_timeline(df, "gatherings")}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

@@ -4,9 +4,18 @@
 \alias{polish_genre_655}
 \title{Polish Genre 655}
 \usage{
-polish_genre_655(x)
+polish_genre_655(x, slm_labels = NULL)
+}
+\arguments{
+\item{x}{Character vector of 655 values; several terms separated by '|'.}
+
+\item{slm_labels}{Optional character vector of accepted labels. If NULL,
+the label list shipped with the package is used.}
+}
+\value{
+data.frame with columns original, harmonized, finnish.
 }
 \description{
-Moved from funcs.R. Documentation to be added.
+Harmonize genre/form terms (655a) against the SLM label list.
 }
 \keyword{internal}

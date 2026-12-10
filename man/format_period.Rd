@@ -22,7 +22,7 @@ Converts format [1700, 1800) into 1700-1799. Used in polishing tables and figure
 format_period("[1700, 1800)")
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

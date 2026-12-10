@@ -19,7 +19,7 @@ Harmonize commonly used gender terms
 x2 <- harmonize_gender(c("male", "female", "either"))
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

@@ -5,7 +5,7 @@
 \title{Identify Ambiguous Place Mappings}
 \usage{
 test_ambiguous_place(
-  f = system.file("extdata/PublicationPlaceSynonymes.csv", package = "bibliographica")
+  f = system.file("extdata/PublicationPlaceSynonymes.csv", package = "fennica")
 )
 }
 \arguments{
@@ -21,7 +21,7 @@ Identify ambiguous place mappings in the region-counry mapping table.
 aa <- test_ambiguous_place()
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

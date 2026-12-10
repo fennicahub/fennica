@@ -19,7 +19,7 @@ Clean up page numbers for a single document.
 \dontrun{polish_page("4p.")}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

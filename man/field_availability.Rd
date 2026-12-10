@@ -23,7 +23,7 @@ Estimate fraction of missing entries (NAs) and visualize data availability for t
 # field_availability(df)
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

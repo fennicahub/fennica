@@ -23,7 +23,7 @@ Estimate pages for single volume documents.
 \dontrun{p <- estimate_pages_singlevol(df)}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

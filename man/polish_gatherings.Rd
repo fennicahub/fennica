@@ -19,7 +19,7 @@ Polish gatherings
 polish_gatherings(factor(c("2fo", "1tolded", "8vo")))
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

@@ -19,7 +19,7 @@ Return dimension synonyme table
 dimension_synonymes()
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

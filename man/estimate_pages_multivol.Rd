@@ -23,7 +23,7 @@ Estimate pages for multi-volume documents.
 \dontrun{p <- estimate_pages_multivol(df)}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

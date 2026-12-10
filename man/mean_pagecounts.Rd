@@ -23,7 +23,7 @@ Estimate mean and median page counts.
 \dontrun{m <- mean_pagecounts(df)}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

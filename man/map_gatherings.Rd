@@ -23,7 +23,7 @@ Convert gatherings names between different formats.
 map_gatherings(c("8vo", "16mo"), from = "short", to = "long") 
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

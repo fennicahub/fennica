@@ -25,7 +25,7 @@ Load parsed CSV fields.
 \dontrun{df <- read_parsed_fields(f)}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti

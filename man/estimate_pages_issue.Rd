@@ -23,7 +23,7 @@ Estimate pages for issues.
 \dontrun{p <- estimate_pages_issue(df)}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

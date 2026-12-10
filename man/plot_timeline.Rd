@@ -43,7 +43,7 @@ Plot timeline for selected variable (possibly across various groups).
 \dontrun{plot_timeline(df, "publication_year")}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

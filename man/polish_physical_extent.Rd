@@ -34,7 +34,7 @@ implement is provided in:
 tab <- polish_physical_extent("4p.", verbose = TRUE)
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

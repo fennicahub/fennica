@@ -21,7 +21,7 @@ Approximate year for entries that are approximations.
 \dontrun{df <- polish_years(c("1746", "1745-1750"))}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti and Hege Roivainen email{leo.lahti@iki.fi}

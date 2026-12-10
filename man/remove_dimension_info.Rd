@@ -19,7 +19,7 @@ Remove dimension information from a single document.
 \dontrun{remove_dimension_info("4to 40cm")}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

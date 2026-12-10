@@ -27,7 +27,7 @@ Adds, lowercase version of each name; removes duplicates;
 # tmp <- cleanup_synonyme_table(f, sep = ";", write = FALSE)
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

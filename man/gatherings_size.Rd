@@ -21,7 +21,7 @@ Return size of a given document format (gatherings) in cm.
 d <- gatherings_size("Octavo")
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}

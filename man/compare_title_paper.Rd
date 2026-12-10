@@ -29,7 +29,7 @@ Compare title count and paper consumption for selected field.
 \dontrun{compare_title_paper(df, "author")}
 }
 \references{
-See citation("bibliographica")
+See citation("fennica")
 }
 \author{
 Leo Lahti \email{leo.lahti@iki.fi}
