@@ -172,8 +172,8 @@ library(tidyr)
 library(ggplot2)
 
 # Local copy of
-# https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/harmonized_fennica.feather
-d <- arrow::read_feather("output.tables/harmonized_fennica.feather")
+url <- "https://a3s.fi/swift/v1/AUTH_3c0ccb602fa24298a6fe3ae224ca022f/fennica-container/output.tables/harmonized_fennica.feather"
+d <- arrow::read_feather(url)
 N <- nrow(d)
 
 # A value counts as present if it is not NA and is not only "NA",

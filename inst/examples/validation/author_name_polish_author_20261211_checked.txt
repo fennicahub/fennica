@@ -1,0 +1,106 @@
+# author_name / polish_author()  seed 1705541141
+# Type yes / no in the 'ok' column, optional note in 'comment', then save (Ctrl+S).
+# Alignment does not matter - only the ' | ' separators do.
+#
+ok  | id      | raw_input                        | full_name                       | first               | last                   | comment
+----|---------|----------------------------------|---------------------------------|---------------------|------------------------|--------
+    | 3179400 | Luukkonen Yli-Rahnasto, Marja,   | Luukkonen Yli-rahnasto, Marja   | Marja               | Luukkonen Yli-rahnasto |yes
+    | 3258568 | Häkkilä, Seppo.                  | Häkkilä, Seppo                  | Seppo               | Häkkilä                |yes
+    | 3267371 | Pikkarainen, Pentti,             | Pikkarainen, Pentti             | Pentti              | Pikkarainen            |yes
+    | 3281305 | Fredrikson, Erkki,               | Fredrikson, Erkki               | Erkki               | Fredrikson             |yes
+    | 3289802 | Borg, Pekka,                     | Borg, Pekka                     | Pekka               | Borg                   |yes
+    | 3295115 | Schildt, Göran,                  | Schildt, Göran                  | Göran               | Schildt                |yes
+    | 3309456 | Lindgren, Barbro.                | Lindgren, Barbro                | Barbro              | Lindgren               |yes
+    | 3342169 | Lundberg, Ulla-Lena,             | Lundberg, Ulla-lena             | Ulla-lena           | Lundberg               |yes/no
+    | 3343127 | Simojoki, Aili,                  | Simojoki, Aili                  | Aili                | Simojoki               |yes
+    | 3383332 | Griffiths, Trevor.               | Griffiths, Trevor               | Trevor              | Griffiths              |yes
+    | 3394947 | Dostojevski, F. M.               | Dostojevski, F M                | F M                 | Dostojevski            |yes
+    | 3408341 | Patchett, Mary Elwyn.            | Patchett, Mary Elwyn            | Mary Elwyn          | Patchett               |yes
+    | 3435447 | Huovinen, Pirjo.                 | Huovinen, Pirjo                 | Pirjo               | Huovinen               |yes
+    | 3439527 | Valovirta, Ilmari,               | Valovirta, Ilmari               | Ilmari              | Valovirta              |yes
+    | 3453679 | Pesonen, Ali,                    | Pesonen, Ali                    | Ali                 | Pesonen                |yes
+    | 3459320 | Kudrjavtsev, V. N.               | Kudrjavtsev, V N                | V N                 | Kudrjavtsev            |yes
+    | 3472280 | Tertti, Minna.                   | Tertti, Minna                   | Minna               | Tertti                 |yes
+    | 3472634 | Bonsdorff, Erik,                 | Bonsdorff, Erik                 | Erik                | Bonsdorff              |yes
+    | 3495104 | Jukkola, Seppo,                  | Jukkola, Seppo                  | Seppo               | Jukkola                |yes
+    | 3524240 | Räisänen, Heikki,                | Räisänen, Heikki                | Heikki              | Räisänen               |yes
+    | 3530381 | Fogle, Bruce.                    | Fogle, Bruce                    | Bruce               | Fogle                  |yes
+    | 3552937 | Juva, Kerttu,                    | Juva, Kerttu                    | Kerttu              | Juva                   |yes
+    | 3554653 | Nallinmaa, Eero,                 | Nallinmaa, Eero                 | Eero                | Nallinmaa              |yes
+    | 3556270 | Barker, Ralph.                   | Barker, Ralph                   | Ralph               | Barker                 |yes
+    | 3648743 | Leiri, F.,                       | Leiri, F                        | F                   | Leiri                  |yes
+    | 3649340 | Hiisku, Liisa.                   | Hiisku, Liisa                   | Liisa               | Hiisku                 |yes
+    | 3661347 | Holopainen, Kristiina,           | Holopainen, Kristiina           | Kristiina           | Holopainen             |yes
+    | 3674935 | Hill, Niilo.                     | Hill, Niilo                     | Niilo               | Hill                   |yes
+    | 3692929 | Wickman, Jan,                    | Wickman, Jan                    | Jan                 | Wickman                |yes
+    | 3699706 | Listo, Jaakko.                   | Listo, Jaakko                   | Jaakko              | Listo                  |yes
+    | 3703128 | Pesola, Vilho A.,                | Pesola, Vilho A                 | Vilho A             | Pesola                 |yes
+    | 3737340 | Schultz, J.,                     | Schultz, J                      | J                   | Schultz                |yes
+    | 3745810 | Karpio, Vihtori,                 | Karpio, Vihtori                 | Vihtori             | Karpio                 |yes
+    | 3762231 | Hallamäki, T.                    | Hallamäki, T                    | T                   | Hallamäki              |yes
+    | 3793336 | Rutland, Eva.                    | Rutland, Eva                    | Eva                 | Rutland                |yes
+    | 3804144 | Palivanoff, Peter Sergejevitsch. | Palivanoff, Peter Sergejevitsch | Peter Sergejevitsch | Palivanoff             |yes
+    | 3817203 | Seittenranta, Pasi,              | Seittenranta, Pasi              | Pasi                | Seittenranta           |yes
+    | 3822410 | Wendelin, Martta,                | Wendelin, Martta                | Martta              | Wendelin               |yes
+    | 3822732 | Sivula, Petteri,                 | Sivula, Petteri                 | Petteri             | Sivula                 |yes
+    | 3826318 | Toivanen, Jari,                  | Toivanen, Jari                  | Jari                | Toivanen               |yes
+    | 3836250 | Svinhufvud, P. E.,               | Svinhufvud, P E                 | P E                 | Svinhufvud             |yes
+    | 3890427 | Pönkkö, Anneli,                  | Pönkkö, Anneli                  | Anneli              | Pönkkö                 |yes
+    | 3903854 | Räsänen, Andreas.                | Räsänen, Andreas                | Andreas             | Räsänen                |yes
+    | 3905629 | Pamilo, Kosti,                   | Pamilo, Kosti                   | Kosti               | Pamilo                 |yes
+    | 3912249 | Barck, Åke.                      | Barck, åke                      | åke                 | Barck                  |yes/no
+    | 3924833 | Schwarz, H. A.                   | Schwarz, H A                    | H A                 | Schwarz                |yes
+    | 3937291 | Schöneman, Katja von,            | Schöneman, Katja Von            | Katja Von           | Schöneman              |yes/no
+    | 3949609 | Kaskinen, Katja-Maaria,          | Kaskinen, Katja-maaria          | Katja-maaria        | Kaskinen               |yes/no
+    | 3970767 | Naaranlahti, Jukka,              | Naaranlahti, Jukka              | Jukka               | Naaranlahti            |yes
+    | 3983958 | Sallinen, Riitta,                | Sallinen, Riitta                | Riitta              | Sallinen               |yes
+    | 3985028 | Louheranta, Olavi,               | Louheranta, Olavi               | Olavi               | Louheranta             |yes
+    | 4020404 | Virén, Matti,                    | Virén, Matti                    | Matti               | Virén                  |yes
+    | 4021947 | Figari, Franco.                  | Figari, Franco                  | Franco              | Figari                 |yes
+    | 4030748 | Casali, Kim.                     | Casali, Kim                     | Kim                 | Casali                 |yes
+    | 4054865 | Ranta, Erkki,                    | Ranta, Erkki                    | Erkki               | Ranta                  |yes
+    | 4064831 | Cai, Yuzhuo.                     | Cai, Yuzhuo                     | Yuzhuo              | Cai                    |yes
+    | 4072151 | Tran-Nguyen, Laurent,            | Tran-nguyen, Laurent            | Laurent             | Tran-nguyen            |yes/no
+    | 4073250 | Wuolijoki, Hella,                | Wuolijoki, Hella                | Hella               | Wuolijoki              |yes
+    | 4076240 | Karttunen, Johanna.              | Karttunen, Johanna              | Johanna             | Karttunen              |yes
+    | 4091242 | Töyry, Maija,                    | Töyry, Maija                    | Maija               | Töyry                  |yes
+    | 4157349 | Palosaari, Matti.                | Palosaari, Matti                | Matti               | Palosaari              |yes
+    | 4167647 | Finell, Eerika,                  | Finell, Eerika                  | Eerika              | Finell                 |yes
+    | 4183352 | Korhonen, Kari.                  | Korhonen, Kari                  | Kari                | Korhonen               |yes
+    | 4191933 | Nurminen, Lauri,                 | Nurminen, Lauri                 | Lauri               | Nurminen               |yes
+    | 4198771 | Harjanne, Maikki,                | Harjanne, Maikki                | Maikki              | Harjanne               |yes
+    | 4207201 | Lammi, Esko,                     | Lammi, Esko                     | Esko                | Lammi                  |yes
+    | 4215275 | Vertanen, Annu,                  | Vertanen, Annu                  | Annu                | Vertanen               |yes
+    | 4256651 | Alhainen, Mikko,                 | Alhainen, Mikko                 | Mikko               | Alhainen               |yes
+    | 4268724 | Jalkanen, Riitta,                | Jalkanen, Riitta                | Riitta              | Jalkanen               |yes
+    | 5400597 | Paavola, Virpi.                  | Paavola, Virpi                  | Virpi               | Paavola                |yes
+    | 5460365 | Kipling, Rudyard,                | Kipling, Rudyard                | Rudyard             | Kipling                |yes
+    | 5462066 | Cryer, Neville Barker,           | Cryer, Neville Barker           | Neville Barker      | Cryer                  |yes
+    | 5474279 | Ronkainen, Jouni,                | Ronkainen, Jouni                | Jouni               | Ronkainen              |yes
+    | 5511673 | Kuronen, Ville,                  | Kuronen, Ville                  | Ville               | Kuronen                |yes
+    | 5514320 | Tavaststjerna, Karl August,      | Tavaststjerna, Karl August      | Karl August         | Tavaststjerna          |yes
+    | 5537133 | Erlandsson, Karin,               | Erlandsson, Karin               | Karin               | Erlandsson             |yes
+    | 5538143 | Panchal, Charmi,                 | Panchal, Charmi                 | Charmi              | Panchal                |yes
+    | 5597658 | Järventaus, Arvi,                | Järventaus, Arvi                | Arvi                | Järventaus             |yes
+    | 5600182 | White, MJ,                       | White, Mj                       | Mj                  | White                  |yes/no
+    | 5600211 | Graham, Lynne,                   | Graham, Lynne                   | Lynne               | Graham                 |yes
+    | 5602974 | Jääskeläinen, Anniina,           | Jääskeläinen, Anniina           | Anniina             | Jääskeläinen           |yes
+    | 5608266 | Hugo, Victor,                    | Hugo, Victor                    | Victor              | Hugo                   |yes
+    | 5634973 | Takahashi, Yoshihiro,            | Takahashi, Yoshihiro            | Yoshihiro           | Takahashi              |yes
+    | 5684846 | Häkkinen, Eevaleena,             | Häkkinen, Eevaleena             | Eevaleena           | Häkkinen               |yes
+    | 5690990 | Lehtinen, Tuija,                 | Lehtinen, Tuija                 | Tuija               | Lehtinen               |yes
+    | 5702369 | Gavi, Ria,                       | Gavi, Ria                       | Ria                 | Gavi                   |yes
+    | 5703998 | Lehtola, Jyrki,                  | Lehtola, Jyrki                  | Jyrki               | Lehtola                |yes
+    | 5721756 | Pulkkinen, J. P.,                | Pulkkinen, J P                  | J P                 | Pulkkinen              |yes
+    | 5764001 | Follett, Ken,                    | Follett, Ken                    | Ken                 | Follett                |yes
+    | 5783644 | Midtsund, Aud,                   | Midtsund, Aud                   | Aud                 | Midtsund               |yes
+    | 5810309 | Oikkonen, Seppo,                 | Oikkonen, Seppo                 | Seppo               | Oikkonen               |yes
+    | 5816201 | Heikkilä, Risto,                 | Heikkilä, Risto                 | Risto               | Heikkilä               |yes
+    | 5850194 | Hasselbom, Nicolaus,             | Hasselbom, Nicolaus             | Nicolaus            | Hasselbom              |yes
+    | 5869258 | Glerean, Niina,                  | Glerean, Niina                  | Niina               | Glerean                |yes
+    | 5874597 | Leppänen, Erkka,                 | Leppänen, Erkka                 | Erkka               | Leppänen               |yes
+    | 5882443 | Viinamäki, Elina,                | Viinamäki, Elina                | Elina               | Viinamäki              |yes
+    | 5882542 | Schepp, Emelie,                  | Schepp, Emelie                  | Emelie              | Schepp                 |yes
+    | 5891309 | Huovari, Janne,                  | Huovari, Janne                  | Janne               | Huovari                |yes
+    | 5894080 | Kaskinen, Anna-Mari,             | Kaskinen, Anna-mari             | Anna-mari           | Kaskinen               |yes/no
+    | 5914910 | Choraeus, Michael,               | Choraeus, Michael               | Michael             | Choraeus               |yes
